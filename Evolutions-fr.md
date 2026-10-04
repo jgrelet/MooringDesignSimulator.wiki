@@ -175,11 +175,11 @@ Le **marquage des câbles et cordages** liste, pour chaque tronçon, les distanc
 | IHM | Figure de mouillage, marquage des câbles et cordages, état `Not recoverable` |
 | Import | Projets V1 `.py` via `legacy_v1_import.py` |
 
-## Limites connues
+## Hypothèses et limites du modèle
 
-- Densités d'eau légèrement différentes entre lancement et statique (comportement legacy).
-- Max structural anchor : borne théorique, pas recommandation opérationnelle directe.
-- Dérive de récupération basée sur un courant scalaire.
+- Les calculs statiques utilisent une masse volumique de l’eau de mer de 1028 kg/m³ ; le modèle de transit de lancement/remontée hérité de V1 utilise 1025 kg/m³.
+- **Max structural anchor** est une borne supérieure théorique fondée sur la résistance à la rupture au lancement, pas une recommandation opérationnelle de lest.
+- La dérive de récupération est estimée à partir d’un profil scalaire de vitesse du courant pendant la remontée ; le calcul ne modélise pas séparément les composantes horizontales `u(z)` et `v(z)` ni leur direction.
 
 ## Vérification du modèle
 

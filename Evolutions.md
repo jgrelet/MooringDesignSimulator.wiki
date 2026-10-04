@@ -175,11 +175,11 @@ Reports also include inventory, primary charts (mooring profile, backup, launch 
 | UX | Mooring figure, rope markings, `Not recoverable` when ascent is impossible |
 | Import | Legacy V1 `.py` projects converted through `legacy_v1_import.py` |
 
-## Known limitations
+## Model assumptions and limitations
 
-- Launch and static modes use slightly different water densities (legacy behaviour).
-- Max structural anchor is a theoretical bound, not an operational recommendation.
-- Recovery drift uses a scalar current profile; a full `u(z)` / `v(z)` model is not implemented yet.
+- Static calculations use a seawater density of 1028 kg/m³; the legacy launch/recovery transit model uses 1025 kg/m³.
+- **Max structural anchor** is a theoretical upper bound based on breaking strength during launch, not an operational ballast recommendation.
+- Recovery drift is estimated from a scalar current-speed profile during ascent; the calculation does not model separate horizontal components `u(z)` and `v(z)` or their direction.
 
 ## Model verification
 
