@@ -1,0 +1,299 @@
+# Utilisation de l'application
+
+English version: [How to Use the Application](UseApplication).
+
+Ce guide décrit la version indiquée sur l’[accueil](Home-fr). Voir aussi [Guide de l'interface](Interface-fr) pour les contraintes, les deux niveaux d'onglets, la duplication et les comparaisons de simulation.
+
+## Démarrage rapide
+
+1. Charger une bibliothèque de composants via le menu `Library`.
+2. Créer un projet ou ouvrir un fichier `*.mooring.sqlite3`.
+3. Définir les métadonnées et la configuration globale.
+4. Construire la ligne de mouillage dans le workspace.
+5. Définir le profil de courant environnemental.
+6. Lancer la simulation.
+7. Consulter les résultats et générer le rapport PDF.
+
+## Exemples fournis
+
+Dans le dossier `examples/` de l'archive installée :
+
+| Fichier | Usage |
+| --- | --- |
+| `test-1.mooring.sqlite3` | Projet prêt à l'emploi — menu *Fichier → Ouvrir un mouillage* |
+| `mouillage_luckyscale_2021/luckyscale_2021_dyneema.py` | Import d'un projet version 1 — cas Luckyscale Dyneema |
+| `mouillage_microrio_2021_ATALANTE/MICROMOORING2021_atalante.py` | Import d'un projet version 1 — cas MicroRio ATALANTE |
+
+Après une mise à jour depuis la v2.0.12, recharger la bibliothèque (*Bibliothèque → Recharger la bibliothèque courante*) pour afficher les nouveaux terminaux (manilles, anneau, grillette Dyneema).
+
+## Format de projet
+
+Format natif : fichier SQLite `*.mooring.sqlite3`.
+
+L'application accepte aussi :
+
+- l'export/import JSON pour des snapshots lisibles ;
+- l'import/export au format V1 historique (`.py`), avec contrôles de compatibilité ; voir les sections dédiées ci-dessous.
+
+## Plusieurs mouillages pour une campagne
+Chaque mouillage ouvert possède son onglet au-dessus du concepteur. **File > New mooring** et **Open mooring** ajoutent un projet sans remplacer les autres. Ouvrir un fichier déjà ouvert sélectionne son onglet. Un astérisque `*` indique un travail non sauvegardé. Chaque onglet conserve sa bathymétrie, sa référence de profondeur, son profil de courant, sa sélection, ses simulations et son historique Annuler/Rétablir. Le changement d’onglet retrouve les vues existantes ; les résultats de simulation détachés sont réintégrés avant de passer à un autre mouillage.
+
+**File > Duplicate mooring** copie la conception complète et le profil de courant dans un nouvel onglet non sauvegardé. Les contraintes de profondeur, les élingues verrouillées, le cordage ajustable et les instruments clampés sont conservés. Les résultats de simulation ne sont pas copiés : adapter la nouvelle station, l’enregistrer sous un autre nom et lancer sa simulation. La sauvegarde et les rapports concernent l’onglet actif. Save As ne peut pas écraser un fichier déjà ouvert dans un autre onglet.
+
+Pour réutiliser une portion de ligne, **Ctrl+clic** sélectionne plusieurs segments et **Shift+clic** sélectionne une plage. Utiliser **Edit > Copy segments / Cut segments / Paste segments**, le menu contextuel d’un segment ou **Ctrl+C / Ctrl+X / Ctrl+V** lorsque le concepteur a le focus. Cliquer sur les noms ou les profondeurs avec Ctrl ajoute ou retire un segment ; Maj sélectionne une plage consécutive. L’éditeur affiche le dernier segment sélectionné, mais copier/couper utilise tout le groupe surligné. Appuyer sur Échap annule la sélection multiple et rend le focus au segment sélectionné avant la constitution du groupe. Ctrl+A sélectionne tous les segments du concepteur actif, y compris les instruments clampés : Ctrl+C puis Ctrl+V dans un autre mouillage transfère toute la ligne. Dans un champ de saisie, Ctrl+A sélectionne uniquement son texte. Dans les champs de saisie, ces raccourcis gardent leur fonction habituelle d’édition du texte. Le collage se fait avant ou après le segment courant selon **Insert**, ou en fin de ligne si elle est vide. Un cordage support et ses instruments clampés sont transférés ensemble ; sélectionner un instrument clampé inclut son support et les autres instruments qui y sont attachés.
+
+Les groupes copiés conservent les longueurs fixes, les verrouillages, les rôles ajustables, les choix de contraintes et les ratios de clampage. Les positions cibles sont converties pour conserver l’immersion physique lors d’un collage entre les références surface/bottom, ou entre deux références bottom de bathymétries différentes. Vérifier toutes les profondeurs imposées pour la nouvelle station. Le collage est refusé s’il crée deux cordages **ajustable** ou plusieurs cordages **auto** dans un même intervalle. Les autres conflits géométriques sont signalés dans l’éditeur et bloquent la simulation jusqu’à correction. Les plans simulés restent non modifiables.
+
+La coupe et le collage peuvent être annulés séparément dans leurs onglets respectifs. Fermer un onglet ou l’application propose de sauvegarder chaque mouillage non enregistré ; annuler le garde ouvert. Enregistrer chaque station dans son propre fichier. Faire glisser les onglets pour réorganiser leur ordre. Au prochain lancement, tous les mouillages ouverts sont restaurés dans cet ordre et l’onglet précédemment actif est sélectionné. Les modifications abandonnées ne sont pas restaurées ; les projets enregistrés sont rouverts depuis leur dernière sauvegarde explicite. Les fichiers introuvables ou illisibles sont signalés sans empêcher la réouverture des autres mouillages. Les simulations doivent être relancées après réouverture.
+
+Dans le tableau **Segments** de simulation, **Static length**, **Design depth** et **Simulated depth** affichent deux décimales en mètres pour distinguer les petits éléments de liaison, comme les manilles.
+
+Les onglets des mouillages enregistrés affichent le nom du fichier sans son extension de projet. L’infobulle indique le chemin complet et le nom interne du projet, qui peut différer après duplication ou Save As. Les onglets non enregistrés affichent le nom du projet. **Open mooring** et Save partagent le dernier répertoire de projet choisi entre les onglets et les redémarrages ; annuler la boîte de dialogue conserve le répertoire précédent. La copie d’un mouillage enregistré reprend le nom de son onglet, même si son nom interne diffère. La sauvegarde respecte la confirmation de remplacement d’un fichier existant. Si la correction de l’extension désigne un autre fichier existant, une confirmation indique cette destination finale avant son remplacement. Les fichiers ouverts dans un autre onglet restent protégés.
+
+La sauvegarde ajoute une seule extension `.mooring.sqlite3` ; saisir le nom de la station suffit. Les extensions répétées sont corrigées. À sa première sauvegarde, une copie prend le nom du fichier choisi comme nom de projet, sauf si elle a été explicitement renommée avec **Define project**. Son onglet est renommé immédiatement. Les chemins de session et de fichiers récents retrouvent les fichiers dont l’extension répétée a été corrigée.
+
+Faire un clic droit sur un onglet pour **Rename mooring…** ou **Duplicate mooring**. La commande concerne l’onglet cliqué. Rename change le nom d’un projet non enregistré ; pour un mouillage enregistré, il sauvegarde aussi les modifications en cours et renomme son fichier dans le même répertoire. L’onglet est immédiatement mis à jour, les noms de fichier existants sont refusés et le prochain lancement rouvre le fichier renommé.
+
+## Bibliothèque de composants
+
+Bibliothèque Excel par défaut : `library/Library-v2.xls`.
+
+Comportement actuel :
+
+- le classeur est chargé dans un cache SQLite local ;
+- le cache accélère les rechargements ;
+- l'action `Show library` ouvre le dock tabulaire à la demande ;
+- le workspace expose aussi une palette visuelle.
+
+Ajout de composants :
+
+- `Add selected`
+- glisser-déposer dans le workspace
+
+Champs utiles pour le clampage :
+
+- `supports_clamp` : le support accepte des instruments clampés ;
+- `is_clampable` : le composant peut être clampé sur un support.
+
+### Masses dans Excel
+
+Depuis la bibliothèque v2, **toutes les masses dans Excel sont saisies en valeurs positives** ; le solveur applique ensuite une **valeur négative** (flottabilité) ou une **valeur positive** (masse immergée).
+
+- **Floats** — `Buoyancy (kg)` : flottabilité nette (**valeur positive**).
+- **Ropes, Terminals, Instruments, Releases** — **masse immergée** (**valeur positive**, mesure atelier ou fiche technique).
+- **Anchors** — `Mass (kg, dry)` : masse mesurée dans l'air ; si la valeur est laissée vide pour un lest, elle est calculée automatiquement par la simulation (solveur). `Density (kg/m³)` sert à la conversion vers la masse immergée.
+- **Aire projetée** — pour un cylindre vertical (ancre, flotteur compact), utiliser la section circulaire `π D² / 4`, pas l'aire latérale `D × L`. Pour un câble d'acier ou un cordage, environ `D × 1 m` par mètre.
+
+Guide détaillé : [`docs/component-library-excel.md`](Component-library-fr) (non accessible depuis l'aide intégrée de l'application packagée).
+
+### Migration de bibliothèque et sauvegarde
+
+Le classeur V2 et son cache SQLite portent des métadonnées de format. À l’ouverture d’une bibliothèque historique reconnue, accepter la conversion dans un fichier V2 distinct et conserver l’original pour V1. Les formats inconnus ou plus récents sont refusés. Utiliser la bibliothèque V2 fournie pour une nouvelle installation. Les anciens chemins par défaut absents sont redirigés vers la bibliothèque V2 ; les bibliothèques personnalisées ne sont pas toutes converties automatiquement.
+
+Les modifications et annuler/rétablir utilisent une base de travail. **Save / Save As** met à jour le fichier du projet. **Discard** abandonne les modifications non enregistrées et restaure le dernier enregistrement explicite au prochain lancement ; un projet jamais enregistré est supprimé s’il est abandonné.
+
+## Workspace de conception
+
+Zone centrale d'édition comprenant :
+
+- vue graphique de la ligne ;
+- palette de composants ;
+- inspecteur / éditeur de segment ;
+- zoom ;
+- glisser-déposer selon la sélection ;
+- menu contextuel sur les segments.
+
+Actions principales :
+
+- insérer avant ou après le segment sélectionné ;
+- monter / descendre un segment ;
+- supprimer ;
+- retourner verticalement un composant compatible ;
+- clamper ou déclamper un instrument ;
+- **annuler / rétablir** les modifications (barre d'édition, Ctrl+Y pour rétablir).
+
+Notes :
+
+- la numérotation visible suit l'index de ligne ;
+- le mode d'insertion par défaut est `After` ;
+- toute modification invalide les résultats de simulation jusqu'au prochain calcul.
+
+### Édition et marquage
+
+**Visual scale...** dans le menu contextuel d’un segment modifie toutes les occurrences du même modèle dans le projet, y compris dans le PDF, avec annuler/rétablir. Les données de bibliothèque et les dimensions physiques ne changent pas.
+
+Dans la fenêtre de fixation, Target depth et Clamp ratio se mettent à jour mutuellement ; le dernier champ modifié détermine la position. La marge de marquage configurée initialise le placement. Les alertes de profondeur dépendent des changements de profondeur haute ou de longueur du support ; les réglages sans effet géométrique ne réécrivent pas les profondeurs et ne déclenchent pas de contrôle. Appliquer les valeurs inchangées confirme une position vérifiée sans déplacer l’instrument.
+
+La configuration globale accepte la calibration du compteur de la poulie compteuse en pourcentage ou en ratio. Le PDF associe chaque instrument à ses distances nominales et calibrées depuis les deux extrémités du support, avec la marge configurée lorsque applicable.
+
+## Éditeur de segment
+
+L'éditeur s'adapte à la catégorie du composant.
+
+Exemples :
+
+- câbles et cordages : `Length mode`, `Length value` ;
+- instruments : `Target depth` ;
+- ancres : `Anchor ballast` ;
+- éléments clampables : `Clamp ratio`.
+
+Pour les câbles et cordages :
+
+- `fixed` : longueur connue ; le choix `auto` est grisé dès qu'un cordage devient fixe ;
+- `auto` : longueur provisoire calculée dès qu'un cordage unique se trouve entre deux profondeurs connues, puis passée en `fixed` ;
+- `ajustable` : un seul cordage au-dessus du lest dont la longueur suit la profondeur cible du lest ; sa longueur entre parenthèses et le repère [ajustable] apparaissent en ambre, et il conserve ce rôle après simulation, sauvegarde et réouverture ;
+- `none` : pas de longueur éditable.
+
+Les nouveaux cordages de la bibliothèque démarrent en `auto`, y compris par glisser-déposer. Plusieurs cordages auto peuvent occuper des intervalles distincts séparés par un composant à profondeur fixée. L'éditeur empêche un second cordage auto dans le même intervalle ; un cordage déposé dans ce cas est inséré en `fixed` avec avertissement. Si des longueurs fixes ne rejoignent pas une profondeur cible, l'avertissement indique la longueur finale exacte proposée pour le cordage.
+
+Le choix du mode de longueur est enregistré immédiatement. Appuyer sur **Entrée** dans un champ texte éditable valide ses valeurs. **Apply changes** n'est actif que si des modifications restent à valider. Le rôle `ajustable` reste disponible pour modifier ultérieurement la bathymétrie après simulation ou sauvegarde.
+
+### Contraintes de position et longueurs d'élingues préparées
+
+- **Impose this depth** maintient la profondeur saisie (référence surface) ou la hauteur au-dessus du fond (référence bottom) pendant la conception. Décocher laisse le composant suivre la ligne ; le champ affiche alors sa position calculée en lecture seule. Recocher impose cette position. Les cibles déjà sauvegardées restent imposées jusqu'à leur libération explicite. Une tête libre suit les variations de bathymétrie sans modifier les cordages fixes. La simulation peut néanmoins modifier l'immersion sous l'effet de l'allongement et du courant.
+- Un cadenas après le nom du composant dans la colonne de droite identifie une profondeur imposée, y compris pour les instruments clampés ; il disparaît lorsque la position est libérée. Le cadenas à côté de la longueur d'un cordage indique, lui, une longueur verrouillée. Survoler le nom, la profondeur ou l’image d’un segment : sous son numéro et sa longueur, l’infobulle affiche la profondeur disponible (ou la hauteur au-dessus du fond) et son état Locked/Free. Les longueurs de cordage verrouillées sont indiquées séparément. Les infobulles restent en police normale.
+- **Lock this length** protège une longueur préparée de cordage fixe ou d'élingue. Elle apparaît en bleu entre parenthèses avec un cadenas. Déverrouiller explicitement avant de modifier la longueur ou le mode. Un cordage verrouillé ne peut pas être `auto` ou `ajustable` et est exclu des ajustements automatiques et des propositions de correction.
+- **Apply correction** applique la longueur exacte proposée par l'éditeur, avec possibilité d'annulation. **Choose another rope** permet de cliquer sur un cordage non verrouillé du tronçon concerné ; un autre tronçon, un cordage verrouillé ou trop court sont refusés. **Échap** annule la sélection. Les positions clampées imposées doivent rester dans le support corrigé et sont conservées par actualisation des ratios. Les écarts supérieurs à 1 mm sont signalés.
+- Ajouter des terminaux avant ou après simulation recalcule si possible un cordage `ajustable` dans son tronçon contraint. Sinon, appliquer une correction proposée ; les élingues verrouillées conservent leurs longueurs préparées.
+- La simulation valide toute la conception, indépendamment de la sélection. Des positions imposées incompatibles, des cordages auto non résolus, des longueurs invalides, des clamps hors du support ou des composants hors de la colonne d'eau bloquent le calcul avec une boîte explicative. Les rappels d'information restent distincts des erreurs bloquantes.
+
+Contraintes de position et verrouillages persistent après sauvegarde/réouverture, simulation et actualisation de bibliothèque.
+
+### Comprendre les positions imposées
+
+Chaque case **Impose this depth** concerne un seul composant. Libérer la tête ne libère pas un instrument en ligne : un instrument imposé à 500 m maintient encore le haut du mouillage. Avec des cordages fixes, passer le lest de 1200 à 1000 m ne permet pas de maintenir cet instrument à 500 m sans correction de longueur. Libérer aussi cet instrument permet de remonter toute la ligne de 200 m (tête 400 → 200 m, instrument 500 → 300 m). La règle est identique pour les imports V1 et les nouvelles conceptions ; les instruments clampés importés ne délimitent pas les tronçons de longueur de la ligne principale. Leurs positions d'attache imposées doivent néanmoins rester dans leurs supports.
+
+Les infobulles du concepteur affichent le numéro du segment et sa longueur actuelle sous le type de composant. Avec **Choose another rope**, un segment refusé reste sélectionné et le bandeau explique le refus. **Apply correction** reste désactivé jusqu'au choix d'un cordage admissible ; **Échap** annule la sélection.
+
+Le bouton **Apply correction to segment …** applique la proposition directement. Avec **Choose another rope**, cliquer sur un cordage admissible applique immédiatement la même correction, y compris sur le cordage proposé initialement. Aucun second clic de confirmation n'est nécessaire. **Undo** restaure la longueur précédente. Un refus précise la longueur disponible, la quantité à retirer et, si nécessaire, les deux composants imposés entre lesquels choisir un cordage.
+
+## Instruments clampés
+
+Un instrument clampable ne peut être attaché qu'à un support compatible.
+
+Comportement UI :
+
+- déposer sur un support valide crée une branche clampée ;
+- déposer sur un support invalide affiche un avertissement ;
+- un élément non clampable est inséré sur la ligne principale.
+
+Pour les instruments clampés :
+
+- `Target depth` et `Clamp ratio` restent liés ;
+- le workspace peut afficher la profondeur cible ;
+- le workspace peut afficher la distance de marquage depuis le haut du support ;
+- le marquage redémarre à chaque segment de câble ou de cordage ; si le premier instrument fixé est voisin de l'extrémité supérieure, une **marge** est appliquée (2,6 m par défaut, réglable dans `Configuration > Set global configuration` via **Rope marking tail (m)**).
+- **Relecture des profondeurs cibles** :
+  - **Rouge** : la profondeur cible enregistrée est **en dehors** du tronçon support (câble ou cordage) — à corriger avant la simulation.
+  - **Orange** (texte et bordure dans le diagramme, champ mis en évidence dans l'inspecteur) : la profondeur reste dans le tronçon mais peut être **obsolète** après une modification de la ligne (longueur d'un câble ou d'un cordage, déplacement, tronçon d'ajustement) — vérifier `Target depth` puis appuyer sur **Entrée** dans ce champ, même si sa valeur est inchangée.
+  - Les profondeurs cibles ne sont **plus modifiées automatiquement** après une modification de la ligne.
+
+## Profil de courant environnemental
+
+Menu : `Configuration > Set environmental conditions`.
+
+Workflows :
+
+- saisie manuelle profondeur / vitesse ;
+- import `CSV/TXT` ;
+- export `CSV/TXT` (fichier réimportable) ;
+- import `NetCDF` ;
+- réinitialisation à un profil nul.
+
+Conventions :
+
+- profondeur positive vers le bas ;
+- vitesse en `m/s`.
+
+Un aperçu graphique permet de valider le profil avant confirmation.
+
+## Simulation
+
+**No current** affiche la référence calculée sans courant ; **Current 1**, **Current 2**, etc. affichent les résultats des profils comparés. Chaque onglet sélectionne son plan simulé en lecture seule à gauche, même dans la fenêtre détachée. **Conception** retrouve le mouillage éditable. **Set new environmental conditions** lance un profil modifié dans un nouvel onglet ; modifier la conception invalide les comparaisons. Voir le [parcours de comparaison](Interface-fr#comparer-sans-courant-et-avec-plusieurs-courants).
+
+Le résumé inclut notamment :
+
+- lest minimal statique ;
+- lest minimal de déploiement ;
+- lest recommandé ;
+- lest sélectionné ;
+- borne structurelle maximale au lancement ;
+- pourcentage de tension max au lancement ;
+- vitesse terminale de lancement ;
+- indicateurs de récupération (temps, dérive) le cas échéant ;
+- référence de profondeur utilisée pour l'affichage.
+
+Autres vues : `Segments`, `Inventory`, `Breaking strength`, `Rupture recovery`, `Charts`.
+
+Graphes principaux : profil de mouillage, tension statique, tension de lancement, profil de courant, vitesse de lancement, backup profile, vitesse de remontée de la tête, angle des segments.
+
+Survol interactif des graphes :
+
+- `Static Tension` et `Launch Tension` affichent le nom du composant, le numéro de segment, la longueur du câble ou du cordage le cas échéant, et les valeurs tracées.
+- `Launch Speed` affiche le composant en cours d'immersion, le numéro de segment, la longueur immergée, le temps et la vitesse ; le segment correspondant est surligné dans la vue de conception tant qu'un autre point du graphe n'est pas survolé.
+- `Backup Profile` affiche les métadonnées de rupture au survol et surligne le segment de rupture dans la vue de conception avec la même règle de persistance lorsque le curseur quitte la courbe.
+- La sélection d'un segment sur la vue conception du mouillage ne force pas le retour à l'onglet Conception, ce qui permet de rester sur l'onglet Simulation pendant l'exploration des graphes.
+
+### Résultats de simulation
+
+Dans **Summary**, **Selected anchor dry** est la masse sèche choisie pour la conception ; **Selected anchor wet** est sa masse immergée. Ne pas confondre ces valeurs avec les minima et la recommandation calculés. **Static convergence** indique l’état de convergence ; **Launch end** indique la fin effective du calcul de lancement. Vérifier ces diagnostics avant d’interpréter les courbes.
+
+**Simulation max rope piece (m)** vaut 50 m par défaut. Les réglages déjà enregistrés sont conservés. Summary indique la valeur utilisée ; son survol affiche les conseils de convergence. Comparer avec 50, 25 et 10 m jusqu’à stabilisation des profondeurs et tensions pertinentes.
+
+**Segments** distingue **Design depth**, position nominale du début du segment, et **Simulated depth**, position calculée après allongement et inclinaison, selon la référence surface/fond choisie. Pour les instruments clampés, ces valeurs décrivent les positions d'attache. **Δz** donne la variation d'immersion au même point (positif vers le bas, négatif vers le haut), indépendamment de la référence affichée. Cliquer une cellule ou un numéro de ligne pour retrouver le segment dans Conception.
+
+**Breaking strength** indique les taux rupture statique et au lancement des câbles et terminaux : vert sous 100 %, rouge à partir de 100 %, orange si non évaluable. Il s’agit de pourcentages de résistance à la rupture, pas de CMU. Cliquer une ligne sélectionne le segment ; le PDF reprend ce tableau.
+
+**Undock results** ouvre les résultats synchronisés dans une fenêtre séparée pour une meilleure expérience de lecture; **Dock results** ou sa fermeture les réintègre. Le survol des graphes affiche les valeurs et met en évidence le composant correspondant ; Current Profile affiche courant/profondeur sans sélectionner de segment. Launch Tension utilise le rouge pour le lancement et le bleu pour le statique. Launch Speed démarre à la surface, ancre en premier.
+
+## Rapports
+
+Menu : `Report > Generate report`.
+
+Le PDF généré contient :
+
+- métadonnées du projet ;
+- figure de mouillage ;
+- synthèse de simulation ;
+- indicateurs déploiement et récupération ;
+- tableau des segments ;
+- inventaire ;
+- marquage des câbles et cordages (distances depuis le haut et le bas de chaque tronçon, avec la marge de sécurité de 2,6 m en tête du tronçon lorsque applicable) ;
+- pages de graphes.
+
+### Aperçu PDF et fiche de préparation
+
+Après simulation, **Report > Generate report** ouvre directement l’aperçu PDF intégré. Le sablier reste visible pendant sa préparation. Parcourir les pages et ajuster le zoom, puis choisir **Save PDF…** ou **Print…** (aperçu avant impression). Fermer sans enregistrer abandonne l’aperçu ; la sauvegarde est facultative et aucun lecteur PDF externe n’est nécessaire.
+
+Sans simulation, **File > Print > Mooring preparation sheet…** produit une fiche A3 sur une ou deux colonnes. La disposition continue Mooring Figure conserve les proportions des composants et les groupes de support, avec noms des instruments et cases S/N vierges. Rouvrir après modification de la conception. Les mêmes actions Save PDF et Print sont disponibles.
+
+Le rapport conserve Mooring Figure malgré le retrait de l’onglet Mooring à l’écran. Les tableaux regroupent supports et instruments fixés avec un poids immergé total, et les informations des instruments en bleu. Les profondeurs de ligne principale correspondent aux extrémités hautes depuis la surface. Les graphes occupent deux tracés pleine largeur par page. L’inventaire utilise Quantity/pcs pour les quantités et m pour les longueurs.
+
+## Import V1
+
+Les projets V1 peuvent être importés depuis des fichiers Python.
+
+L'importeur gère :
+
+- la conversion des conventions de profondeur V1 vers la V2 (positif vers le bas) ;
+- la migration vers le modèle SQLite V2 ;
+- le repli sur la profondeur d'eau du projet si la profondeur du dernier segment principal est absente.
+
+### Journaux et import V1
+
+**Help > View Logs...** ouvre le journal courant dans l’éditeur de texte par défaut. Les fichiers rotatifs conservent les diagnostics DEBUG ; WARNING signale les opérations échouées ou les résultats dégradés. `--debug` active les diagnostics dans la console. Joindre les détails pertinents du journal à un signalement.
+
+Les masses immergées des ancres V1 sont converties en masses sèches selon leur densité. Réimporter le fichier V1 original pour corriger un import antérieur à cette conversion. Les cordages auto importés deviennent fixes lorsque leur intervalle de profondeur est délimité et non ambigu ; contrôler la géométrie obtenue.
+
+Les cases S/N de la fiche A3 sont définies par les libellés d'équipements de la bibliothèque (`serial_number_labels`). Elles suivent les données du composant, y compris pour les largueurs et les équipements intégrés aux flotteurs. Séparer les noms par `|` : `RBR|Microcat` crée deux cases. Une valeur vide ne crée aucune case. Actualiser les composants du projet depuis la bibliothèque modifiée pour appliquer ces libellés à un projet existant.
+
+## Export vers Mooring Simulator V1
+
+Utiliser **File > Export for Mooring Simulator V1** pour enregistrer un projet texte `.py` sans modifier le projet V2. Les longueurs fixes, les ratios de clampage, les profondeurs, le profil de courant et le poids immergé du lest sont exportés. Résoudre d’abord les cordages encore en auto.
+
+L’export vérifie les noms exacts dans la bibliothèque V1.1 de référence fournie, `library/Library-v1.xls`. Les noms absents sont listés dans un avertissement après l’enregistrement du fichier. **La V1 ignore silencieusement les composants absents de sa bibliothèque active**, y compris la flotta de tête : les longueurs et profondeurs du mouillage importé peuvent donc être incorrectes. Ajouter les composants signalés à la bibliothèque V1 avec les mêmes noms et propriétés physiques, puis vérifier que le mouillage est complet avant de simuler. Renommer une autre flotta ne la rend pas équivalente.
+
+Une bibliothèque V1 personnalisée peut différer de la référence : ce contrôle est une aide, pas une garantie. Conserver `Library-v1.xls` pour la compatibilité V1 ; ne pas la charger comme bibliothèque V2.
+
+
+L’export exige une bathymétrie positive et un lest en dernier sur la ligne principale. Le format V1 accepte au maximum un instrument clampé par support : diviser le support avant export si nécessaire. Une longueur auto non résolue, une position hors de l’eau ou une densité de lest invalide entraîne un refus expliqué. Le profil de courant exporté est limité à la colonne d’eau, avec interpolation au fond ou prolongement de la vitesse la plus proche.

@@ -1,0 +1,325 @@
+# How to Use the Application
+
+French version: [Utilisation de l'application](UseApplication-fr).
+
+This guide describes the version listed on [Home](Home). See [Interface guide](Interface) for constraints, the two levels of tabs, duplication and simulation comparisons.
+
+## Quick start
+
+1. Load a component library from the `Library` menu.
+2. Create a new project or open an existing `*.mooring.sqlite3` file.
+3. Define project metadata and global configuration.
+4. Build the mooring line in the design workspace.
+5. Define the environmental current profile.
+6. Run the simulation.
+7. Review the results and generate a PDF report.
+
+## Shipped examples
+
+In the `examples/` folder of the binary archive:
+
+| File | Usage |
+| --- | --- |
+| `test-1.mooring.sqlite3` | Ready-to-use V2 project — **File → Open mooring** |
+| `mouillage_luckyscale_2021/luckyscale_2021_dyneema.py` | V1 import — luckyscale Dyneema case |
+| `mouillage_microrio_2021_ATALANTE/MICROMOORING2021_atalante.py` | V1 import — MicroRio ATALANTE case |
+
+After upgrading from v2.0.12, reload the library (**Library → Reload current library**) to pick up new terminal entries (shackles, ring, Dyneema thimble link).
+
+## Project format
+
+The native working format is now an SQLite project file:
+
+- `*.mooring.sqlite3`
+
+The application also supports:
+
+- JSON export/import for readable project snapshots
+- import/export in the legacy V1 format (`.py` files), with compatibility checks; see the dedicated sections below
+
+## Several moorings for a campaign
+Each open mooring has its own tab above the designer. **File > New mooring** and **Open mooring** add a project without replacing the others. Opening an already open file selects its tab. A ***** marks unsaved work. Each tab keeps its own bathymetry, depth reference, current profile, selection, simulation results and undo/redo history. Switching tabs returns to its existing views; detached simulation results are docked before switching to another mooring.
+
+**File > Duplicate mooring** copies the complete design and current profile to a new unsaved tab. Depth constraints, locked slings, adjustable rope and clamped instruments are retained. Simulation results are not copied: adapt the new station, save it under another filename and run its simulation. Save and report actions apply to the active tab. A file already open in another tab cannot be overwritten by Save As.
+
+To reuse a portion of a line, **Ctrl+click** selects several segments and **Shift+click** selects a range. Use **Edit > Copy segments / Cut segments / Paste segments**, the segment context menu, or **Ctrl+C / Ctrl+X / Ctrl+V** while the designer has focus. Click component names or depths with Ctrl to add or remove individual segments, or Shift to select a consecutive range. The editor shows the last selected segment, while copy/cut uses the entire highlighted group. Press Escape to cancel the group selection and return focus to the segment selected before the group was formed. Ctrl+A selects every segment in the active designer, including clamped instruments, so Ctrl+C then Ctrl+V in another mooring transfers the complete line. In a text field, Ctrl+A still selects only its text. These shortcuts keep their normal text-editing behavior in input fields. Paste inserts before or after the current segment according to **Insert**, or at the end of an empty line. A cordage support and its clamped instruments travel together; selecting a clamped instrument includes its support and the other instruments attached to it.
+
+Copied groups preserve fixed lengths, locks, adjustment roles, constraint choices and clamp ratios. Depth targets are converted to retain their physical immersion when pasting between surface/bottom references or bottom references with different bathymetry. Review all imposed depths for the new station. A paste creating two **ajustable** ropes or several **auto** ropes in one interval is refused. Other geometry conflicts appear in the editor and prevent simulation until corrected. Simulated plans remain read-only.
+
+Cut and paste can be undone separately in their respective mooring tabs. Closing a tab, or the application, asks to save each unsaved mooring; cancelling keeps it open. Save each station in its own file. Drag the tabs to reorganize their order. On the next launch, all open moorings are restored in that order and the previously active tab is selected. Discarded edits are not restored; saved projects reopen from their last explicit save. Missing or unreadable files are reported without preventing the other moorings from reopening. Simulations must be run again after reopening.
+
+In the simulation **Segments** table, **Static length**, **Design depth** and **Simulated depth** display two decimal places in metres to distinguish short connectors such as shackles.
+
+Saved mooring tabs display the filename without its project extension. The tooltip shows the full path and internal project name, which can differ after duplication or Save As. Unsaved tabs display the project name. **Open mooring** and Save share the last selected project directory across tabs and application restarts; cancelling the dialog keeps the previous directory. Duplicating a saved mooring uses its tab name for the copy, even if its internal project name differs. Saving over an existing file honors the overwrite confirmation. If correcting the extension selects a different existing file, a confirmation names that final destination before replacing it. Files open in another tab remain protected.
+
+Save adds a single `.mooring.sqlite3` extension; entering just the station name is sufficient. Repeated extensions are corrected. On its first save, a duplicate takes the chosen filename as its project name unless explicitly renamed using **Define project**. Its tab is renamed immediately. Session and recent-file paths still find files whose repeated extensions have been corrected.
+
+Right-click a mooring tab to **Rename mooring…** or **Duplicate mooring**. Commands act on the clicked tab. Rename changes an unsaved project's name; for a saved mooring, it also saves current edits and renames its file in the same folder. The tab updates immediately, existing filenames cannot be overwritten, and the next launch reopens the renamed file.
+
+## Component library
+
+The default Excel library is typically:
+
+- `library/Library-v2.xls`
+
+Current behavior:
+
+- the Excel workbook is loaded into a local SQLite cache
+- the cache improves startup and reload speed
+- the `Show library` action opens the spreadsheet-style dock when needed
+- the design workspace also exposes a visual component palette
+
+You can add components from the selected library row using:
+
+- `Add selected`
+- drag-and-drop into the workspace
+
+Important clamp-related library fields:
+
+- `supports_clamp`: the support segment accepts clamped instruments
+- `is_clampable`: the component can be clamped onto a support
+
+### Excel mass magnitudes
+
+From library v2 onward, **all numeric magnitudes in Excel are positive**; the solver applies sign internally.
+
+- **Floats** — `Buoyancy (kg)`: net buoyancy magnitude.
+- **Ropes, Terminals, Instruments, Releases** — wet submerged mass as a positive magnitude (workshop measurement or datasheet).
+- **Anchors** — `Mass (kg, dry)`: mass measured in air; if left empty for ballast, the value is calculated automatically by simulation (solver). `Density (kg/m³)` converts to submerged mass.
+- **Projected area** — for a vertical cylinder (anchor, compact float), use circular section `π D² / 4`, not lateral area `D × L`. For rope, about `D × 1 m` per metre.
+
+Detailed guide: [`docs/component-library-excel.en.md`](Component-library) (not available from the packaged in-app help).
+
+### Library migration and project saving
+
+The V2 workbook and SQLite cache carry format metadata. When opening a recognized legacy library, accept conversion to a separate V2 file; keep the original for V1. Unknown or newer formats are rejected. Use the shipped V2 library for a new installation. Missing historical default paths are redirected to the V2 default; this does not convert every custom library automatically.
+
+Edits and undo/redo use a working database. **Save / Save As** updates the project file. **Discard** abandons unsaved edits and restores the last explicit save on next launch; a never-saved project is removed when discarded.
+
+## Design workspace
+
+The central workspace is now the main editing area.
+
+It includes:
+
+- a graphical mooring line view
+- a component palette on the right
+- a segment inspector / component editor
+- zoom controls
+- selection-aware drag-and-drop
+- a context menu on segments
+
+Main editing actions:
+
+- insert before or after the selected segment
+- move a segment up or down
+- delete a segment
+- flip a compatible component vertically
+- clamp or unclamp an instrument
+- **undo / redo** design edits (edit toolbar, Ctrl+Y for redo)
+
+Notes:
+
+- the visible segment numbering follows the `line index`
+- insertion mode defaults to `After`
+- after any design change, previous simulation results become outdated until you run the simulation again
+
+### Editing and rope markings
+
+**Visual scale...** in the segment context menu applies to all occurrences of that model in the current project, including PDF rendering, with undo/redo. It changes neither library data nor physical dimensions.
+
+In the clamp dialog, Target depth and Clamp ratio update each other; the last field edited determines placement. The configured rope-marking tail initializes placement. Depth-review alerts depend on changes to the support’s top depth or length; unrelated settings do not rewrite depths or trigger review. Applying unchanged values acknowledges a reviewed position without moving the instrument.
+
+Global configuration accepts calibration of the counting-sheave rope counter as a percentage or ratio. The PDF pairs each instrument with its nominal and calibrated distances from both rope ends; the configured tail is included where applicable.
+
+## Segment editor
+
+The editor adapts to the selected component category.
+
+Examples:
+
+- ropes expose `Length mode` and `Length value`
+- instruments expose `Target depth`
+- anchors expose `Anchor ballast`
+- clampable items can expose `Clamp ratio`
+
+For ropes:
+
+- `fixed`: known length; the `auto` choice is disabled once a rope is fixed
+- `auto`: provisional length calculated as soon as one rope lies between two known depths, then changed to `fixed`
+- `ajustable`: one rope above the anchor whose length follows changes to the anchor target depth; its parenthesized length and [ajustable] marker are amber, and its role is preserved through simulation, save, and reopen
+- `none`: no editable length value
+
+New library ropes start in `auto`, including drag and drop. Multiple auto ropes can occupy separate intervals divided by a fixed-depth component. The editor prevents a second auto rope in the same interval; a dropped rope in that case is inserted as `fixed` with a warning. If fixed lengths miss a target depth, the warning shows the proposed rope's exact final length.
+
+Length mode changes save immediately. Press **Enter** in any editable text field to apply its values. **Apply changes** is enabled only while text edits are pending. The ajustable role remains available for later seabed-depth revisions after a simulation or project save.
+
+### Position constraints and prepared sling lengths
+
+- **Impose this depth** keeps the entered depth (surface reference) or height above seabed (bottom reference) during conception. Uncheck it to let the component follow the line; the field then shows its calculated position in read-only mode. Check it again to impose that position. Existing saved targets remain imposed until released. A free head follows bathymetry changes without resizing fixed ropes. Simulation can still change immersion through elongation and current.
+- A padlock after the component name in the right-hand column identifies an imposed depth, including for clamped instruments; it disappears when the position is released. A padlock beside a rope length identifies a locked length instead. Hover over a segment name, depth or image: below the segment number and length, its tooltip shows the available depth (or height above seabed) and Locked/Free status. Locked rope lengths are identified separately. Tooltips use normal text weight.
+- **Lock this length** protects a prepared fixed rope or sling. Its length appears in blue between parentheses with a lock marker. Explicitly unlock it before editing its length or changing its mode. Locked ropes cannot be `auto` or `ajustable` and are excluded from automatic adjustments and correction proposals.
+- **Apply correction** applies the editor's exact proposed length, with an undo snapshot. **Choose another rope** lets you click an eligible unlocked rope in the affected interval; another interval, a locked rope or an insufficient length is refused. Press **Esc** to cancel selection. Imposed clamped positions must stay within the corrected rope and are preserved by updating their ratios. Discrepancies greater than 1 mm are reported.
+- Adding terminals before or after simulation recalculates an `ajustable` rope in its constrained interval when possible. Otherwise apply a proposed correction; prepared locked slings retain their lengths.
+- Simulation validates the entire design, independently of selection. Incompatible imposed positions, unresolved auto ropes, invalid rope lengths, out-of-support clamps and components outside the water column block calculation with an explanatory dialog. Informational review reminders are separate from blocking errors.
+
+Position constraints and length locks persist through project save/reopen, simulation and library refresh.
+
+### Understand imposed positions
+
+Each **Impose this depth** checkbox applies to one component. Releasing the head does not release an inline instrument: an instrument imposed at 500 m still positions the upper line. With fixed ropes, an anchor moved from 1200 to 1000 m cannot keep this instrument at 500 m without a length correction. Release that instrument too to move the whole line upward by 200 m (head 400 → 200 m, instrument 500 → 300 m). V1 imports and new designs use the same rules; imported clamped instruments do not define main-line length intervals. Their imposed attachment positions must still fit their supports.
+
+Designer tooltips show the segment number and current length below the component type. During **Choose another rope**, an unsuitable segment remains selected and a banner explains why it cannot absorb the correction. **Apply correction** stays disabled until a suitable rope is chosen; **Esc** cancels selection.
+
+**Apply correction to segment …** accepts the proposal directly. With **Choose another rope**, clicking a suitable rope immediately applies the same correction, including on the originally proposed rope. No second confirmation click is required. **Undo** restores its previous length. Refusals explain the available length, the amount to remove and, where needed, the two imposed components between which to choose a rope.
+
+## Clamped instruments
+
+Clampable instruments can be attached only to compatible support segments.
+
+Current UI behavior:
+
+- dropping a clampable component onto a valid support creates a clamped branch
+- dropping it onto an invalid support is rejected with a warning
+- dropping a non-clampable item inserts it into the main line instead
+
+For clamped instruments:
+
+- `Target depth` and `Clamp ratio` stay linked
+- the workspace can display the target depth
+- the workspace can also display the rope marking distance from the top of the support
+- marking restarts on every rope segment; when the first clamp sits near the upper end, a **tail margin** is applied (2.6 m by default, editable in `Configuration > Set global configuration` through **Rope marking tail (m)**)
+- **Target depth review** :
+  - **Red** : stored target depth is **outside** the support rope span — fix before simulation.
+  - **Orange** (text + border in the diagram, highlighted field in the inspector) : target is still in-span but may be **stale** after a layout change (rope length, move, absorber) — review **Target depth** and press **Enter** in that field, even when its value is unchanged.
+  - Stored target depths are **no longer silently resynced** after layout changes.
+
+## Environmental current profile
+
+Open:
+
+- `Configuration > Set environmental conditions`
+
+Supported workflows:
+
+- manual editing of `depth / speed` points
+- `CSV/TXT` import and export (reimportable file)
+- `NetCDF` import
+- reset to a null profile
+
+Conventions:
+
+- depth is positive downward
+- speed is expressed in `m/s`
+
+The dialog provides an immediate preview chart so the imported or edited profile can be checked before validation.
+
+## Simulation
+
+**No current** shows the zero-current reference; **Current 1**, **Current 2**, etc. show compared profiles. Each tab selects its matching read-only simulated plan on the left, including when undocked. **Conception** returns to the editable design. **Set new environmental conditions** calculates a modified profile in a new tab; design changes invalidate comparisons. See the [comparison workflow](Interface#compare-no-current-and-several-current-profiles).
+
+The summary currently includes:
+
+- min static anchor
+- min deployment anchor
+- recommended anchor
+- selected anchor
+- max structural anchor from launch-load limits
+- maximum launch tension percentage
+- launch terminal speed
+- recovery timing and recovery drift indicators when applicable
+- depth reference used for display
+
+Other result views include:
+
+- `Segments`
+- `Inventory`
+- `Breaking strength`
+- `Rupture recovery`
+- `Charts`
+
+Main charts:
+
+- Mooring profile
+- Static tension
+- Launch tension
+- Current profile
+- Launch speed
+- Backup profile
+- Head ascent speed
+- Segment angle
+
+Interactive chart hovers:
+
+- `Static Tension` and `Launch Tension` show component name, segment number, rope length when relevant, and the plotted values.
+- `Launch Speed` shows the component entering the water, segment number, immersed length, time, and speed; the corresponding segment is highlighted in the mooring design view until another chart point is hovered.
+- `Backup Profile` shows rupture metadata on hover and highlights the rupture segment in the mooring design view with the same persistence rule when the cursor leaves the curve.
+- Selecting a segment on the mooring canvas no longer forces a switch back to the Conception tab, so chart exploration stays on the Simulation tab.
+
+### Simulation results
+
+In **Summary**, **Selected anchor dry** is the dry mass chosen for the design; **Selected anchor wet** is its submerged mass. Distinguish these from calculated minima and recommendations. **Static convergence** reports convergence status; **Launch end** reports the actual end of the launch calculation. Check these diagnostics before interpreting charts.
+
+**Simulation max rope piece (m)** defaults to 50 m. Existing saved settings are preserved. Summary shows the actual value; hover over it for convergence guidance. Compare 50, 25 and 10 m until the depths and tensions of interest stabilize.
+
+**Segments** distinguishes nominal segment-start **Design depth** from **Simulated depth** after stretch and inclination, using the selected surface/bottom reference. For clamped instruments, these describe attachment positions. **Δz** gives immersion change at that same point (positive downward, negative upward), independently of the display reference. Click a cell or row number to focus the corresponding Conception segment.
+
+**Breaking strength** lists static and launch utilization for ropes and terminals: green below 100%, red at or above 100%, amber when not evaluable. These are percentages of breaking strength, not working load limits. Click a row to focus its segment; the PDF includes this table.
+
+**Undock results** opens synchronized results in a separate window for easier reading; **Dock results** or closing it restores them. Chart hover shows values and highlights the corresponding component; Current Profile shows current/depth without selecting a segment. Launch Tension uses red for launch and blue for static tension. Launch Speed starts at the surface, with the anchor entering first.
+
+## Reports
+
+Use:
+
+- `Report > Generate report`
+
+The generated PDF now includes:
+
+- project metadata
+- mooring figure
+- simulation summary
+- deployment and recovery indicators
+- segment table
+- inventory
+- rope marking table (distances from the top and bottom of each rope segment, including the 2.6 m tail margin at the upper end when applicable)
+- chart pages
+
+The chart section now uses dedicated pages for readability.
+
+### PDF preview and preparation sheet
+
+After simulation, **Report > Generate report** opens the embedded PDF preview directly. The wait cursor remains visible during preparation. Navigate pages and zoom, then choose **Save PDF…** or **Print…** (printer preview). Closing without saving discards the preview; saving is optional and no external PDF reader is required.
+
+Without simulation, use **File > Print > Mooring preparation sheet…** for A3 preparation sheets on one or two columns. The continuous Mooring Figure layout preserves component proportions and support groups, with instrument names and blank S/N boxes. Reopen after editing the design. The same Save PDF and Print actions are available.
+
+The report retains Mooring Figure after removal of the on-screen Mooring tab. Segment tables group supports with clamped instruments and show one combined wet weight, with instrument information in blue. Mainline depths are upper-end depths from the surface. Charts use two full-width plots per page. Inventory uses Quantity/pcs for counts and m for lengths.
+
+## Legacy V1 import
+
+Historical V1 project files can still be imported from Python source files.
+
+The importer currently handles:
+
+- conversion of V1 depth conventions to the positive-down V2 convention
+- migration into the V2 SQLite-backed project model
+- fallback use of project water depth when the last main-segment depth is missing in the V1 file
+
+### Logs and V1 import
+
+Use **Help > View Logs...** to open the current log in the default text editor. Rotating files retain DEBUG diagnostics; WARNING records failed operations or degraded results. Console diagnostics can be enabled with `--debug`. Include relevant log details when reporting a problem.
+
+V1 anchor wet masses are converted to dry masses using anchor density. Re-import the original V1 project to correct an older import that predates this conversion. Imported auto ropes become fixed when their depth interval is bounded and unambiguous; review the resulting geometry.
+
+The A3 sheet's S/N boxes follow the catalogue equipment labels (`serial_number_labels`), including releases and equipment integrated into floats. Separate names with `|`: `RBR|Microcat` creates two boxes. An empty value creates no box. Refresh project components from the updated library to apply labels to an existing project.
+
+## Export for Mooring Simulator V1
+
+Use **File > Export for Mooring Simulator V1** to save a `.py` text project without changing the V2 project. Fixed rope lengths, clamp ratios, depths, the current profile and anchor submerged weight are exported. Resolve remaining auto ropes first.
+
+The export checks exact component names against the supplied V1.1 reference workbook, `library/Library-v1.xls`. Missing names are listed in a warning after the file is saved. **V1 silently skips components absent from its loaded library**, including the head float; the imported mooring can therefore have incorrect lengths and depths. Add the listed components to the V1 library with the same names and physical properties, then check the complete mooring before simulating. Renaming another float does not make it equivalent.
+
+A custom V1 library may differ from the reference: this check is an aid, not a guarantee. Keep `Library-v1.xls` for V1 compatibility checks; do not load it as a V2 library.
+
+
+Export requires positive water depth and an anchor last on the main line. V1 accepts at most one clamped instrument per support: split the support before exporting if necessary. Unresolved auto lengths, out-of-water positions or invalid anchor density produce an explained refusal. The exported current profile is limited to the water column, interpolating at the seabed or extending the nearest speed.

@@ -1,0 +1,98 @@
+# Guide de l'interface
+
+English version: [Interface guide](Interface).
+
+Cette page explique les parcours de conception et de comparaison de la version documentée sur l'[accueil](Home-fr). Les libellés en gras reprennent ceux de l'application. Pour les autres fonctions, voir [Utilisation](UseApplication-fr) et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md).
+
+## Contraintes : choisir ce qui doit rester imposé
+
+L'éditeur affiche la **Depth reference** du projet : `surface` pour une immersion positive depuis la surface, `bottom` pour une hauteur positive au-dessus du fond. Dans ce dernier cas, le champ devient **Height above seabed**. Le changement de référence convertit les positions lorsque la bathymétrie est renseignée et valide ; les longueurs des cordages sont conservées.
+
+| Commande ou repère | Signification | Utilisation |
+| --- | --- | --- |
+| **Impose this depth** | Impose la position de ce composant pendant la conception. | Cocher pour maintenir une profondeur ou une hauteur ; décocher pour suivre la ligne et afficher la position calculée en lecture seule. |
+| Cadenas après le nom, dans la colonne de droite | Position imposée, y compris pour un instrument clampé. | Repérer les positions à vérifier avant un changement de bathymétrie. |
+| **Lock this length** ; longueur bleue avec cadenas | Longueur de cordage ou d'élingue préparée, exclue des corrections automatiques. | Déverrouiller explicitement avant de modifier la longueur ou son mode. |
+| `auto` | Longueur provisoire calculable entre deux positions connues. | Un seul cordage auto par intervalle ; une fois résolu, il devient `fixed`. |
+| `ajustable` ; longueur et repère en ambre | Cordage conservant son rôle d'ajustement lors des changements de profondeur du lest. | Un seul dans le mouillage, au-dessus du lest ; les longueurs verrouillées restent protégées. |
+| **[length undef]**, en rouge | Longueur positive manquante ou non résolue. | Renseigner la longueur ou compléter les contraintes avant simulation. |
+
+Chaque contrainte de position est indépendante. Libérer la tête ne libère pas un instrument imposé plus bas sur la ligne. Par exemple, avec des longueurs fixes et un instrument imposé à 500 m, remonter le lest de 1200 à 1000 m nécessite une correction de longueur. Si les positions de la tête et de cet instrument sont toutes deux libres, la ligne peut remonter de 200 m, sous réserve de rester dans la colonne d'eau.
+
+Une profondeur imposée est une **contrainte de conception** : sous courant, l'inclinaison et l'allongement peuvent modifier l'immersion simulée. Elle ne constitue pas un point immobilisé dans l'eau pendant le calcul physique.
+
+En cas d'écart entre deux positions imposées, l'éditeur propose la longueur finale nécessaire. **Apply correction to segment …** l'applique directement ; **Choose another rope** permet de cliquer sur un autre cordage admissible du même intervalle. La correction est immédiate et annulable. Un cordage verrouillé, trop court ou situé dans un autre intervalle est refusé avec une explication ; **Échap** annule le choix.
+
+Les contraintes incompatibles, longueurs invalides, cordages auto non résolus, clamps hors support et composants hors de l'eau bloquent la simulation. Une alerte orange de relecture est distincte d'une erreur bloquante : vérifier la position clampée, puis la valider, même inchangée.
+
+## Deux niveaux d'onglets
+
+| Niveau | Contenu | Ce qui est conservé |
+| --- | --- | --- |
+| Onglets de mouillages, au-dessus du concepteur | Une station ou une variante par onglet. | Configuration, courant, sélection, historique Annuler/Rétablir et simulations propres au projet. |
+| **Conception**, **No current**, **Current 1**, etc. | Conception éditable et résultats des différents calculs du mouillage actif. | Un plan simulé associé à chaque résultat ; les plans simulés sont en lecture seule. |
+
+**File > New mooring** et **Open mooring** ajoutent un onglet. Ouvrir un fichier déjà ouvert retrouve son onglet. Faire glisser les onglets pour les réordonner ; leur ordre et l'onglet actif sont restaurés au prochain lancement. Les simulations doivent alors être relancées.
+
+Le nom d'un mouillage enregistré vient de son fichier ; l'infobulle donne le chemin complet et le nom interne du projet. Un astérisque `*` signale les modifications non enregistrées. Un clic droit propose **Rename mooring…** et **Duplicate mooring** pour l'onglet cliqué. Renommer un mouillage enregistré sauvegarde aussi les modifications et renomme le fichier dans son répertoire.
+
+La sauvegarde et le rapport concernent le mouillage actif. Fermer un onglet ou l'application propose d'enregistrer les projets modifiés ; annuler conserve le projet ouvert. **Save As** protège les fichiers déjà ouverts dans un autre onglet.
+
+## Dupliquer une station ou réutiliser une portion de ligne
+
+**Duplicate mooring** crée une copie complète dans un nouvel onglet non enregistré, avec courant, contraintes, cordages verrouillés, rôle ajustable et instruments clampés. Les résultats de simulation ne sont pas copiés.
+
+Parcours conseillé pour une campagne :
+
+1. Concevoir et enregistrer la station de référence.
+2. La dupliquer depuis **File** ou le menu contextuel de son onglet.
+3. Adapter la bathymétrie, vérifier les positions imposées et corriger les longueurs nécessaires.
+4. Enregistrer la nouvelle station dans son propre fichier, puis simuler ses courants.
+
+Pour transférer seulement une portion du mouillage, donner le focus au concepteur :
+
+| Geste ou raccourci | Action |
+| --- | --- |
+| **Ctrl+clic** sur un nom, une profondeur ou un segment | Ajouter ou retirer un segment de la sélection. |
+| **Shift+clic** | Sélectionner une plage consécutive. |
+| **Ctrl+A** | Sélectionner tout le mouillage, instruments clampés inclus. |
+| **Ctrl+C / Ctrl+X / Ctrl+V** | Copier / couper / coller le groupe sélectionné. |
+| **Échap** | Annuler la sélection multiple et retrouver le segment actif avant sa constitution. |
+
+L'éditeur décrit le dernier segment sélectionné, mais la copie porte sur **tout le groupe surligné**. Dans un champ de saisie, les raccourcis conservent leur fonction d'édition du texte.
+
+Le collage suit **Insert: Before / After**, ou insère dans la ligne vide. Un support et ses instruments clampés sont transférés ensemble ; sélectionner un instrument clampé inclut son support et les autres instruments qui y sont attachés. Longueurs, verrouillages, contraintes et ratios sont conservés. Les positions sont converties entre références surface/fond ou entre bathymétries différentes pour conserver leur immersion physique : les vérifier pour la nouvelle station.
+
+Le collage refuse un deuxième cordage `ajustable` ou plusieurs `auto` dans un même intervalle. Couper et coller peuvent être annulés séparément dans les projets source et destination.
+
+## Comparer sans courant et avec plusieurs courants
+
+**No current** fournit la référence statique sans courant. Un calcul avec un profil défini ajoute **Current 1** ; les profils suivants ont leurs propres onglets numérotés et fermables.
+
+1. Lancer la simulation du mouillage actif : la progression distingue les passes sans courant et avec courant.
+2. Sélectionner **No current** : le plan de gauche affiche les positions simulées de cette référence.
+3. Sélectionner **Current 1** : le plan affiche les positions calculées sous ce courant ; consulter ses tableaux et graphes.
+4. Utiliser **Set new environmental conditions**, à côté de **Undock results**, pour saisir ou charger un autre profil. Valider un profil modifié lance son calcul dans un nouvel onglet ; un profil inchangé ne crée pas de doublon.
+5. Revenir à **Conception** pour modifier le mouillage. Une modification de conception invalide les résultats et ferme les comparaisons de courant devenues obsolètes.
+
+**Undock results** détache ensemble la référence et les résultats de courant. La sélection d'un onglet dans cette fenêtre commande toujours le plan correspondant. **Dock results** ou fermer la fenêtre réintègre l'ensemble. Passer à un autre mouillage réintègre les résultats détachés du précédent.
+
+### Relier le diagramme, les tableaux et les graphes
+
+- **Segments** distingue **Design depth** et **Simulated depth** à l'extrémité haute du segment, ou à l'attache d'un instrument clampé. Les deux utilisent la référence du projet et affichent deux décimales.
+- **Δz** mesure la variation d'immersion au même point : positif vers le bas, négatif vers le haut, quelle que soit la référence d'affichage. Même sans courant, l'allongement peut modifier l'immersion.
+- **Vertical distance from top** est une projection verticale cumulée, distincte de Δz.
+- Cliquer dans **Segments** ou **Breaking strength** retrouve le composant correspondant dans Conception. Survoler les courbes affiche les valeurs et met en évidence le segment associé ; **Current Profile** montre vitesse/profondeur sans sélectionner de segment.
+- **Mooring Profile** permet de suivre les instruments, leurs profondeurs et Δz. **Static Tension**, **Launch Tension**, **Launch Speed** et **Segment Angle** complètent l'analyse ; **Summary** expose aussi la convergence et les masses de lest sélectionnées ou recommandées.
+- **Rupture recovery** compare la récupération après rupture d'un terminal, avec ou sans largage du lest, et identifie les équipements concernés et les déficits de flottabilité. Le choix du terminal est synchronisé avec Conception.
+
+## Affichage, rapports et préparation
+
+- **Display columns** : choisir **1 column** ou **2 columns** dans Conception ; le choix est conservé au redémarrage.
+- Menu contextuel : remplacer un cordage ou un terminal par un composant compatible en conservant sa place, sa longueur et les instruments attachés.
+- Valider les champs texte avec **Entrée** ; **Apply changes** est actif quand des modifications restent à valider. Les infobulles expliquent les unités et les références ; le curseur d'attente accompagne les traitements.
+- **Report > Generate report** ouvre l'aperçu intégré, avec **Save PDF…** et **Print…**. Le rapport liste les profils de courant ouverts sous forme de tableaux profondeur/vitesse.
+- **File > Print > Mooring preparation sheet…** prépare une fiche A3 avant simulation, avec noms d'instruments et champs S/N définis par la bibliothèque.
+- L'import/export V1 dispose de contrôles de compatibilité ; vérifier les noms dans la bibliothèque V1 pour éviter des composants omis lors de l'import dans V1.
+
+Voir [Utilisation](UseApplication-fr) pour les réglages détaillés et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) pour l'historique.

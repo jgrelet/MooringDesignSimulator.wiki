@@ -1,0 +1,64 @@
+# Mooring Design Simulator v2 — Wiki
+
+## Documentation v2.1.0-RC8
+
+Le wiki couvre les évolutions jusqu'à **v2.1.0-RC8**. Commencer par le [guide de l'interface](Interface-fr), puis consulter [Utilisation](UseApplication-fr) et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC8 est une préversion ; les archives disponibles sont listées sur [GitHub Releases](https://1drv.ms/f/c/be92ea594b94cdce/IgAfXMAZMKe4RaSl96BxX8dJAYGNgDWp-cUukze5fb-j1Eg?e=F0Br07).
+
+### Une interface utilisateur pour concevoir et simuler simultanément un ou plusieurs mouillages océanographiques de subsurface
+
+- **Contraintes explicites** : imposer ou libérer chaque position, protéger les longueurs préparées, appliquer une correction proposée. Les cadenas et couleurs distinguent positions imposées, longueurs verrouillées et cordage `ajustable`.
+- **Plusieurs mouillages ouverts** : onglets indépendants, réorganisation, renommage et restauration de la session ; chaque station conserve ses paramètres et son historique.
+- **Duplication et copier/coller** : dupliquer une station complète ou transférer un groupe de segments avec ses instruments clampés ; Ctrl+A sélectionne toute la ligne.
+- **Comparaison des simulations** : référence **No current**, onglets **Current 1**, **Current 2**, etc., chacun associé à son plan simulé en lecture seule. Détacher les résultats permet de consulter les graphes et le diagramme ensemble.
+- **Lecture des résultats** : survol interactif, sélection liée aux tableaux, profondeur nominale/simulée et variation d'immersion Δz ; analyse de récupération après rupture.
+- **Présentation et atelier** : choix persistant d'une ou deux colonnes, aperçu PDF intégré et fiche de préparation A3 avec champs S/N.
+
+`Mooring Design Simulator v2` est une application desktop Python/Qt pour concevoir des mouillages océanographiques statiques, gérer une bibliothèque de composants, lancer des simulations, visualiser les résultats et générer des rapports PDF.
+
+Ce wiki a été aligné sur l'application V2 actuelle, publiée sous le nom **Mooring Design Simulator**.
+
+English version: [Home (English)](Home).
+
+![Vue de conception RC8](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/mooring-designer-rc8.png)
+
+<p align="center"><em>RC8 — Conception sur deux colonnes, plusieurs mouillages ouverts et onglets de simulation.</em></p>
+
+![Résultats de la simulation en statique ou avec courant](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/mooring-simulation-results-rc8.png)
+
+<p align="center"><em>Résultats de la simulation en statique ou avec courant.</em></p>
+
+## Nouveautés de la V2
+
+- Persistance réelle des projets en `*.mooring.sqlite3`.
+- Vue de conception graphique : palette, éditeur de segments, zoom, glisser-déposer, actions contextuelles.
+- Bibliothèque Excel avec cache SQLite local.
+- Profils de courant éditables : saisie manuelle, import/export `CSV/TXT` et import `NetCDF`.
+- Import/export des projets au format V1 historiques (fichiers `.py`).
+- Pipeline de simulation complet : adaptateur, preprocessor, solveur, tableaux, graphes, rapport PDF.
+- Rapports enrichis : synthèse, segments, inventaire, graphes, déploiement/récupération, marquage des câbles et cordages.
+- Vue d'ensemble des évolutions V1→V2 : [Évolutions V1→V2](Evolutions-fr) ([English](Evolutions)).
+
+## Liens rapides
+
+| Français | English |
+| --- | --- |
+| [Prérequis](Prequisites-fr) | [Prerequisites](Prequisites) |
+| [Installation](Installation-fr) | [Installation](Installation) |
+| [Utilisation](UseApplication-fr) | [How to use the application](UseApplication) |
+| [Guide de l'interface](Interface-fr) | [Interface guide](Interface) |
+| [Modélisation](Modelisation-fr) | [Modelisation](Modelisation) |
+| [Évolutions V1→V2](Evolutions-fr) | [V1 to V2 evolution](Evolutions) |
+| [Icônes et ressources](Resources-fr) | [Using icons and resources](Resources) |
+| [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) | [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) |
+| [Problèmes connus](Issues-fr) | [Known issues](Issues) |
+| [Auteur](Author-fr) | [About the author](Author) |
+| [Licence](License-fr) | [License](License) |
+
+## Guides complémentaires
+
+- [Bibliothèque Excel](Component-library-fr) ([English](Component-library)).
+- [Installation et premier lancement](https://github.com/jgrelet/MooringDesignSimulator/blob/main/INSTALLATION-fr.md).
+
+## Liste des révisions
+
+Consulter le [CHANGELOG.md](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) pour la liste des changements par version.

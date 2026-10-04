@@ -1,0 +1,297 @@
+# Guide du fichier Excel de bibliothèque (`Library-v2.xls`)
+
+Ce document décrit comment remplir correctement les colonnes du classeur Excel
+`library/Library-v2.xls`, feuille par feuille. Ces valeurs alimentent le cache
+SQLite, les infobulles, la simulation statique et les rapports PDF.
+
+Pour le flux de travail (charger, modifier, recharger) voir aussi
+[INSTALLATION.md](https://github.com/jgrelet/MooringDesignSimulator/blob/main/INSTALLATION-fr.md) et l'aide intégrée de l'application.
+
+## Identification du format
+
+Conserver la feuille `_MooringMetadata` avec `format_id = mooring-component-library`
+et `format_version = 2`. Elle est exclue des familles de composants. Cette version
+est indépendante de la version de l’application. Les caches SQLite portent aussi
+ces champs et `library_schema_version = 2` ; la date du fichier source ne suffit
+pas à établir la compatibilité.
+
+Utiliser la proposition de conversion de l’application pour un ancien fichier
+reconnu. La conversion exige une nouvelle destination et ne remplace jamais
+l’original. La conversion Excel exporte les valeurs (y compris les résultats de
+formules), sans conserver les formules ni la mise en forme ; vérifier la copie
+avant utilisation. Les identifiants inconnus et versions incompatibles sont
+refusés. Conserver la bibliothèque V1 originale pour V1.
+Les valeurs de masse et de flottabilité deviennent des magnitudes positives dans
+la copie Excel ; l’original V1 conserve ses valeurs. Les références aux images
+existantes sont adaptées si la copie est enregistrée dans un autre dossier.
+
+
+## 1. Principes généraux
+
+### 1.1 Structure du classeur
+
+- Chaque **onglet** correspond à une famille de composants : `Terminals`, `Floats`,
+  `Ropes`, `Instruments`, `Releases`, `Anchors`.
+- Chaque **ligne** (à partir de la ligne 2) est un composant de la bibliothèque.
+- Le **nom** (`Name`) doit être unique et stable : l'import legacy V1 résout les
+  composants par nom, pas par numéro de ligne.
+- Après modification : enregistrer le fichier Excel, puis **Reload current library**
+  dans l'application. Les segments déjà présents dans le projet ouvert sont alors
+  resynchronisés depuis la bibliothèque (sauf préférences projet comme le retournement
+  visuel).
+
+### 1.2 En-têtes reconnus
+
+L'importeur `excel2json.py` normalise les en-têtes.
+Exemples :
+
+| En-tête Excel (exemples) | Clé interne |
+|---|---|
+| `Category`, **`Laboratory`** | `category` |
+| `Name` | `name` |
+| `Mass (kg, Wet)`, `Buoyancy (kg)`, `Mass (Wet, kg per meter)`, `Mass (kg, dry)` | `mass` |
+| `Density (kg/m³)` | `density` |
+| `Projected area (m²)` | `projected_area` |
+| `Normal drag coeff` | `nl_drag_cf` |
+| `Tangential drag coeff` | `tl_drag_cf` |
+| `Polynomial coeff for stretch` (×3) | `poly_1`, `poly_2`, `poly_3` |
+
+La colonne **`Laboratory`** remplace **`Category`** sans changer le sens : laboratoire
+ou service fournisseur (LPO, LOPS, IRD, …).
+
+### 1.3 Constantes physiques de référence
+
+| Grandeur | Symbole | Valeur dans l'application |
+|---|---|---|
+| Densité eau de mer | $\rho_e$ | 1028 kg/m³ |
+| Gravité | $g$ | 9,81 m/s² |
+| Acier | $\rho_a$ | 7850 kg/m³ |
+| Béton | $\rho_b$ | 2400 kg/m³ |
+
+Définies dans `physical_constants.py`.
+
+### 1.4 Convention de signe sur la masse (`mass`)
+
+**Depuis la bibliothèque v2**, toutes les masses dans Excel sont saisies en **valeurs
+positives**. Le libellé de colonne indique la nature physique :
+
+| Feuille | Colonne | Interprétation |
+|---|---|---|
+| `Floats` | `Buoyancy (kg)` | flottabilité nette (**valeur positive**) |
+| `Ropes`, `Terminals`, `Instruments`, `Releases` | `Mass (kg, Wet)` / `Mass (Wet, kg per meter)` | masse immergée (**valeur positive**) |
+| `Anchors` | `Mass (kg, dry)` | masse mesurée dans l'air ; **vide** si le lest est calculé par la simulation |
+
+L'import vers `Library-v2.sqlite3` calcule alors les champs internes `mass_solver_kg`
+(signe solveur), `mass_submerged_kg` et, pour les ancres, `mass_dry_kg`. L'utilisateur
+ne manipule pas ces conventions internes.
+
+Convention **solveur** (invisible dans Excel) :
+
+- **valeur négative** : effort net vers le haut (flottabilité) ;
+- **valeur positive** : effort net vers le bas (masse immergée).
+
+Les projets importés depuis la V1 conservent un chemin d'inversion des signes à la
+simulation. Voir [Modélisation](Modelisation-fr).
+
+### 1.5 Aire projetée (`Projected area`) — point important
+
+Dans ce simulateur, **`Projected area (m²)` n'est pas toujours la surface « de
+profil » vue par un courant horizontal**. La convention historique du fichier Excel
+est la suivante :
+
+| Géométrie | Formule recommandée | Exemple Ø 1 m × L 1 m |
+|---|---|---|
+| **Cylindre vertical** (ancres, flotteurs compacts, instruments cylindriques) | Section circulaire $A = \dfrac{\pi D^2}{4}$ | **0,785 m²** (≈ $\pi/4$) |
+| **Corde / câble cylindrique** (par mètre linéaire) | $A \approx D \times 1\,\text{m}$ (aire latérale par mètre) | Ø 8,5 mm → **0,0085 m²** |
+| **Corps compact** (instrument boîtier, terminal) | Surface frontale réelle ou section équivalente | mesure ou estimation |
+
+**Ne pas confondre** avec l'aire latérale $D \times L$ d'un cylindre vertical
+soumis à un courant horizontal (ex. 1,0 m² pour Ø 1 m × L 1 m). Utiliser 1,0 m²
+à la place de 0,785 m² **fausserait le volume déduit** pour les ancres, car
+l'application calcule :
+
+$$
+V = L \times A_{\text{proj}}
+$$
+
+(voir `mass_conversion.py`).
+
+### 1.6 Traînée hydrodynamique
+
+Le solveur statique utilise, pour chaque segment :
+
+$$
+F_n = \tfrac{1}{2}\,\rho_e\,C_n\,A\,V^2\cos^2\alpha, \qquad
+F_t = \tfrac{1}{2}\,\rho_e\,C_t\,A\,V^2\sin^2\alpha
+$$
+
+où $A$ est `projected_area`, $C_n$ / $C_t$ les coefficients normal et
+tangentiel, $V$ la vitesse du courant et $\alpha$ l'angle du segment.
+
+### 1.7 Colonnes d'interface
+
+| Colonne | Valeurs | Rôle |
+|---|---|---|
+| `Is clampable` | 0 / 1 | le composant peut être clampé sur un support |
+| `Supports clamp` | 0 / 1 | le segment peut recevoir un instrument clampé |
+| `Flip vertical` | 0 / 1 | retournement vertical par défaut du sprite |
+| `Visual scale` | nombre ou vide | facteur d'échelle du pictogramme |
+| `Image file` | `\Pictures\…` | chemin relatif sous `library/` |
+
+---
+
+## 2. Feuille `Terminals`
+
+Extrémités de ligne (anneaux, têtes, connecteurs).
+
+| Colonne | Unité | Comment la renseigner |
+|---|---|---|
+| `Laboratory` / `Category` | — | fournisseur ou service |
+| `Name` | — | libellé unique |
+| `Mass (kg, Wet)` | kg | masse immergée (**valeur positive**, mesurée au bassin ou au peson) |
+| `Length (m)` | m | longueur du composant le long de la ligne |
+| `Projected area (m²)` | m² | section frontale ou aire équivalente pour la traînée |
+| `Normal drag coeff` | — | $C_n$ (typ. 1,0–1,3) |
+| `Tangential drag coeff` | — | $C_t$ (typ. 0,1–1,0) |
+| `Breaking strength (kg)` | kg | résistance mécanique si pertinente |
+
+---
+
+## 3. Feuille `Floats`
+
+Flotteurs et corps légèrement flottants.
+
+| Colonne | Unité | Comment la renseigner |
+|---|---|---|
+| `Buoyancy (kg)` | kg | flottabilité nette (**valeur positive**) |
+| `Length (m)` | m | dimension axiale |
+| `Projected area (m²)` | m² | section $\pi D^2/4$ si cylindrique, sinon mesure |
+| `Diameter (m)` | m | diamètre externe (utilisé à l'affichage et comme secours géométrique) |
+| Coefficients de traînée | — | idem §1.6 |
+
+---
+
+## 4. Feuille `Ropes`
+
+Cordes, câbles, chaînes souples modélisées comme segments extensibles.
+
+| Colonne | Unité | Comment la renseigner |
+|---|---|---|
+| `Mass (Wet, kg per meter)` | kg/m | masse immergée **par mètre linéaire** (**valeur positive**, mesure ou fiche fournisseur) |
+| `Diameter (m)` | m | diamètre nominal |
+| `Projected area (m²)` | m² | **par mètre** : $A \approx D \times 1\,\text{m}$ pour une ame cylindrique |
+| `Normal drag coeff` | — | $C_n$ |
+| `Tangential drag coeff` | — | $C_t$ |
+| `Polynomial coeff for stretch` (3 colonnes) | — | coefficients du polynôme d'allongement (voir §4.1) |
+| `Breaking strength (kg)` | kg | charge de rupture pour le calcul d'allongement |
+
+### 4.1 Allongement des cordes
+
+Pour une tension $T$ et une charge de rupture $F_r$ :
+
+$$
+\text{ratio} = \frac{T}{F_r}, \qquad
+\varepsilon(\%) = \frac{\text{poly}_1 \cdot \text{ratio}^2 + \text{poly}_2 \cdot \text{ratio} + \text{poly}_3}{100}
+$$
+
+La longueur étirée est $L_{\text{étirée}} = L\,(1 + \varepsilon/100)$.
+
+---
+
+## 5. Feuille `Instruments`
+
+Capteurs et boîtiers clampés ou sur la ligne principale.
+
+| Colonne | Unité | Comment la renseigner |
+|---|---|---|
+| `Mass (Wet, kg)` | kg | masse immergée du boîtier (**valeur positive**, mesurée en plongeant le composant dans l'eau de mer) |
+| `Length (m)` | m | longueur axiale |
+| `Projected area (m²)` | m² | aire frontale pour la traînée |
+| Coefficients de traînée | — | idem §1.6 |
+| `Is clampable` | 0 / 1 | **1** par défaut pour les instruments clampables |
+
+Les instruments clampés transfèrent leur masse et leur aire projetée au segment
+support dans le solveur.
+
+Pour `Terminals`, `Instruments` et `Releases`, renseigner directement la **masse
+immergée mesurée** (`Mass (kg, Wet)` / `Mass (Wet, kg)`). La géométrie de ces
+fournitures est souvent trop complexe pour déduire une masse immergée fiable à partir
+des seules dimensions ; la mesure atelier (peson après immersion en eau de mer) est
+la référence catalogue. L'import applique ensuite le signe solveur (valeur négative
+pour la flottabilité, valeur positive pour la masse immergée) sans modifier la
+valeur positive saisie dans Excel.
+
+---
+
+## 6. Feuille `Releases`
+
+Mécanismes de largage (séparateurs, hooks).
+
+Même structure que `Instruments` : masse immergée **mesurée** (**valeur positive**),
+longueur, aire projetée, coefficients de traînée.
+
+---
+
+## 7. Feuille `Anchors`
+
+Lests, trains de plomb, ancres lourdes.
+
+| Colonne | Unité | Comment la renseigner |
+|---|---|---|
+| `Laboratory` / `Category` | — | laboratoire / service |
+| `Name` | — | libellé unique |
+| `Mass (kg, dry)` | kg | masse **mesurée dans l'air** ; **laisser vide** si le lest doit être calculé par la simulation (le solveur propose alors une masse à sec recommandée) |
+| `Density (kg/m³)` | kg/m³ | densité du matériau pour la conversion immergée (7850 acier, 2400 béton) |
+| `Length (m)` | m | hauteur / longueur axiale du lest |
+| `Diameter (m)` | m | diamètre externe |
+| `Projected area (m²)` | m² | **section circulaire** $A = \pi D^2 / 4$ (pas $D \times L$) |
+| Coefficients de traînée | — | idem §1.6 |
+
+### 7.1 Conversion masse sèche → masse immergée
+
+**Avec volume explicite ou déduit** ($V = L \times A_{\text{proj}}$ ou
+$V = \pi D^2 L / 4$) :
+
+$$
+W_{\text{apparent}} = m_{\text{sec}} - \rho_e \, V
+$$
+
+**Avec densité matériau** $\rho_m$ (si le volume n'est pas fiable) :
+
+$$
+W_{\text{apparent}} = m_{\text{sec}} \left(1 - \frac{\rho_e}{\rho_m}\right)
+$$
+
+### 7.2 Exemple : cylindre béton Ø 1 m × 1 m
+
+| Grandeur | Calcul | Valeur |
+|---|---|---|
+| Volume | $V = \pi D^2 L / 4$ | 0,785 m³ |
+| Masse sèche | $m = \rho_b \times V$ | **1885 kg** |
+| Masse immergée | $1885 \times (1 - 1028/2400)$ | **≈ 1078 kg** |
+| Projected area | $\pi D^2 / 4$ | **0,785 m²** (0,786 acceptable) |
+
+### 7.3 Exemple : train de plomb acier (Rain train)
+
+- `Mass (kg, dry)` : **vide** — la masse à sec est calculée par la simulation (puis recopiée dans le projet si le champ était vide)
+- `Density (kg/m³)` : **7850**
+- `Length`, `Diameter`, `Projected area` : géométrie réelle du train de plomb
+
+---
+
+## 8. Vérifications avant publication
+
+1. **Nom unique** par feuille, cohérent avec les projets existants.
+2. **Projected area** : vérifier la convention (§1.5) — ne pas mélanger section
+   circulaire et aire latérale.
+3. **Ancres** : contrôler $m_{\text{sec}}$, $\rho_m$ et $A_{\text{proj}}$ avec
+   la formule de masse immergée.
+4. **Cordes** : $A \approx D$ par mètre ; masse linéaire cohérente avec le
+   diamètre et le matériau.
+5. **Images** : fichier BMP présent sous `library/Pictures/…`.
+6. **Rechargement** : `Reload current library`, puis contrôler infobulles et une
+   simulation de référence.
+
+---
+
+[English version](Component-library).

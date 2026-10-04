@@ -1,0 +1,98 @@
+# Interface guide
+
+French version: [Guide de l'interface](Interface-fr).
+
+This guide explains design and comparison workflows for the version documented on [Home](Home). Bold labels match the application. See [Usage](UseApplication) and [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) for other features.
+
+## Constraints: choose what stays imposed
+
+The editor shows the project **Depth reference**: `surface` means positive immersion below the surface; `bottom` means positive height above the seabed, with the field labelled **Height above seabed**. Switching references converts positions when valid bathymetry is available and preserves rope lengths.
+
+| Control or cue | Meaning | How to use it |
+| --- | --- | --- |
+| **Impose this depth** | Imposes this component's position during conception. | Check to retain a depth or height; uncheck to follow the line and show its calculated position read-only. |
+| Padlock after the name in the right-hand column | Imposed position, including clamped instruments. | Identify positions to review before changing bathymetry. |
+| **Lock this length**; blue length with a padlock | Prepared rope or sling length excluded from automatic corrections. | Explicitly unlock before editing its length or mode. |
+| `auto` | Provisional length calculated between known positions. | One auto rope per interval; it becomes `fixed` once resolved. |
+| `ajustable`; amber length and marker | Rope retaining its adjustment role when anchor depth changes. | One per mooring, above the anchor; locked lengths stay protected. |
+| Red **[length undef]** | Missing or unresolved positive length. | Enter a length or complete the constraints before simulation. |
+
+Position constraints are independent. Freeing the head does not free an imposed instrument farther down the line. With fixed lengths and an instrument imposed at 500 m, moving the anchor from 1200 to 1000 m requires a length correction. If both head and instrument positions are free, the line can move up by 200 m, provided it remains within the water column.
+
+An imposed depth is a **design constraint**. Stretch and current-induced inclination can still change simulated immersion; it does not immobilize that component in the water during the physical calculation.
+
+When a span does not close between imposed positions, the editor proposes the required final rope length. **Apply correction to segment …** applies it directly. **Choose another rope** lets you click another eligible rope in the same interval. Corrections are immediate and undoable. Locked ropes, insufficient lengths and ropes outside the interval are refused with an explanation; **Escape** cancels the choice.
+
+Incompatible constraints, invalid lengths, unresolved auto ropes, out-of-support clamps and components outside the water column block simulation. An orange review reminder is distinct from a blocking error: check the clamped position and validate it, even if unchanged.
+
+## Two levels of tabs
+
+| Level | Contents | What belongs to it |
+| --- | --- | --- |
+| Mooring tabs above the designer | One station or variant per tab. | Its configuration, current profile, selection, undo/redo history and simulations. |
+| **Conception**, **No current**, **Current 1**, etc. | Editable design and calculations for the active mooring. | A matching simulated plan for each result; simulated plans are read-only. |
+
+**File > New mooring** and **Open mooring** add tabs. Opening an already open file selects its tab. Drag tabs to reorder them; their order and the active tab are restored on restart. Simulations must then be run again.
+
+A saved tab uses the filename; its tooltip shows the full path and internal project name. An asterisk `*` marks unsaved edits. Right-click a tab for **Rename mooring…** or **Duplicate mooring**. Renaming a saved mooring also saves current edits and renames its file in the same directory.
+
+Save and report commands apply to the active mooring. Closing a tab or the application offers to save modified projects; cancelling keeps the project open. **Save As** protects files already open in another tab.
+
+## Duplicate a station or reuse part of a line
+
+**Duplicate mooring** creates a complete copy in a new unsaved tab, preserving current profile, constraints, locked ropes, adjustment role and clamped instruments. Simulation results are not copied.
+
+Suggested campaign workflow:
+
+1. Design and save the reference station.
+2. Duplicate it through **File** or its tab's context menu.
+3. Adapt bathymetry, review imposed positions and correct lengths as needed.
+4. Save the new station in its own file, then simulate its currents.
+
+To transfer part of the line, focus the designer:
+
+| Gesture or shortcut | Action |
+| --- | --- |
+| **Ctrl+click** a name, depth or segment | Add or remove an individual segment. |
+| **Shift+click** | Select a consecutive range. |
+| **Ctrl+A** | Select the whole mooring, including clamped instruments. |
+| **Ctrl+C / Ctrl+X / Ctrl+V** | Copy / cut / paste the selected group. |
+| **Escape** | Cancel group selection and restore the segment active before the group was formed. |
+
+The editor describes the last selected segment, while copy uses the **whole highlighted group**. Shortcuts retain their usual text-editing functions in input fields.
+
+Paste follows **Insert: Before / After**, or inserts into an empty line. A support and its clamped instruments travel together; selecting a clamped instrument includes its support and siblings. Lengths, locks, constraints and ratios are preserved. Positions are converted between surface/bottom references or different bathymetries to preserve physical immersion: review them for the new station.
+
+Paste refuses a second `ajustable` rope or several `auto` ropes in one interval. Cut and paste can be undone independently in the source and destination projects.
+
+## Compare no current and several current profiles
+
+**No current** is the static zero-current reference. A calculation with a defined current profile adds **Current 1**; subsequent profiles get their own numbered, closable tabs.
+
+1. Simulate the active mooring: progress identifies the no-current and current passes.
+2. Select **No current**: the left-hand plan shows simulated positions for that reference.
+3. Select **Current 1**: its plan shows positions computed under that current; explore its tables and charts.
+4. Use **Set new environmental conditions**, beside **Undock results**, to enter or load another profile. Accepting a modified profile calculates it in a new tab; an unchanged profile creates no duplicate.
+5. Return to **Conception** to edit the mooring. Design changes invalidate results and close obsolete current comparisons.
+
+**Undock results** moves the reference and current tabs together into a separate window. Selecting a tab there still displays its matching plan. **Dock results** or closing the window restores the whole set. Switching moorings reintegrates the previous mooring's detached results.
+
+### Connect the diagram, tables and charts
+
+- **Segments** distinguishes **Design depth** and **Simulated depth** at the segment start or clamped attachment. Both use the project's reference and display two decimal places.
+- **Δz** is the immersion change at that same point: positive downward, negative upward, independently of the display reference. Stretch can change immersion even without current.
+- **Vertical distance from top** is a cumulative vertical projection, distinct from Δz.
+- Click **Segments** or **Breaking strength** to focus the matching component in Conception. Chart hover shows values and highlights the corresponding segment; **Current Profile** shows speed/depth without selecting a segment.
+- **Mooring Profile** helps track instruments, depths and Δz. **Static Tension**, **Launch Tension**, **Launch Speed** and **Segment Angle** support further analysis; **Summary** also reports convergence and selected or recommended anchor masses.
+- **Rupture recovery** compares recovery following terminal breakage, with or without ballast release, and identifies affected equipment and buoyancy deficits. Terminal selection is synchronized with Conception.
+
+## Display, reports and preparation
+
+- **Display columns**: choose **1 column** or **2 columns** in Conception; the choice persists across restarts.
+- Context menu: replace a rope or terminal with a compatible library component while keeping its position, length and attachments.
+- Validate text fields with **Enter**; **Apply changes** is enabled for pending edits. Tooltips explain units and references; a wait cursor accompanies processing.
+- **Report > Generate report** opens the embedded preview with **Save PDF…** and **Print…**. The report lists open current profiles as depth/speed tables.
+- **File > Print > Mooring preparation sheet…** creates an A3 sheet before simulation, with instrument names and library-defined S/N fields.
+- V1 import/export includes compatibility checks; verify component names in the V1 library to avoid silent omissions when importing into V1.
+
+See [Usage](UseApplication) for detailed settings and [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) for the history.
