@@ -14,7 +14,7 @@ Keep the executable together with the `library/` and `examples/` folders.
 
 **Upgrading from v2.0.12** : replace the `library/` folder, then use **Library → Reload current library**.
 
-**Examples** : open `examples/test-1.mooring.sqlite3` or import the V1 scripts `luckyscale_2021_dyneema.py` / `MICROMOORING2021_atalante.py` (see [How to use the application](UseApplication)).
+**Examples** : open `examples/demo/FC1.mooring.sqlite3` or import the V1 scripts `examples/demo/Luckyscale.py` / `examples/demo/Microrio.py` (see [How to use the application](UseApplication)).
 
 ## Installation and first use
 

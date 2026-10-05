@@ -14,7 +14,7 @@ Conservez ensemble l'exécutable, les dossiers `library/` et `examples/`.
 
 **Mise à jour depuis la v2.0.12** : remplacez le dossier `library/`, puis *Bibliothèque → Recharger la bibliothèque courante*.
 
-**Exemples** : ouvrir `examples/test-1.mooring.sqlite3` ou importer les fichiers Python `luckyscale_2021_dyneema.py` / `MICROMOORING2021_atalante.py` (voir [Utilisation](UseApplication-fr)).
+**Exemples** : ouvrir `examples/demo/FC1.mooring.sqlite3` ou importer les fichiers Python `examples/demo/Luckyscale.py` / `examples/demo/Microrio.py` (voir [Utilisation](UseApplication-fr)).
 
 ## Installation et premier lancement
 

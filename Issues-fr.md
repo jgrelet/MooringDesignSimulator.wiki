@@ -39,8 +39,8 @@ Pour signaler un dysfonctionnement non listé ici : [issues GitHub](https://gith
 
 Les exemples fournis permettent de démarrer avec :
 
-- `examples/test-1.mooring.sqlite3` — projet direct ;
-- `luckyscale_2021_dyneema.py` et `MICROMOORING2021_atalante.py` — à ouvrir pour **import version 1**.
+- `examples/demo/FC1.mooring.sqlite3` — projet direct ;
+- `examples/demo/Luckyscale.py` et `examples/demo/Microrio.py` — à ouvrir pour **import version 1**.
 
 Les anciens fichiers `.mooring.sqlite3` d'exemple parfois présents dans d'anciennes archives **sans métadonnées de projet** ne s'ouvrent pas : utilisez les fichiers ci-dessus.
 

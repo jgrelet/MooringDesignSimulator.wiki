@@ -39,8 +39,8 @@ To report a problem not listed here: [GitHub issues](https://github.com/jgrelet/
 
 Use the supplied examples to get started:
 
-- `examples/test-1.mooring.sqlite3` — open directly ;
-- `luckyscale_2021_dyneema.py` and `MICROMOORING2021_atalante.py` — open for **V1 import**.
+- `examples/demo/FC1.mooring.sqlite3` — open directly ;
+- `examples/demo/Luckyscale.py` and `examples/demo/Microrio.py` — open for **V1 import**.
 
 Legacy example `.mooring.sqlite3` files from older archives **without project metadata** will not open — use the files above.
 
