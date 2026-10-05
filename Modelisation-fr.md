@@ -30,7 +30,7 @@ La bibliothèque et le workspace distinguent notamment :
 - floats (flotteurs)
 - releases (largueurs)
 - terminals
-- anchors (ancres)
+- anchors (lests ou ancres)
 
 Certains éléments sont discrets ; les câbles et cordages portent une longueur et peuvent servir de support au clampage selon leurs propriétés.
 
@@ -46,7 +46,7 @@ Certains éléments sont discrets ; les câbles et cordages portent une longueur
 
 - `fixed` : longueur connue. **Lock this length** protège une longueur préparée des corrections automatiques.
 - `auto` : longueur provisoire ; un seul cordage auto peut être résolu entre deux positions connues. Plusieurs intervalles distincts sont possibles. Une longueur résolue devient `fixed`.
-- `ajustable` : un seul cordage au-dessus du lest conserve son rôle d'adaptation à la profondeur du lest, après simulation et sauvegarde.
+- `ajustable` : un seul cordage autorisé placé au-dessus du lest conserve son rôle d'adaptation à la profondeur du lest, après simulation et sauvegarde.
 - `none` : pas de longueur éditable.
 
 **Impose this depth** maintient une position pendant la conception. Chaque contrainte est indépendante ; elle n'immobilise pas le composant dans le calcul sous courant. Une position libre suit la ligne. Corriger les incohérences avant simulation ; voir le [guide de l'interface](Interface-fr).
@@ -70,7 +70,7 @@ Pour chaque instrument fixé sur un segment de câble ou de cordage, la vue conc
 
 Le marquage **redémarre à chaque nouveau segment de câble ou de cordage** : les distances sont locales au tronçon support, pas cumulées le long de la ligne principale.
 
-Quand le **premier** instrument d'un tronçon est voisin de l'extrémité supérieure, le logiciel n'utilise pas l'extrémité mécanique exacte (épissure, manille, terminaison) comme origine. Il applique une **marge réglable de 2,6 m par défaut**, héritée de la V1 et de la pratique atelier : le repère est reculé de 2,6 m sous l'extrémité du tronçon, ce qui laisse une longueur opérationnelle avant le premier point de fixation. Les instruments plus bas sur le même tronçon conservent une distance calculée géométriquement.
+Quand le **premier** instrument d'un tronçon est voisin de l'extrémité supérieure, le logiciel n'utilise pas l'extrémité mécanique exacte (épissure, manille, terminaison) comme origine. Il applique une **marge réglable de 2,6 m par défaut**, héritée de la V1 et de la pratique atelier : le repère est reculé de cette marge sous l'extrémité du tronçon, ce qui laisse une longueur opérationnelle avant le premier point de fixation. Les instruments plus bas sur le même tronçon conservent une distance calculée géométriquement.
 
 ## Discrétisation et précision du calcul
 

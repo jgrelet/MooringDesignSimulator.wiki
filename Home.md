@@ -7,8 +7,8 @@ This wiki covers changes through **v2.1.0-RC8**. Start with the [interface guide
 ### A user interface for simultaneously designing and simulating one or more subsurface oceanographic moorings
 
 - **Explicit constraints**: impose or free each position, protect prepared lengths and apply proposed corrections. Padlocks and colours distinguish imposed positions, locked lengths and the `ajustable` rope.
-- **Several open moorings**: independent tabs, reordering, renaming and session restoration; each station keeps its own settings and history.
-- **Duplication and clipboard**: duplicate a complete station or transfer segment groups with their clamped instruments; Ctrl+A selects the whole line.
+- **Several open moorings**: independent tabs, reordering, renaming and session restoration; each mooring keeps its own settings and history.
+- **Duplication and clipboard**: duplicate a complete mooring or transfer segment groups with their clamped instruments; Ctrl+A selects the whole line.
 - **Simulation comparisons**: a **No current** reference and **Current 1**, **Current 2**, etc., each with its matching read-only simulated plan. Undock results to explore charts alongside the diagram.
 - **Result exploration**: interactive hover, table-linked selection, nominal/simulated depth and immersion change Δz; recovery analysis following breakage.
 - **Presentation and workshop**: persistent one/two-column layout, embedded PDF preview and an A3 preparation sheet with S/N fields.

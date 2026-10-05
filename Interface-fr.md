@@ -29,7 +29,7 @@ Les contraintes incompatibles, longueurs invalides, cordages auto non résolus, 
 
 | Niveau | Contenu | Ce qui est conservé |
 | --- | --- | --- |
-| Onglets de mouillages, au-dessus du concepteur | Une station ou une variante par onglet. | Configuration, courant, sélection, historique Annuler/Rétablir et simulations propres au projet. |
+| Onglets de mouillages, au-dessus du concepteur | Un mouillage ou une variante par onglet. | Configuration, courant, sélection, historique Annuler/Rétablir et simulations propres au projet. |
 | **Conception**, **No current**, **Current 1**, etc. | Conception éditable et résultats des différents calculs du mouillage actif. | Un plan simulé associé à chaque résultat ; les plans simulés sont en lecture seule. |
 
 **File > New mooring** et **Open mooring** ajoutent un onglet. Ouvrir un fichier déjà ouvert retrouve son onglet. Faire glisser les onglets pour les réordonner ; leur ordre et l'onglet actif sont restaurés au prochain lancement. Les simulations doivent alors être relancées.
@@ -38,16 +38,16 @@ Le nom d'un mouillage enregistré vient de son fichier ; l'infobulle donne le ch
 
 La sauvegarde et le rapport concernent le mouillage actif. Fermer un onglet ou l'application propose d'enregistrer les projets modifiés ; annuler conserve le projet ouvert. **Save As** protège les fichiers déjà ouverts dans un autre onglet.
 
-## Dupliquer une station ou réutiliser une portion de ligne
+## Dupliquer un mouillage ou réutiliser une portion de ligne
 
 **Duplicate mooring** crée une copie complète dans un nouvel onglet non enregistré, avec courant, contraintes, cordages verrouillés, rôle ajustable et instruments clampés. Les résultats de simulation ne sont pas copiés.
 
 Parcours conseillé pour une campagne :
 
-1. Concevoir et enregistrer la station de référence.
-2. La dupliquer depuis **File** ou le menu contextuel de son onglet.
+1. Concevoir et enregistrer le mouillage de référence.
+2. Le dupliquer depuis **File** ou le menu contextuel de son onglet.
 3. Adapter la bathymétrie, vérifier les positions imposées et corriger les longueurs nécessaires.
-4. Enregistrer la nouvelle station dans son propre fichier, puis simuler ses courants.
+4. Enregistrer le nouveau mouillage dans son propre fichier, puis simuler ses courants.
 
 Pour transférer seulement une portion du mouillage, donner le focus au concepteur :
 
@@ -61,7 +61,7 @@ Pour transférer seulement une portion du mouillage, donner le focus au concepte
 
 L'éditeur décrit le dernier segment sélectionné, mais la copie porte sur **tout le groupe surligné**. Dans un champ de saisie, les raccourcis conservent leur fonction d'édition du texte.
 
-Le collage suit **Insert: Before / After**, ou insère dans la ligne vide. Un support et ses instruments clampés sont transférés ensemble ; sélectionner un instrument clampé inclut son support et les autres instruments qui y sont attachés. Longueurs, verrouillages, contraintes et ratios sont conservés. Les positions sont converties entre références surface/fond ou entre bathymétries différentes pour conserver leur immersion physique : les vérifier pour la nouvelle station.
+Le collage suit **Insert: Before / After**, ou insère dans la ligne vide. Un support et ses instruments clampés sont transférés ensemble ; sélectionner un instrument clampé inclut son support et les autres instruments qui y sont attachés. Longueurs, verrouillages, contraintes et ratios sont conservés. Les positions sont converties entre références surface/fond ou entre bathymétries différentes pour conserver leur immersion physique : les vérifier pour le nouveau mouillage.
 
 Le collage refuse un deuxième cordage `ajustable` ou plusieurs `auto` dans un même intervalle. Couper et coller peuvent être annulés séparément dans les projets source et destination.
 
@@ -75,7 +75,7 @@ Le collage refuse un deuxième cordage `ajustable` ou plusieurs `auto` dans un m
 4. Utiliser **Set new environmental conditions**, à côté de **Undock results**, pour saisir ou charger un autre profil. Valider un profil modifié lance son calcul dans un nouvel onglet ; un profil inchangé ne crée pas de doublon.
 5. Revenir à **Conception** pour modifier le mouillage. Une modification de conception invalide les résultats et ferme les comparaisons de courant devenues obsolètes.
 
-**Undock results** détache ensemble la référence et les résultats de courant. La sélection d'un onglet dans cette fenêtre commande toujours le plan correspondant. **Dock results** ou fermer la fenêtre réintègre l'ensemble. Passer à un autre mouillage réintègre les résultats détachés du précédent.
+**Undock results** détache ensemble la référence et les résultats de la simulation dans une fenêtre séparée que l'on peut agrandir à souhait pour une expérience de lecture améliorée. La sélection d'un onglet dans cette fenêtre commande toujours l'affichage du plan correspondant. **Dock results** ou fermer la fenêtre réintègre l'ensemble dans la fenêtre principale. Passer à un autre mouillage réintègre les résultats détachés du précédent.
 
 ### Relier le diagramme, les tableaux et les graphes
 

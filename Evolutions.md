@@ -58,11 +58,15 @@ Fy = Tt * cos(alpha) - Tn * sin(alpha) + P[i] + Fy[i-1]
 
 V2 uses `atan2` for angle resolution, then folds the result back to the historical `atan(Fx/Fy)` convention. Water density in static mode is `1028 kg/m³`; depth is positive downward.
 
-Compared with V1, the recurrence and drag formulation are the same. V2 adds explicit depth-mode handling, preprocessor normalisation, and a cleaner separation between user segments and internal `solver_segments`.
+Compared with V1, the force recurrence and drag formulation are retained. Before calculation, V2 prepares the data in a **preprocessing** module (`simulation_preprocessor`): resolving `auto` lengths, determining missing attachment positions, and recalculating rope and cable masses and areas from the resulting lengths. This module then produces **calculation pieces** (`solver_segments`), distinct from the segments defined in the project. Their subdivision is controlled by **Simulation max rope piece (m)**, explained below.
 
 ### Long-rope discretisation
 
-Long ropes are split into pieces of at most 50 m by default, using the **Simulation max rope piece** setting. Existing saved settings are preserved; compare 25 m and 10 m to check convergence. Summary shows the value actually used.
+In **Global configuration**, **Simulation max rope piece (m)** sets the maximum nominal length, before stretch, of rope or cable pieces used by the static solver. The default is **50 m**; an existing saved value is preserved.
+
+A segment longer than this limit is divided into equal-length pieces: for example, a **120 m** cable with a **50 m** limit produces **three calculation pieces of 40 m**. Its mass and projected area are distributed between these pieces. The cable remains one segment in the project, and results are aggregated at that level for display and reports. This numerical subdivision therefore defines neither a physical cable cut nor a new design segment.
+
+Shorter pieces allow a finer calculation of equilibrium along the cable but increase calculation time. Compare depths and tensions obtained with **50 m**, then **25 m** and **10 m**, to check that they stabilise and choose a suitable compromise for the mooring. **Summary** shows the value used for each simulation.
 
 | | V1 | V2 |
 | --- | --- | --- |
@@ -135,20 +139,21 @@ V2 adds post-release indicators that were not part of the historical V1 report s
 | Last float arrival time | Time for the deepest recoverable float to reach the surface |
 | Head Ascent Speed chart | Speed vs time during ascent |
 
-The ascent model reuses the same 1D vertical integrator as launch. It considers the recoverable branch up to the release, uses net upward buoyancy as drive force, and applies scalar current interpolation for drift. It does not model vector currents or horizontal line dynamics.
+After the release is triggered, the calculation considers the recoverable part of the mooring, from the head of line down to and including the release. The release’s weight, contribution to inertial mass, and drag are therefore included in the ascent calculation. Ascent is calculated with the same vertical-motion integration method as launch, but with a net upward force when buoyancy is sufficient.
+
+Horizontal drift of the head of line is estimated by accumulating the current speed at the depths traversed during ascent. The profile supplies speed as a function of depth, without direction: the calculation therefore estimates a drift distance, not a trajectory or a geographical arrival position. It does not represent the two horizontal current components, `u(z)` and `v(z)`, separately, or solve the horizontal motion of the whole mooring.
 
 ### Clamped instruments
 
-In V1, clamped pairs were solved as combined drag/weight entries in the main loop.
+**In V1**, an attached element and its supporting segment were stored together as a pair `[support, attached element]`, with a single attachment position. This model allowed **only one attached element per supporting segment**; it did not support several instruments at different positions on the same segment.
 
-In V2:
+For static equilibrium, the solver summed the weights of the support and attached element, together with their drag contributions (coefficient × projected area). Line length and stretch remained those of the support: the instrument’s length was not added to the cable length. When the support was subdivided for calculation, the pair remained on the first piece; subsequent pieces contained only the support. The displayed instrument position was then determined from its attachment ratio along the full support length.
 
-- clamped instruments are attached through `support_segment_id` and `clamp_ratio` or `target_depth_m`;
-- the preprocessor can infer a clamp ratio from target depth;
-- wet weight and projected area are carried by the supporting rope segment in `_build_effective_segments`;
-- chart and report positions are interpolated along the support with `_clamped_segment_chart_points`, including on discretised rope pieces.
+**In V2**, each clamped instrument remains a separate project segment, linked to its support by `support_segment_id`. **Several instruments can share the same rope or cable**, each with its own attachment ratio (`clamp_ratio`) or target depth (`target_depth_m`). Preprocessing determines the ratio from the target depth when needed.
 
-The physical effect on the main line is equivalent; the implementation is simpler and aligns with the segment editor model.
+For static equilibrium, each instrument is assigned to the **calculation piece corresponding to its position on the support**. Its wet weight and drag contributions are added to those of that piece. It is not an additional element in series along the line and does not add its length to the support length. Its chart position and simulated depth are calculated along the discretised support.
+
+V2 therefore retains the principle of a load carried by its support, while adding multiple attachments and allocating loads according to each instrument’s position.
 
 ## Reporting
 

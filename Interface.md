@@ -29,7 +29,7 @@ Incompatible constraints, invalid lengths, unresolved auto ropes, out-of-support
 
 | Level | Contents | What belongs to it |
 | --- | --- | --- |
-| Mooring tabs above the designer | One station or variant per tab. | Its configuration, current profile, selection, undo/redo history and simulations. |
+| Mooring tabs above the designer | One mooring or variant per tab. | Its configuration, current profile, selection, undo/redo history and simulations. |
 | **Conception**, **No current**, **Current 1**, etc. | Editable design and calculations for the active mooring. | A matching simulated plan for each result; simulated plans are read-only. |
 
 **File > New mooring** and **Open mooring** add tabs. Opening an already open file selects its tab. Drag tabs to reorder them; their order and the active tab are restored on restart. Simulations must then be run again.
@@ -38,16 +38,16 @@ A saved tab uses the filename; its tooltip shows the full path and internal proj
 
 Save and report commands apply to the active mooring. Closing a tab or the application offers to save modified projects; cancelling keeps the project open. **Save As** protects files already open in another tab.
 
-## Duplicate a station or reuse part of a line
+## Duplicate a mooring or reuse part of a line
 
 **Duplicate mooring** creates a complete copy in a new unsaved tab, preserving current profile, constraints, locked ropes, adjustment role and clamped instruments. Simulation results are not copied.
 
 Suggested campaign workflow:
 
-1. Design and save the reference station.
+1. Design and save the reference mooring.
 2. Duplicate it through **File** or its tab's context menu.
 3. Adapt bathymetry, review imposed positions and correct lengths as needed.
-4. Save the new station in its own file, then simulate its currents.
+4. Save the new mooring in its own file, then simulate its currents.
 
 To transfer part of the line, focus the designer:
 
@@ -61,7 +61,7 @@ To transfer part of the line, focus the designer:
 
 The editor describes the last selected segment, while copy uses the **whole highlighted group**. Shortcuts retain their usual text-editing functions in input fields.
 
-Paste follows **Insert: Before / After**, or inserts into an empty line. A support and its clamped instruments travel together; selecting a clamped instrument includes its support and siblings. Lengths, locks, constraints and ratios are preserved. Positions are converted between surface/bottom references or different bathymetries to preserve physical immersion: review them for the new station.
+Paste follows **Insert: Before / After**, or inserts into an empty line. A support and its clamped instruments travel together; selecting a clamped instrument includes its support and siblings. Lengths, locks, constraints and ratios are preserved. Positions are converted between surface/bottom references or different bathymetries to preserve physical immersion: review them for the new mooring.
 
 Paste refuses a second `ajustable` rope or several `auto` ropes in one interval. Cut and paste can be undone independently in the source and destination projects.
 

@@ -75,7 +75,7 @@ For each instrument clamped on a rope or cable segment, the design view and the 
 
 Marking **restarts on every new rope segment**: distances are local to the support piece, not accumulated along the main line.
 
-When the **first** instrument on a segment sits near its upper end, the software does not use the exact mechanical end (splice, shackle, termination hardware) as the measurement origin. It applies a **configurable tail margin, 2.6 m by default**, inherited from V1 and common workshop practice: the reference is shifted 2.6 m below the rope top, leaving an operational tail length before the first attachment point. Clamps lower on the same segment still use a geometric distance from the actual segment top.
+When the **first** instrument on a segment sits near its upper end, the software does not use the exact mechanical end (splice, shackle, termination hardware) as the measurement origin. It applies a **configurable tail margin, 2.6 m by default**, inherited from V1 and common workshop practice: the reference is shifted from this length below the rope top, leaving an operational tail length before the first attachment point. Clamps lower on the same segment still use a geometric distance from the actual segment top.
 
 ## Discretisation and calculation accuracy
 

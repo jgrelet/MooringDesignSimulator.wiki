@@ -7,8 +7,8 @@ Le wiki couvre les évolutions jusqu'à **v2.1.0-RC8**. Commencer par le [guide 
 ### Une interface utilisateur pour concevoir et simuler simultanément un ou plusieurs mouillages océanographiques de subsurface
 
 - **Contraintes explicites** : imposer ou libérer chaque position, protéger les longueurs préparées, appliquer une correction proposée. Les cadenas et couleurs distinguent positions imposées, longueurs verrouillées et cordage `ajustable`.
-- **Plusieurs mouillages ouverts** : onglets indépendants, réorganisation, renommage et restauration de la session ; chaque station conserve ses paramètres et son historique.
-- **Duplication et copier/coller** : dupliquer une station complète ou transférer un groupe de segments avec ses instruments clampés ; Ctrl+A sélectionne toute la ligne.
+- **Plusieurs mouillages ouverts** : onglets indépendants, réorganisation, renommage et restauration de la session ; chaque mouillage conserve ses paramètres et son historique.
+- **Duplication et copier/coller** : dupliquer un mouillage complet ou transférer un groupe de segments avec ses instruments clampés ; Ctrl+A sélectionne toute la ligne.
 - **Comparaison des simulations** : référence **No current**, onglets **Current 1**, **Current 2**, etc., chacun associé à son plan simulé en lecture seule. Détacher les résultats permet de consulter les graphes et le diagramme ensemble.
 - **Lecture des résultats** : survol interactif, sélection liée aux tableaux, profondeur nominale/simulée et variation d'immersion Δz ; analyse de récupération après rupture.
 - **Présentation et atelier** : choix persistant d'une ou deux colonnes, aperçu PDF intégré et fiche de préparation A3 avec champs S/N.
@@ -34,7 +34,7 @@ English version: [Home (English)](Home).
 - Bibliothèque Excel avec cache SQLite local.
 - Profils de courant éditables : saisie manuelle, import/export `CSV/TXT` et import `NetCDF`.
 - Import/export des projets au format V1 historiques (fichiers `.py`).
-- Pipeline de simulation complet : adaptateur, preprocessor, solveur, tableaux, graphes, rapport PDF.
+- Chaîne de traitement de simulation complète : adaptateur, prétraitement, solveur, tableaux, graphes, rapport PDF.
 - Rapports enrichis : synthèse, segments, inventaire, graphes, déploiement/récupération, marquage des câbles et cordages.
 - Vue d'ensemble des évolutions V1→V2 : [Évolutions V1→V2](Evolutions-fr) ([English](Evolutions)).
 

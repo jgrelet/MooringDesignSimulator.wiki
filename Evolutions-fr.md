@@ -1,12 +1,12 @@
 # Évolutions V1 → V2
 
-Cette page décrit comment **Mooring Design Simulator v2** prolonge l'application V1 historique : architecture, modèle de simulation, restitution et sorties opérationnelles. Elle s'adresse aux contributeurs et aux utilisateurs avancés qui doivent comprendre ce qui a changé dans le pipeline physique et dans les résultats affichés.
+Cette page décrit comment **Mooring Design Simulator v2** prolonge l'application V1 originale : architecture, modèle de simulation, restitution et sorties opérationnelles. Elle s'adresse aux contributeurs et aux utilisateurs avancés qui doivent comprendre ce qui a changé dans la chaîne de traitement physique et dans les résultats affichés.
 
 English version: [V1 to V2 evolution (English)](Evolutions).
 
 ## Périmètre et références
 
-La V2 conserve la formulation statique de la V1 (`simulation_solver.py` reprend explicitement les équations legacy). Le rapport de stage d'Arnaud Le Fur documente un état intermédiaire de la V1 ; la référence utile pour comparer les comportements reste le code V1 actuel dans le dépôt `Mooring-simulator`, complété par les notes du dépôt principal :
+La V2 conserve la formulation statique de la V1 (`simulation_solver.py`, reprend explicitement les équations originales). Le rapport de stage d'Arnaud Le Fur documente un état intermédiaire de la V1 ; la référence utile pour comparer les comportements reste le code V1 actuel dans le dépôt `Mooring-simulator`, complété par les notes du dépôt principal :
 
 - [Modélisation](Modelisation-fr) — conventions et interprétation des résultats
 
@@ -14,10 +14,10 @@ La V2 conserve la formulation statique de la V1 (`simulation_solver.py` reprend 
 
 La V2 s'organise en quatre couches :
 
-1. **IHM (PySide6)** — workspace de conception, éditeur de segments, résultats, export PDF
+1. **IHM (PySide6)** — vue de conception, éditeur de segments, résultats, export PDF
 2. **Persistance projet** — projets SQLite (`*.mooring.sqlite3`), import/export JSON, import V1 `.py`
 3. **Bibliothèque** — source Excel avec cache SQLite
-4. **Pipeline simulation** — adaptateur → preprocessor → solveur → IHM et rapport
+4. **Chaîne de traitement de simulation** — adaptateur → prétraitement → solveur → IHM et rapport
 
 ```text
 main.py
@@ -42,7 +42,7 @@ Le solveur (`simulation_solver.py`) combine équilibre statique, discrétisation
 
 Chaque segment porte un angle d'inclinaison `α`, résolu itérativement de la tête de ligne vers l'ancre.
 
-La traînée normale et tangentielle suit la forme legacy :
+La traînée normale et tangentielle suit la formulation originale de la V1 :
 
 ```text
 Tn = 0.5 * rho * Cn * S * (V * cos(alpha))^2
@@ -58,22 +58,26 @@ Fy = Tt * cos(alpha) - Tn * sin(alpha) + P[i] + Fy[i-1]
 
 La V2 calcule l'angle avec `atan2`, puis replie le résultat vers la convention historique `atan(Fx/Fy)`. La masse volumique en statique est `1028 kg/m³` ; les profondeurs sont positives vers le bas.
 
-Par rapport à la V1, la récurrence et la forme de la traînée sont identiques. La V2 ajoute la gestion explicite du mode de profondeur, la normalisation en preprocessor et une séparation claire entre segments utilisateur et `solver_segments` internes.
+Par rapport à la V1, la récurrence des efforts et la formulation de la traînée sont conservées. Avant le calcul, la V2 prépare les données dans un module de **prétraitement** (`simulation_preprocessor`) : résolution des longueurs `auto`, détermination des positions de fixation manquantes et recalcul des masses et surfaces des câbles et cordages à partir des longueurs obtenues. Ce module produit ensuite les **tronçons de calcul** (`solver_segments`), distincts des segments définis dans le projet. Leur découpage est piloté par le réglage **Simulation max rope piece (m)**, détaillé ci-dessous.
 
 ### Discrétisation des longs câbles et cordages
 
-Les câbles et cordages sont découpés en tronçons de 50 m maximum par défaut, selon la variables **Simulation max rope piece**. Les réglages enregistrés sont conservés ; comparer avec 25 m puis 10 m pour contrôler la convergence. Summary indique la valeur utilisée.
+Dans **Global configuration**, le réglage **Simulation max rope piece (m)** fixe la longueur maximale nominale, avant allongement, des tronçons de câble ou de cordage utilisés par le solveur statique. Sa valeur par défaut est **50 m** ; une valeur déjà enregistrée est conservée.
+
+Un segment plus long que cette limite est divisé en tronçons de même longueur : par exemple, un câble de **120 m** avec une limite de **50 m** donne **trois tronçons de calcul de 40 m**. Sa masse et sa surface projetée sont réparties entre ces tronçons. Le câble reste un seul segment dans le projet et les résultats sont regroupés à ce niveau pour l’affichage et les rapports. Ce découpage numérique ne définit donc ni une coupe physique du câble ni un nouveau segment dans la conception.
+
+Des tronçons plus courts permettent un calcul plus fin de l’équilibre le long du câble, mais augmentent le temps de calcul. Comparer les profondeurs et les tensions obtenues avec **50 m**, puis **25 m** et **10 m**, pour vérifier leur stabilisation et choisir le compromis adapté au mouillage. La rubrique **Summary** affiche la valeur utilisée pour chaque simulation.
 
 | | V1 | V2 |
 | --- | --- | --- |
 | Mécanisme | Découpe inline dans `simulate_window.py` (`l_max = 10`) | `simulation_preprocessor.py` produit des `solver_segments` |
 | Sortie | Pièces résolues dans la boucle UI | Physique sur les solver segments, agrégation vers les segments métier |
 
-La discrétisation devient ainsi visible dans le pipeline et testable indépendamment de l'interface.
+La discrétisation devient ainsi visible dans la chaîne de traitement et testable indépendamment de l'interface.
 
 ### Allongement des câbles et cordages
 
-L'allongement suit le polynôme legacy sur le pourcentage de charge de rupture :
+L'allongement suit le polynôme original sur le pourcentage de charge de rupture :
 
 ```text
 ratio = (100 / g) * (F / F_rupture)
@@ -101,7 +105,7 @@ dV/dt = b - a * V^2
 T_max(i) = k_i * V^2 + T_i
 ```
 
-La V1 estimait les tensions de lancement à partir de la vitesse terminale. La V2 intègre le déploiement pas à pas avec immersion progressive (`_run_launch_model`). La masse volumique au lancement reste `1025 kg/m³` (legacy V1) ; le statique utilise `1028 kg/m³`.
+La V1 estimait les tensions de lancement à partir de la vitesse terminale. La V2 intègre le déploiement pas à pas avec immersion progressive (`_run_launch_model`). La masse volumique au lancement reste `1025 kg/m³` (valeur conservée de la V1 originale) ; le statique utilise `1028 kg/m³`.
 
 ### Guidage du poids de lest
 
@@ -121,7 +125,7 @@ L'interface avertit si le lest choisi est trop léger ou au-dessus de la borne s
 
 Pour chaque point de rupture au-dessus du largueur, la V2 calcule la flottabilité résiduelle de la branche supérieure récupérable. L'abscisse est la flottabilité restante (N), l'ordonnée la profondeur au point de rupture.
 
-Le profil est limité à la partie récupérable au-dessus du release, ce qui correspond à l'analyse opérationnelle de récupération.
+Le profil est limité à la partie récupérable au-dessus du largueur, ce qui correspond à l'analyse opérationnelle de récupération.
 
 ### Récupération après largage
 
@@ -135,20 +139,21 @@ La V2 ajoute des indicateurs absents du jeu de sorties historique V1 :
 | Last float arrival time | Arrivée en surface de la dernière flottabilité récupérable |
 | Head Ascent Speed | Courbe vitesse / temps |
 
-Le modèle réutilise l'intégrateur vertical du lancement, sur la branche récupérable jusqu'au release. Le courant est scalaire ; il n'y a pas encore de modèle vectoriel `u(z)` / `v(z)`.
+Après déclenchement du largueur, le calcul porte sur la partie récupérable du mouillage, de la tête de ligne jusqu’au largueur inclus. Le poids, la contribution à la masse inertielle et la traînée du largueur sont donc pris en compte dans le calcul de remontée. Sa remontée est calculée avec la même méthode d’intégration du mouvement vertical que pour la mise à l’eau, mais avec une force résultante dirigée vers le haut lorsque la flottabilité est suffisante.
+
+La dérive horizontale de la tête de ligne est estimée en cumulant, pendant sa remontée, la vitesse du courant aux profondeurs traversées. Le profil utilisé fournit une vitesse en fonction de la profondeur, sans direction : le calcul estime donc une distance de dérive, pas une trajectoire ni une position géographique d’arrivée. Il ne représente pas séparément les deux composantes horizontales du courant, `u(z)` et `v(z)`, et ne résout pas le mouvement horizontal de l’ensemble du mouillage.
 
 ### Instruments clampés
 
-En V1, les paires clampées étaient traitées comme des entrées combinées dans la boucle principale.
+**En V1**, un élément fixé et son segment porteur étaient enregistrés dans une même entrée sous la forme d’une paire `[support, élément fixé]`, avec une seule position de fixation. Ce modèle permettait **un seul élément fixé par segment porteur** ; il ne gérait pas plusieurs instruments fixés à différentes positions sur un même segment.
 
-En V2 :
+Pour l’équilibre statique, le solveur additionnait les poids du support et de l’élément fixé, ainsi que leurs contributions à la traînée (coefficient × surface projetée). La longueur de la ligne et l’allongement restaient ceux du support : la longueur de l’instrument n’était pas ajoutée à celle du câble. Lorsque le support était découpé pour le calcul, la paire restait associée au premier tronçon ; les tronçons suivants ne contenaient que le support. La position affichée de l’instrument était ensuite déterminée à partir du ratio de fixation sur la longueur totale du support.
 
-- rattachement via `support_segment_id` et `clamp_ratio` ou `target_depth_m` ;
-- inférence du ratio de clampage à partir de la profondeur cible si nécessaire ;
-- poids mouillé et surface projetée portés par le tronçon support (câble ou cordage) ;
-- position graphique interpolée le long du support, y compris sur les tronçons discretisés.
+**En V2**, chaque instrument fixé reste un segment distinct du projet, relié à son support par `support_segment_id`. **Plusieurs instruments peuvent partager le même câble ou cordage**, chacun avec son ratio de fixation (`clamp_ratio`) ou sa profondeur cible (`target_depth_m`). Le prétraitement détermine le ratio à partir de la profondeur cible si nécessaire.
 
-L'effet physique sur la ligne principale est équivalent ; l'implémentation est alignée avec l'éditeur de segments V2.
+Pour l’équilibre statique, chaque instrument est rattaché au **tronçon de calcul correspondant à sa position sur le support**. Son poids mouillé et ses contributions à la traînée sont ajoutés à ceux de ce tronçon. Il ne constitue pas un élément supplémentaire en série dans la ligne et n’ajoute pas sa longueur à celle du support. Sa position graphique et sa profondeur simulée sont calculées le long du support discrétisé.
+
+La V2 conserve ainsi le principe d’une charge portée par le support, tout en ajoutant le multi-clampage et une affectation des charges selon la position de chaque instrument.
 
 ## Reporting
 
@@ -167,7 +172,7 @@ Le **marquage des câbles et cordages** liste, pour chaque tronçon, les distanc
 | Projets | Persistance SQLite, échange JSON, réouverture avec profil de courant |
 | Bibliothèque | Cache SQLite pour rechargement plus rapide |
 | Courant | Saisie, import CSV/TXT/NetCDF, stockage dans le projet |
-| Pipeline | Modules adaptateur / preprocessor / solveur / reporting explicites |
+| Chaîne de traitement | Modules explicites : adaptateur / prétraitement / solveur / restitution |
 | Câbles et cordages | `solver_segments` consommés par le solveur ; boucle de couplage d'allongement |
 | Lancement | Modèle à immersion progressive, séparé du statique |
 | Lest | Guidage min / deployment / recommended / max + avertissements |

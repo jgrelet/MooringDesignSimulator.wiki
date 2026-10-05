@@ -33,7 +33,7 @@ existantes sont adaptées si la copie est enregistrée dans un autre dossier.
 - Chaque **onglet** correspond à une famille de composants : `Terminals`, `Floats`,
   `Ropes`, `Instruments`, `Releases`, `Anchors`.
 - Chaque **ligne** (à partir de la ligne 2) est un composant de la bibliothèque.
-- Le **nom** (`Name`) doit être unique et stable : l'import legacy V1 résout les
+- Le **nom** (`Name`) doit être unique et stable : l'import des projets V1 originaux résout les
   composants par nom, pas par numéro de ligne.
 - Après modification : enregistrer le fichier Excel, puis **Reload current library**
   dans l'application. Les segments déjà présents dans le projet ouvert sont alors
@@ -82,7 +82,7 @@ positives**. Le libellé de colonne indique la nature physique :
 | `Anchors` | `Mass (kg, dry)` | masse mesurée dans l'air ; **vide** si le lest est calculé par la simulation |
 
 L'import vers `Library-v2.sqlite3` calcule alors les champs internes `mass_solver_kg`
-(signe solveur), `mass_submerged_kg` et, pour les ancres, `mass_dry_kg`. L'utilisateur
+(signe solveur), `mass_submerged_kg` et, pour les lests, `mass_dry_kg`. L'utilisateur
 ne manipule pas ces conventions internes.
 
 Convention **solveur** (invisible dans Excel) :
@@ -101,13 +101,13 @@ est la suivante :
 
 | Géométrie | Formule recommandée | Exemple Ø 1 m × L 1 m |
 |---|---|---|
-| **Cylindre vertical** (ancres, flotteurs compacts, instruments cylindriques) | Section circulaire $A = \dfrac{\pi D^2}{4}$ | **0,785 m²** (≈ $\pi/4$) |
+| **Cylindre vertical** (lests, flotteurs compacts, instruments cylindriques) | Section circulaire $A = \dfrac{\pi D^2}{4}$ | **0,785 m²** (≈ $\pi/4$) |
 | **Corde / câble cylindrique** (par mètre linéaire) | $A \approx D \times 1\,\text{m}$ (aire latérale par mètre) | Ø 8,5 mm → **0,0085 m²** |
 | **Corps compact** (instrument boîtier, terminal) | Surface frontale réelle ou section équivalente | mesure ou estimation |
 
 **Ne pas confondre** avec l'aire latérale $D \times L$ d'un cylindre vertical
 soumis à un courant horizontal (ex. 1,0 m² pour Ø 1 m × L 1 m). Utiliser 1,0 m²
-à la place de 0,785 m² **fausserait le volume déduit** pour les ancres, car
+à la place de 0,785 m² **fausserait le volume déduit** pour les lests, car
 l'application calcule :
 
 $$
@@ -142,7 +142,7 @@ tangentiel, $V$ la vitesse du courant et $\alpha$ l'angle du segment.
 
 ## 2. Feuille `Terminals`
 
-Extrémités de ligne (anneaux, têtes, connecteurs).
+Eléments de liaison entre les cables, cordages, élingues, instruments (manilles, anneaux).
 
 | Colonne | Unité | Comment la renseigner |
 |---|---|---|
@@ -159,7 +159,7 @@ Extrémités de ligne (anneaux, têtes, connecteurs).
 
 ## 3. Feuille `Floats`
 
-Flotteurs et corps légèrement flottants.
+Flotteurs et éléments à flottabilité positive.
 
 | Colonne | Unité | Comment la renseigner |
 |---|---|---|
@@ -173,7 +173,7 @@ Flotteurs et corps légèrement flottants.
 
 ## 4. Feuille `Ropes`
 
-Cordes, câbles, chaînes souples modélisées comme segments extensibles.
+Cordages, câbles, chaînes, élingues modélisées comme segments extensibles.
 
 | Colonne | Unité | Comment la renseigner |
 |---|---|---|
@@ -185,7 +185,7 @@ Cordes, câbles, chaînes souples modélisées comme segments extensibles.
 | `Polynomial coeff for stretch` (3 colonnes) | — | coefficients du polynôme d'allongement (voir §4.1) |
 | `Breaking strength (kg)` | kg | charge de rupture pour le calcul d'allongement |
 
-### 4.1 Allongement des cordes
+### 4.1 Allongement des cordages
 
 Pour une tension $T$ et une charge de rupture $F_r$ :
 
@@ -200,7 +200,7 @@ La longueur étirée est $L_{\text{étirée}} = L\,(1 + \varepsilon/100)$.
 
 ## 5. Feuille `Instruments`
 
-Capteurs et boîtiers clampés ou sur la ligne principale.
+Instruments de mesure (capteurs) sur la ligne principale ou clampés sur un cordage (câble, chaîne).
 
 | Colonne | Unité | Comment la renseigner |
 |---|---|---|
@@ -215,9 +215,9 @@ support dans le solveur.
 
 Pour `Terminals`, `Instruments` et `Releases`, renseigner directement la **masse
 immergée mesurée** (`Mass (kg, Wet)` / `Mass (Wet, kg)`). La géométrie de ces
-fournitures est souvent trop complexe pour déduire une masse immergée fiable à partir
-des seules dimensions ; la mesure atelier (peson après immersion en eau de mer) est
-la référence catalogue. L'import applique ensuite le signe solveur (valeur négative
+éléments est souvent trop complexe pour déduire une masse immergée fiable à partir
+des seules dimensions ; la mesure en atelier (avec un peson après immersion en eau de mer par exemple) est
+la référence catalogue (librairie). L'import applique ensuite le signe solveur (valeur négative
 pour la flottabilité, valeur positive pour la masse immergée) sans modifier la
 valeur positive saisie dans Excel.
 
@@ -225,7 +225,7 @@ valeur positive saisie dans Excel.
 
 ## 6. Feuille `Releases`
 
-Mécanismes de largage (séparateurs, hooks).
+Mécanismes de largage (largueurs simple ou double en tandem).
 
 Même structure que `Instruments` : masse immergée **mesurée** (**valeur positive**),
 longueur, aire projetée, coefficients de traînée.
@@ -234,7 +234,7 @@ longueur, aire projetée, coefficients de traînée.
 
 ## 7. Feuille `Anchors`
 
-Lests, trains de plomb, ancres lourdes.
+Lests, roues de train, acier moulé, chaînes, béton.
 
 | Colonne | Unité | Comment la renseigner |
 |---|---|---|
@@ -271,11 +271,11 @@ $$
 | Masse immergée | $1885 \times (1 - 1028/2400)$ | **≈ 1078 kg** |
 | Projected area | $\pi D^2 / 4$ | **0,785 m²** (0,786 acceptable) |
 
-### 7.3 Exemple : train de plomb acier (Rain train)
+### 7.3 Exemple : roues de train en acier (Rain train)
 
 - `Mass (kg, dry)` : **vide** — la masse à sec est calculée par la simulation (puis recopiée dans le projet si le champ était vide)
 - `Density (kg/m³)` : **7850**
-- `Length`, `Diameter`, `Projected area` : géométrie réelle du train de plomb
+- `Length`, `Diameter`, `Projected area` : géométrie réelle du lest
 
 ---
 
