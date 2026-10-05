@@ -63,7 +63,7 @@ ou service fournisseur (LPO, LOPS, IRD, …).
 
 | Grandeur | Symbole | Valeur dans l'application |
 |---|---|---|
-| Densité eau de mer | $\rho_e$ | 1028 kg/m³ |
+| Densité eau de mer | $\rho_e$ | 1025 kg/m³ |
 | Gravité | $g$ | 9,81 m/s² |
 | Acier | $\rho_a$ | 7850 kg/m³ |
 | Béton | $\rho_b$ | 2400 kg/m³ |
@@ -268,7 +268,7 @@ $$
 |---|---|---|
 | Volume | $V = \pi D^2 L / 4$ | 0,785 m³ |
 | Masse sèche | $m = \rho_b \times V$ | **1885 kg** |
-| Masse immergée | $1885 \times (1 - 1028/2400)$ | **≈ 1078 kg** |
+| Masse immergée | $1885 \times (1 - 1025/2400)$ | **≈ 1080 kg** |
 | Projected area | $\pi D^2 / 4$ | **0,785 m²** (0,786 acceptable) |
 
 ### 7.3 Exemple : roues de train en acier (Rain train)

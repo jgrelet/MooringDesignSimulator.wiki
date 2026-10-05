@@ -60,7 +60,7 @@ The **`Laboratory`** column replaces **`Category`** without changing meaning.
 
 | Quantity | Symbol | Application value |
 |---|---|---|
-| Seawater density | $\rho_e$ | 1028 kg/m³ |
+| Seawater density | $\rho_e$ | 1025 kg/m³ |
 | Gravity | $g$ | 9.81 m/s² |
 | Steel (catalogue) | $\rho_a$ | 7850 kg/m³ |
 | Concrete (catalogue) | $\rho_b$ | 2400 kg/m³ |

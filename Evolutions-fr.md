@@ -56,9 +56,15 @@ Fx = Tn * cos(alpha) + Tt * sin(alpha) + Fx[i-1]
 Fy = Tt * cos(alpha) - Tn * sin(alpha) + P[i] + Fy[i-1]
 ```
 
-La V2 calcule l'angle avec `atan2`, puis replie le résultat vers la convention historique `atan(Fx/Fy)`. La masse volumique en statique est `1028 kg/m³` ; les profondeurs sont positives vers le bas.
+La V2 calcule l'angle avec `atan2`, puis replie le résultat vers la convention historique `atan(Fx/Fy)`. La masse volumique en statique est `1025 kg/m³` ; les profondeurs sont positives vers le bas.
 
 Par rapport à la V1, la récurrence des efforts et la formulation de la traînée sont conservées. Avant le calcul, la V2 prépare les données dans un module de **prétraitement** (`simulation_preprocessor`) : résolution des longueurs `auto`, détermination des positions de fixation manquantes et recalcul des masses et surfaces des câbles et cordages à partir des longueurs obtenues. Ce module produit ensuite les **tronçons de calcul** (`solver_segments`), distincts des segments définis dans le projet. Leur découpage est piloté par le réglage **Simulation max rope piece (m)**, détaillé ci-dessous.
+
+### Masse volumique de l’eau de mer : différence avec la V1
+
+La V1 originale utilisait **1028 kg/m³ en statique**. La V2 adopte une valeur standard unique de **1025 kg/m³ (1,025 g/cm³)** pour toute la chaîne de traitement, avec ou sans courant. Les premières versions de la V2 utilisaient encore 1028 kg/m³ en statique et 1025 kg/m³ pour le lancement et la remontée ; cette différence interne est supprimée.
+
+La nouvelle valeur intervient dans la traînée et les conversions de masse sèche/immergée. Elle peut donc modifier légèrement les tensions, la géométrie sous courant et les masses de lest calculées par rapport aux résultats antérieurs. Les masses immergées saisies directement dans la bibliothèque restent des données du catalogue. Relancer la simulation pour obtenir les résultats avec cette convention ; les anciens projets ne sont pas réécrits automatiquement.
 
 ### Discrétisation des longs câbles et cordages
 
@@ -105,7 +111,7 @@ dV/dt = b - a * V^2
 T_max(i) = k_i * V^2 + T_i
 ```
 
-La V1 estimait les tensions de lancement à partir de la vitesse terminale. La V2 intègre le déploiement pas à pas avec immersion progressive (`_run_launch_model`). La masse volumique au lancement reste `1025 kg/m³` (valeur conservée de la V1 originale) ; le statique utilise `1028 kg/m³`.
+La V1 estimait les tensions de lancement à partir de la vitesse terminale. La V2 intègre le déploiement pas à pas avec immersion progressive (`_run_launch_model`). Le lancement et la remontée utilisent la même masse volumique de l’eau de mer que l’équilibre statique : **1025 kg/m³**.
 
 ### Guidage du poids de lest
 
@@ -182,7 +188,7 @@ Le **marquage des câbles et cordages** liste, pour chaque tronçon, les distanc
 
 ## Hypothèses et limites du modèle
 
-- Les calculs statiques utilisent une masse volumique de l’eau de mer de 1028 kg/m³ ; le modèle de transit de lancement/remontée hérité de V1 utilise 1025 kg/m³.
+- Tous les calculs utilisent une masse volumique standard de l’eau de mer de **1025 kg/m³ (1,025 g/cm³)** : équilibre statique avec ou sans courant, lancement, remontée et conversions de masse sèche/immergée.
 - **Max structural anchor** est une borne supérieure théorique fondée sur la résistance à la rupture au lancement, pas une recommandation opérationnelle de lest.
 - La dérive de récupération est estimée à partir d’un profil scalaire de vitesse du courant pendant la remontée ; le calcul ne modélise pas séparément les composantes horizontales `u(z)` et `v(z)` ni leur direction.
 

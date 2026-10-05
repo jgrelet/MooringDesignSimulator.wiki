@@ -56,9 +56,15 @@ Fx = Tn * cos(alpha) + Tt * sin(alpha) + Fx[i-1]
 Fy = Tt * cos(alpha) - Tn * sin(alpha) + P[i] + Fy[i-1]
 ```
 
-V2 uses `atan2` for angle resolution, then folds the result back to the historical `atan(Fx/Fy)` convention. Water density in static mode is `1028 kg/m³`; depth is positive downward.
+V2 uses `atan2` for angle resolution, then folds the result back to the historical `atan(Fx/Fy)` convention. Water density in static mode is `1025 kg/m³`; depth is positive downward.
 
 Compared with V1, the force recurrence and drag formulation are retained. Before calculation, V2 prepares the data in a **preprocessing** module (`simulation_preprocessor`): resolving `auto` lengths, determining missing attachment positions, and recalculating rope and cable masses and areas from the resulting lengths. This module then produces **calculation pieces** (`solver_segments`), distinct from the segments defined in the project. Their subdivision is controlled by **Simulation max rope piece (m)**, explained below.
+
+### Seawater density: difference from V1
+
+The original V1 used **1028 kg/m³ for static equilibrium**. V2 adopts a single standard value of **1025 kg/m³ (1.025 g/cm³)** throughout the calculation chain, with or without current. Earlier V2 versions still used 1028 kg/m³ for static equilibrium and 1025 kg/m³ for launch and recovery; this internal difference is removed.
+
+The new value affects drag and dry/submerged mass conversions. It can therefore slightly change tensions, geometry under current and calculated anchor masses compared with earlier results. Submerged masses entered directly in the library remain catalogue data. Run the simulation again to obtain results with this convention; existing projects are not automatically rewritten.
 
 ### Long-rope discretisation
 
@@ -105,7 +111,7 @@ dV/dt = b - a * V^2
 T_max(i) = k_i * V^2 + T_i
 ```
 
-V1 estimated launch tensions from terminal fall speed. V2 integrates the deployment step by step with progressive immersion (`_run_launch_model`), which better reflects how drag builds as more of the line enters the water. Launch water density remains `1025 kg/m³`, matching legacy V1 behaviour; static calculations use `1028 kg/m³`.
+V1 estimated launch tensions from terminal fall speed. V2 integrates the deployment step by step with progressive immersion (`_run_launch_model`), which better reflects how drag builds as more of the line enters the water. Launch and recovery use the same seawater density as static equilibrium: **1025 kg/m³**.
 
 ### Anchor weight guidance
 
@@ -182,7 +188,7 @@ Reports also include inventory, primary charts (mooring profile, backup, launch 
 
 ## Model assumptions and limitations
 
-- Static calculations use a seawater density of 1028 kg/m³; the legacy launch/recovery transit model uses 1025 kg/m³.
+- All calculations use a standard seawater density of **1025 kg/m³ (1.025 g/cm³)**: static equilibrium with or without current, launch, recovery and dry/submerged mass conversions.
 - **Max structural anchor** is a theoretical upper bound based on breaking strength during launch, not an operational ballast recommendation.
 - Recovery drift is estimated from a scalar current-speed profile during ascent; the calculation does not model separate horizontal components `u(z)` and `v(z)` or their direction.
 
