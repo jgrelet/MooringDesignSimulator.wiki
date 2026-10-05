@@ -38,6 +38,9 @@ The application also supports:
 - import/export in the legacy V1 format (`.py` files), with compatibility checks; see the dedicated sections below
 
 ## Several moorings for a campaign
+
+Save and Save As are available only when the active designer contains at least one segment. Closing the last tab leaves an empty Untitled editor. Opening a project reuses the active unsaved empty editor if it has no pending edits, including when its working database was restored at startup. An already saved mooring or an empty mooring with edited project information or environmental settings keeps its own tab. New tabs reuse the loaded component library; after changing its Excel file, use **Library > Reload current library**. Use **Help > User documentation (Wiki)** to open the public English/French guide in your browser.
+
 Each open mooring has its own tab above the designer. **File > New mooring** and **Open mooring** add a project without replacing the others. Opening an already open file selects its tab. A ***** marks unsaved work. Each tab keeps its own bathymetry, depth reference, current profile, selection, simulation results and undo/redo history. Switching tabs returns to its existing views; detached simulation results are docked before switching to another mooring.
 
 **File > Duplicate mooring** copies the complete design and current profile to a new unsaved tab. Depth constraints, locked slings, adjustable rope and clamped instruments are retained. Simulation results are not copied: adapt the new mooring, save it under another filename and run its simulation. Save and report actions apply to the active tab. A file already open in another tab cannot be overwritten by Save As.
