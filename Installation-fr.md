@@ -23,3 +23,18 @@ Consulter les [instructions détaillées](https://github.com/jgrelet/MooringDesi
 ## Conserver une bibliothèque V1 lors de la migration
 
 Conserver une copie des bibliothèques personnalisées V1. La distribution V2 utilise `library/Library-v2.xls` et `Library-v2.sqlite3`. Pour une ancienne bibliothèque reconnue, utiliser la conversion proposée dans un fichier distinct ; ne pas remplacer son original. Les formats incompatibles sont refusés. Voir [Utilisation](UseApplication-fr).
+
+## Vérifier le téléchargement (SHA-256)
+
+Si la livraison fournit un fichier `mooringDesignSimulator-release.zip.sha256`, téléchargez-le à côté du ZIP avant de décompresser l’archive. Dans PowerShell, comparez les deux empreintes :
+
+```powershell
+Get-FileHash .\mooringDesignSimulator-release.zip -Algorithm SHA256
+Get-Content .\mooringDesignSimulator-release.zip.sha256
+```
+
+Elles doivent être identiques (sans tenir compte des majuscules/minuscules). Sur Linux, utilisez `sha256sum -c mooringDesignSimulator-release.zip.sha256` ; sur macOS, `shasum -a 256 -c mooringDesignSimulator-release.zip.sha256`.
+
+Après extraction, vérifiez de la même manière `mooringDesignSimulator.exe` avec `mooringDesignSimulator.exe.sha256`. Le fichier `SHA256SUMS-<version>.txt`, fourni séparément avec la livraison, regroupe les empreintes de l’exécutable, du ZIP et du changelog.
+
+Téléchargez les empreintes depuis la publication officielle. Une empreinte SHA-256 permet de vérifier l’intégrité du fichier par comparaison avec cette référence ; elle ne constitue pas une signature numérique de l’éditeur.
