@@ -85,6 +85,8 @@ Le passage entre **No current** et les onglets **Current** conserve la page de r
 
 **Mooring Profile** suit la géométrie des tronçons du solveur. Les marqueurs des flotteurs et des instruments, y compris ceux clampés à l’intérieur d’un cordage, se trouvent sur ce tracé dans les graphiques et les rapports.
 
+Dans **Mooring Profile**, le marqueur d’un flotteur ou d’un instrument de la ligne principale utilise la profondeur du début du segment affichée dans **Simulated depth** ; un instrument clampé utilise la profondeur de sa fixation. Les informations de survol évitent les libellés des instruments en choisissant le côté disponible ou en se décalant verticalement, et affichent les coordonnées avec deux décimales. Les points intermédiaires d’un cordage indiquent la profondeur locale du tronçon du solveur sur la courbe, plutôt que celle du début du cordage entier.
+
 ### Relier le diagramme, les tableaux et les graphes
 
 - **Segments** distingue **Design depth** et **Simulated depth** à l'extrémité haute du segment, ou à l'attache d'un instrument clampé. Les deux utilisent la référence du projet et affichent deux décimales.

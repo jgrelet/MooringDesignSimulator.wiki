@@ -85,6 +85,8 @@ Switching between **No current** and **Current** tabs retains the selected resul
 
 **Mooring Profile** follows the geometry of the solver pieces. Float and instrument markers, including instruments clamped inside a rope, lie on this line in the charts and reports.
 
+In **Mooring Profile**, a main-line float or instrument marker uses the segment-start depth shown in **Simulated depth**; a clamped instrument uses its attachment depth. Hover details avoid instrument labels by choosing the available side or moving vertically, and show coordinates to two decimal places. Intermediate rope points show the local solver-piece depth along the curve, rather than the start of the entire rope.
+
 ### Connect the diagram, tables and charts
 
 - **Segments** distinguishes **Design depth** and **Simulated depth** at the segment start or clamped attachment. Both use the project's reference and display two decimal places.
