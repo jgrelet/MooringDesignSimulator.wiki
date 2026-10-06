@@ -38,6 +38,10 @@ A saved tab uses the filename; its tooltip shows the full path and internal proj
 
 Save and report commands apply to the active mooring. Closing a tab or the application offers to save modified projects; cancelling keeps the project open. **Save As** protects files already open in another tab.
 
+## Replace a component
+
+Right-click a component in **Conception**, choose **Replace component type...**, then select a replacement from the library. Only the same component family is offered. This applies to all families and to clamped instruments. The segment keeps its position and constraints; ropes also keep their lengths and compatible clamped instruments. A clamped replacement keeps its support and attachment position. The new component supplies its physical properties and image. An incompatible clamp attachment is refused. Press **Esc** to cancel; the replacement can be undone.
+
 ## Duplicate a mooring or reuse part of a line
 
 **Duplicate mooring** creates a complete copy in a new unsaved tab, preserving current profile, constraints, locked ropes, adjustment role and clamped instruments. Simulation results are not copied.
@@ -76,6 +80,10 @@ Paste refuses a second `ajustable` rope or several `auto` ropes in one interval.
 5. Return to **Conception** to edit the mooring. Design changes invalidate results and close obsolete current comparisons.
 
 **Undock results** moves the reference and current tabs together into a separate window. Selecting a tab there still displays its matching plan. **Dock results** or closing the window restores the whole set. Switching moorings reintegrates the previous mooring's detached results.
+
+Switching between **No current** and **Current** tabs retains the selected result page and chart, including in the detached window, so you can compare the same information directly. A right-click or editing gesture on a simulated component reminds you to return to **Conception**.
+
+**Mooring Profile** follows the geometry of the solver pieces. Float and instrument markers, including instruments clamped inside a rope, lie on this line in the charts and reports.
 
 ### Connect the diagram, tables and charts
 

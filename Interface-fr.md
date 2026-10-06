@@ -38,6 +38,10 @@ Le nom d'un mouillage enregistré vient de son fichier ; l'infobulle donne le ch
 
 La sauvegarde et le rapport concernent le mouillage actif. Fermer un onglet ou l'application propose d'enregistrer les projets modifiés ; annuler conserve le projet ouvert. **Save As** protège les fichiers déjà ouverts dans un autre onglet.
 
+## Remplacer un composant
+
+Dans **Conception**, faire un clic droit sur un composant, choisir **Replace component type...**, puis sélectionner son remplaçant dans la bibliothèque. Seule la même famille de composants est proposée. Toutes les familles sont concernées, ainsi que les instruments clampés. Le segment conserve sa position et ses contraintes ; les cordages conservent aussi leurs longueurs et leurs instruments clampés compatibles. Un instrument clampé conserve son support et sa position de fixation. Le nouveau composant fournit ses propriétés physiques et son image. Une fixation incompatible est refusée. Appuyer sur **Échap** pour annuler ; le remplacement peut être annulé par **Undo**.
+
 ## Dupliquer un mouillage ou réutiliser une portion de ligne
 
 **Duplicate mooring** crée une copie complète dans un nouvel onglet non enregistré, avec courant, contraintes, cordages verrouillés, rôle ajustable et instruments clampés. Les résultats de simulation ne sont pas copiés.
@@ -76,6 +80,10 @@ Le collage refuse un deuxième cordage `ajustable` ou plusieurs `auto` dans un m
 5. Revenir à **Conception** pour modifier le mouillage. Une modification de conception invalide les résultats et ferme les comparaisons de courant devenues obsolètes.
 
 **Undock results** détache ensemble la référence et les résultats de la simulation dans une fenêtre séparée que l'on peut agrandir à souhait pour une expérience de lecture améliorée. La sélection d'un onglet dans cette fenêtre commande toujours l'affichage du plan correspondant. **Dock results** ou fermer la fenêtre réintègre l'ensemble dans la fenêtre principale. Passer à un autre mouillage réintègre les résultats détachés du précédent.
+
+Le passage entre **No current** et les onglets **Current** conserve la page de résultats et le graphique sélectionnés, y compris dans la fenêtre détachée, pour comparer directement les mêmes informations. Un clic droit ou un geste d’édition sur un composant simulé rappelle de revenir à **Conception**.
+
+**Mooring Profile** suit la géométrie des tronçons du solveur. Les marqueurs des flotteurs et des instruments, y compris ceux clampés à l’intérieur d’un cordage, se trouvent sur ce tracé dans les graphiques et les rapports.
 
 ### Relier le diagramme, les tableaux et les graphes
 
