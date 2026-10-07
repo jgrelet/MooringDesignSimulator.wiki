@@ -99,7 +99,7 @@ In **Mooring Profile**, a main-line float or instrument marker uses the segment-
 ## Display, reports and preparation
 
 - **Display columns**: choose **1 column** or **2 columns** in Conception; the choice persists across restarts.
-- Context menu: replace a rope or terminal with a compatible library component while keeping its position, length and attachments.
+- Context menu: replace any component, including a clamped instrument, with a component from the same library family; compatible positions, constraints and attachments are preserved.
 - Validate text fields with **Enter**; **Apply changes** is enabled for pending edits. Tooltips explain units and references; a wait cursor accompanies processing.
 - **Report > Generate report** opens the embedded preview with **Save PDF…** and **Print…**. The report lists open current profiles as depth/speed tables.
 - **File > Print > Mooring preparation sheet…** creates an A3 sheet before simulation, with instrument names and library-defined S/N fields.

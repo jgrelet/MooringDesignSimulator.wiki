@@ -1,8 +1,8 @@
 # Mooring Design Simulator v2 Wiki
 
-## v2.1.0-RC9 documentation
+## v2.1.0-RC10 documentation
 
-This wiki covers changes through **v2.1.0-RC9**. Start with the [interface guide](Interface), then see [Usage](UseApplication) and [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC9 is a prerelease; available archives are listed on [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
+This wiki covers changes through **v2.1.0-RC10**. Start with the [interface guide](Interface), then see [Usage](UseApplication) and [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC10 is a prerelease; available archives are listed on [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
 
 ### A user interface for simultaneously designing and simulating one or more subsurface oceanographic moorings
 

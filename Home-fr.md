@@ -1,8 +1,8 @@
 # Mooring Design Simulator v2 — Wiki
 
-## Documentation v2.1.0-RC9
+## Documentation v2.1.0-RC10
 
-Le wiki couvre les évolutions jusqu'à **v2.1.0-RC9**. Commencer par le [guide de l'interface](Interface-fr), puis consulter [Utilisation](UseApplication-fr) et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC9 est une préversion ; les archives disponibles sont listées sur [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
+Le wiki couvre les évolutions jusqu'à **v2.1.0-RC10**. Commencer par le [guide de l'interface](Interface-fr), puis consulter [Utilisation](UseApplication-fr) et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC10 est une préversion ; les archives disponibles sont listées sur [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
 
 ### Une interface utilisateur pour concevoir et simuler simultanément un ou plusieurs mouillages océanographiques de subsurface
 
