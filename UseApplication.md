@@ -26,6 +26,10 @@ In the `examples/` folder of the binary archive:
 
 After upgrading from v2.0.12, reload the library (**Library → Reload current library**) to pick up new terminal entries (shackles, ring, Dyneema thimble link).
 
+## Window size
+
+The application remembers the main window size, position and maximized state when it closes. Restored windows are adjusted to the available screen, including after changing monitors. On first launch, the window opens maximized. Resize it directly with the window borders; global configuration no longer has screen width or height fields. Accepting global configuration does not resize the main window.
+
 ## Project format
 
 The native working format is now an SQLite project file:

@@ -14,6 +14,10 @@ Ce guide décrit la version indiquée sur l’[accueil](Home-fr). Voir aussi [Gu
 6. Lancer la simulation.
 7. Consulter les résultats et générer le rapport PDF.
 
+## Taille de la fenêtre
+
+L’application mémorise la taille, la position et l’état maximisé de la fenêtre principale à sa fermeture. La restauration tient compte de l’écran disponible, notamment après un changement de moniteur. Au premier lancement, la fenêtre s’ouvre maximisée. La redimensionner directement avec ses bordures ; la configuration globale ne contient plus de champs de largeur ou hauteur d’écran. Valider la configuration globale ne redimensionne pas la fenêtre principale.
+
 ## Exemples fournis
 
 Dans le dossier `examples/` de l'archive installée :
