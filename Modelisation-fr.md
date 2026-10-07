@@ -101,3 +101,7 @@ Le résumé de simulation expose le guidage du lest :
 - **Max structural anchor** — borne théorique liée aux ruptures au lancement.
 
 Pour le détail des équations, du couplage d'allongement et des évolutions V1→V2 : [Évolutions V1→V2](Evolutions-fr) ou [version anglaise](Evolutions).
+
+## Lest recommandé et angle signé
+
+Le calcul du lest recommandé utilise la charge verticale et l’**amplitude** de la charge horizontale juste au-dessus du lest, avec le coefficient de sécurité existant de 1,5 : `Mimmergé = 1,5 × (V + 0,6 × |H|)`, où V et H sont les charges en kg-force. Un angle négatif décrit la géométrie de la ligne ; il ne doit pas soustraire la charge horizontale. Le résultat est converti en masse sèche selon la masse volumique du matériau du lest. Cette indication de dimensionnement ne simule ni la tenue au fond, ni le glissement, ni le basculement du lest.

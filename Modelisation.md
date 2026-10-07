@@ -108,3 +108,7 @@ Simulation summary now exposes anchor guidance for deployment:
 - **Max structural anchor** — theoretical upper bound from breaking-strength limits during launch
 
 For a detailed comparison with the V1 stage report, the solver equations, stretch coupling, and intentional V2 evolutions, see [V1 to V2 evolution](Evolutions) ([French](Evolutions-fr)).
+
+## Recommended anchor and signed inclination
+
+The recommended anchor calculation uses the vertical load and the **magnitude** of the horizontal load immediately above the anchor, with the existing safety factor of 1.5: `Mwet = 1.5 × (V + 0.6 × |H|)`, where V and H are loads in kg-force. A negative inclination describes the line geometry; it must not subtract the horizontal load. The result is converted to dry mass using the anchor material density. This remains sizing guidance, not a seabed holding, sliding or overturning simulation.

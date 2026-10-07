@@ -125,6 +125,8 @@ V2 exposes structured deployment guidance in the simulation summary and PDF:
 | Max structural anchor | Theoretical upper bound from breaking strength during launch |
 | Selected anchor | Ballast entered in the project |
 
+The recommended anchor calculation uses the vertical load and the **magnitude** of the horizontal load immediately above the anchor, with the existing safety factor of 1.5: `Mwet = 1.5 × (V + 0.6 × |H|)`, where V and H are loads in kg-force. A negative inclination describes the line geometry; it must not subtract the horizontal load. The result is converted to dry mass using the anchor material density. This remains sizing guidance, not a seabed holding, sliding or overturning simulation.
+
 The UI warns when the selected anchor is below the deployment or recommended value, or above the structural limit. The internal field `safe_anchor_weight_kg` is retained for compatibility and matches the recommended value.
 
 ### Backup profile

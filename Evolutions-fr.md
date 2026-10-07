@@ -125,6 +125,8 @@ La V2 expose un guidage structuré dans le résumé de simulation et le PDF :
 | Max structural anchor | Borne théorique liée aux charges de rupture au lancement |
 | Selected anchor | Lest saisi dans le projet |
 
+Le calcul du lest recommandé utilise la charge verticale et l’**amplitude** de la charge horizontale juste au-dessus du lest, avec le coefficient de sécurité existant de 1,5 : `Mimmergé = 1,5 × (V + 0,6 × |H|)`, où V et H sont les charges en kg-force. Un angle négatif décrit la géométrie de la ligne ; il ne doit pas soustraire la charge horizontale. Le résultat est converti en masse sèche selon la masse volumique du matériau du lest. Cette indication de dimensionnement ne simule ni la tenue au fond, ni le glissement, ni le basculement du lest.
+
 L'interface avertit si le lest choisi est trop léger ou au-dessus de la borne structurelle. Le champ interne `safe_anchor_weight_kg` est conservé et correspond au poids recommandé.
 
 ### Profil de sauvegarde (backup)
