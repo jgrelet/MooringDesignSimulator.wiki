@@ -95,6 +95,8 @@ Le classeur V2 et son cache SQLite portent des métadonnées de format. À l’o
 
 Les modifications et annuler/rétablir utilisent une base de travail. **Save / Save As** met à jour le fichier du projet. **Discard** abandonne les modifications non enregistrées et restaure le dernier enregistrement explicite au prochain lancement ; un projet jamais enregistré est supprimé s’il est abandonné.
 
+Ouvrir ou restaurer un mouillage enregistré conserve les propriétés sauvegardées de ses composants, même si la librairie a changé. Le chargement de la librairie pour son affichage ne marque pas le mouillage comme modifié. Pour actualiser ses composants depuis la librairie, sélectionner explicitement une librairie ou utiliser Library > Reload current library ; les composants modifiés nécessitent alors une sauvegarde et une nouvelle simulation.
+
 ## Workspace de conception
 
 Zone centrale d'édition comprenant :

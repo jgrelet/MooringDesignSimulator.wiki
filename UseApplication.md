@@ -99,6 +99,8 @@ The V2 workbook and SQLite cache carry format metadata. When opening a recognize
 
 Edits and undo/redo use a working database. **Save / Save As** updates the project file. **Discard** abandons unsaved edits and restores the last explicit save on next launch; a never-saved project is removed when discarded.
 
+Opening or restoring a saved mooring preserves its saved component properties, even if the library has changed. Loading the library for display does not mark the mooring as modified. To update its components from the library, explicitly select a library or use Library > Reload current library; changed components then require saving and a new simulation.
+
 ## Design workspace
 
 The central workspace is now the main editing area.
