@@ -96,6 +96,8 @@ Dans **Mooring Profile**, le marqueur d’un flotteur ou d’un instrument de la
 - **Mooring Profile** permet de suivre les instruments, leurs profondeurs et Δz. **Static Tension**, **Launch Tension**, **Launch Speed** et **Segment Angle** complètent l'analyse ; **Summary** expose aussi la convergence et les masses de lest sélectionnées ou recommandées.
 - **Rupture recovery** compare la récupération après rupture d'un terminal, avec ou sans largage du lest, et identifie les équipements concernés et les déficits de flottabilité. Le choix du terminal est synchronisé avec Conception.
 
+Lorsque les résultats sont périmés, cliquer sur **Run simulation** sous l'avertissement, dans n'importe quelle page de résultats, pour recalculer le mouillage courant avec ses conditions environnementales actuelles. Ce bouton déclenche la même action que la barre d'outils et le menu.
+
 ## Affichage, rapports et préparation
 
 - **Display columns** : choisir **1 column** ou **2 columns** dans Conception ; le choix est conservé au redémarrage.
