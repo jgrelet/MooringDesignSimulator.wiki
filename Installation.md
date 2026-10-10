@@ -4,21 +4,20 @@ French version: [Installation (français)](Installation-fr).
 
 ## Binary installation
 
-Choose a compatible archive from the files attached to the required GitHub release:
+Download the latest available version from GitHub or the OneDrive mirror:
 
-[Download the mooringDesignSimulator-v2 binaries](https://1drv.ms/f/c/be92ea594b94cdce/IgAfXMAZMKe4RaSl96BxX8dJAYGNgDWp-cUukze5fb-j1Eg?e=F0Br07)
+- [GitHub releases](https://github.com/jgrelet/MooringDesignSimulator/releases)
+- [OneDrive mirror](https://1drv.ms/f/c/be92ea594b94cdce/IgAfXMAZMKe4RaSl96BxX8dJAfWHU9u-r8ky-FK3yJPCdiw?e=hUyrJx) — an alternative when GitHub is unavailable.
 
 Download the archive for the target operating system, extract it into a working folder, then run the supplied executable.
 
 Keep the executable together with the `library/` and `examples/` folders.
 
-**Upgrading from v2.0.12** : replace the `library/` folder, then use **Library → Reload current library**.
-
 **Examples** : open `examples/demo/FC1.mooring.sqlite3` or import the V1 scripts `examples/demo/Luckyscale.py` / `examples/demo/Microrio.py` (see [How to use the application](UseApplication)).
 
 ## Installation and first use
 
-See the [detailed instructions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/INSTALLATION.md). This public repository contains documentation; the application source is maintained in a private repository.
+See the [detailed instructions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/INSTALLATION.md).
 
 ## Preserve a V1 library during migration
 
