@@ -7,7 +7,7 @@ French version: [Installation (français)](Installation-fr).
 Download the latest available version from GitHub or the OneDrive mirror:
 
 - [GitHub releases](https://github.com/jgrelet/MooringDesignSimulator/releases)
-- [OneDrive mirror](https://1drv.ms/f/c/be92ea594b94cdce/IgAfXMAZMKe4RaSl96BxX8dJAfWHU9u-r8ky-FK3yJPCdiw?e=hUyrJx) — an alternative when GitHub is unavailable.
+- [OneDrive mirror](https://1drv.ms/f/c/be92ea594b94cdce/IgAfXMAZMKe4RaSl96BxX8dJAfWHU9u-r8ky-FK3yJPCdiw?e=hUyrJx)
 
 Download the archive for the target operating system, extract it into a working folder, then run the supplied executable.
 

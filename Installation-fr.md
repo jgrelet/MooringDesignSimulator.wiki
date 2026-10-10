@@ -7,7 +7,7 @@ English version: [Installation](Installation).
 Télécharger la dernière version disponible depuis GitHub ou le miroir OneDrive :
 
 - [Versions sur GitHub](https://github.com/jgrelet/MooringDesignSimulator/releases)
-- [Miroir OneDrive](https://1drv.ms/f/c/be92ea594b94cdce/IgAfXMAZMKe4RaSl96BxX8dJAfWHU9u-r8ky-FK3yJPCdiw?e=hUyrJx) — une alternative lorsque GitHub est inaccessible.
+- [Miroir OneDrive](https://1drv.ms/f/c/be92ea594b94cdce/IgAfXMAZMKe4RaSl96BxX8dJAfWHU9u-r8ky-FK3yJPCdiw?e=hUyrJx)
 
 Téléchargez l'archive correspondant à votre système, extrayez-la dans un dossier de travail, puis lancez l'exécutable fourni.
 
