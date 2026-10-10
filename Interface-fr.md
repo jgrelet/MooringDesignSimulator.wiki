@@ -111,3 +111,13 @@ Dans la prochaine version, lorsque les résultats sont périmés, cliquer sur **
 - L'import/export V1 dispose de contrôles de compatibilité ; vérifier les noms dans la bibliothèque V1 pour éviter des composants omis lors de l'import dans V1.
 
 Voir [Utilisation](UseApplication-fr) pour les réglages détaillés et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) pour l'historique.
+
+## À venir après RC11 : cache et reprise de session
+
+**Configuration > Clean cache…** affiche le nombre et la taille des fichiers temporaires inutilisés et demande confirmation. Les mouillages ouverts, leur historique Annuler/Rétablir, les fichiers enregistrés, la configuration, les journaux et les copies référencées pour la reprise de session sont conservés. Les anciennes copies de récupération non référencées peuvent contenir du travail non enregistré et seront supprimées définitivement si vous confirmez. Fermer les autres instances, y compris les anciennes versions. Un fichier verrouillé ou inaccessible est signalé.
+
+À la fermeture normale, les historiques temporaires et les copies de travail des mouillages enregistrés sont supprimés ; les copies nécessaires à une reprise non enregistrée restent conservées. Sous Windows, la configuration se trouve dans `AppData/Local/mooringDesignSimulator`, les bases de travail dans `cache` et les journaux dans `Log`. Les paramètres et sessions de l’ancien dossier restent lisibles. Les journaux gardent une rotation de 5 Mo par fichier avec cinq sauvegardes. Une erreur de reprise distingue un fichier manquant d’un échec de lecture ; consulter **Help > View Logs** et rouvrir le fichier original. Ces changements ne sont pas encore distribués dans RC11.
+
+Les nouvelles configurations laissent l’auteur du projet vide ; le renseigner via **Configuration > Define project**.
+
+![Nettoyage du cache — à venir après RC11](images/cache-cleanup-unreleased.png)
