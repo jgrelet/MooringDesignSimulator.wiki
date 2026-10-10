@@ -1,5 +1,8 @@
 # Guide de l'interface
 
+> **À venir après RC11 (Unreleased)** : Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
+
+
 English version: [Interface guide](Interface).
 
 Cette page explique les parcours de conception et de comparaison de la version documentée sur l'[accueil](Home-fr). Les libellés en gras reprennent ceux de l'application. Pour les autres fonctions, voir [Utilisation](UseApplication-fr) et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md).

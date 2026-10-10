@@ -1,5 +1,8 @@
 # Interface guide
 
+> **Upcoming after RC11 (Unreleased)**: Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved. Older screenshots retain their version labels.
+
+
 French version: [Guide de l'interface](Interface-fr).
 
 This guide explains design and comparison workflows for the version documented on [Home](Home). Bold labels match the application. See [Usage](UseApplication) and [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) for other features.

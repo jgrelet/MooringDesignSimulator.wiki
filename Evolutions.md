@@ -1,5 +1,8 @@
 # V1 to V2 evolution
 
+> **Upcoming after RC11 (Unreleased)**: the default tail margin becomes 1 m for new configurations. Saved values are preserved; the 2.6 m descriptions below concern RC11.
+
+
 This page describes how **Mooring Design Simulator v2** extends the legacy V1 application: architecture, simulation model, reporting, and operational outputs. It is written for contributors and advanced users who need to understand what changed in the physics pipeline and in the user-facing results.
 
 French version: [Évolutions V1 → V2 (français)](Evolutions-fr).

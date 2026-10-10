@@ -1,5 +1,8 @@
 # Évolutions V1 → V2
 
+> **À venir après RC11 (Unreleased)** : la marge de queue par défaut passe à 1 m pour les nouvelles configurations. Les valeurs enregistrées sont conservées ; les descriptions à 2,6 m ci-dessous concernent RC11.
+
+
 Cette page décrit comment **Mooring Design Simulator v2** prolonge l'application V1 originale : architecture, modèle de simulation, restitution et sorties opérationnelles. Elle s'adresse aux contributeurs et aux utilisateurs avancés qui doivent comprendre ce qui a changé dans la chaîne de traitement physique et dans les résultats affichés.
 
 English version: [V1 to V2 evolution (English)](Evolutions).

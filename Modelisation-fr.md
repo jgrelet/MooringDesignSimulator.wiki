@@ -1,5 +1,8 @@
 # Modélisation
 
+> **À venir après RC11 (Unreleased)** : la marge de queue par défaut passe à 1 m pour les nouvelles configurations. Les valeurs enregistrées sont conservées ; les descriptions à 2,6 m ci-dessous concernent RC11.
+
+
 English version: [Modelisation](Modelisation).
 
 ## Périmètre fonctionnel

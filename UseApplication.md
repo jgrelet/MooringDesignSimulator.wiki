@@ -1,5 +1,8 @@
 # How to Use the Application
 
+> **Upcoming after RC11 (Unreleased)**: Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved. Older screenshots retain their version labels.
+
+
 French version: [Utilisation de l'application](UseApplication-fr).
 
 This guide describes the version listed on [Home](Home). See [Interface guide](Interface) for constraints, the two levels of tabs, duplication and simulation comparisons.

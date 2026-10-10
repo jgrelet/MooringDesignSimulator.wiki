@@ -1,5 +1,8 @@
 # Utilisation de l'application
 
+> **À venir après RC11 (Unreleased)** : Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
+
+
 English version: [How to Use the Application](UseApplication).
 
 Ce guide décrit la version indiquée sur l’[accueil](Home-fr). Voir aussi [Guide de l'interface](Interface-fr) pour les contraintes, les deux niveaux d'onglets, la duplication et les comparaisons de simulation.
