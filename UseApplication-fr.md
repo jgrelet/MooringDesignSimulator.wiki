@@ -318,3 +318,5 @@ L’export exige une bathymétrie positive et un lest en dernier sur la ligne pr
 Les nouvelles configurations laissent l’auteur du projet vide ; le renseigner via **Configuration > Define project**.
 
 ![Nettoyage du cache — à venir après RC11](images/cache-cleanup-unreleased.png)
+
+À la fermeture, les anciens paramètres et journaux sont archivés dans Log/legacy-storage ; l’ancien dossier dupliqué est supprimé uniquement s’il est vide. Les fichiers inconnus et les bases de récupération sont conservés.

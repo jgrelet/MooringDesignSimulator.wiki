@@ -344,3 +344,5 @@ Normal shutdown removes temporary histories and saved-mooring working copies; fi
 New configurations leave the project author blank; enter it through **Configuration > Define project**.
 
 ![Cache cleanup — upcoming after RC11](images/cache-cleanup-unreleased.png)
+
+On shutdown, old settings and logs are archived under Log/legacy-storage; the duplicated old directory is removed only when empty. Unknown files and recovery databases are kept.
