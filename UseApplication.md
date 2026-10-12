@@ -79,6 +79,19 @@ Current behavior:
 - the `Show library` action opens the spreadsheet-style dock when needed
 - the design workspace also exposes a visual component palette
 
+**Upcoming (Unreleased):** **Library > Show library** uses the same category-tab
+style as the application. Select a complete row, or double-click it to add the
+component. The compact **Filter** field searches names and properties across all
+categories while keeping the current tab open; use its clear button to restore
+all rows. The catalogue is read-only; drag column boundaries to adjust widths and
+use the scrollbars for additional properties. The dock title bar has larger buttons,
+including a red close button. The panel title bar lets you detach
+or close it; double-click the title bar to dock or undock it.
+
+![Upcoming library browser with category tabs and a compact filter](images/library-browser-unreleased.png)
+
+*Upcoming library browser (Unreleased), with an instrument selected and larger dock controls.*
+
 You can add components from the selected library row using:
 
 - `Add selected`

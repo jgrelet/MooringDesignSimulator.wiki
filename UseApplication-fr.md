@@ -75,6 +75,21 @@ Comportement actuel :
 - l'action `Show library` ouvre le dock tabulaire à la demande ;
 - le workspace expose aussi une palette visuelle.
 
+**À venir (Unreleased) :** **Library > Show library** reprend le style des onglets
+de catégorie de l'application. Sélectionnez une ligne complète ou double-cliquez
+dessus pour ajouter le composant. Le champ compact **Filter** recherche dans les
+noms et propriétés de toutes les catégories, en conservant l'onglet ouvert ; son
+bouton d'effacement réaffiche toutes les lignes. Le catalogue est en lecture seule :
+faites glisser les séparateurs des colonnes pour ajuster leur largeur et utilisez
+les barres de défilement pour consulter les autres propriétés. Le panneau ancré
+propose des boutons plus grands, dont une fermeture rouge. La barre de titre
+permet de détacher ou fermer le panneau ; double-cliquez dessus pour l'ancrer ou
+le détacher.
+
+![Navigateur de bibliothèque à venir, avec onglets et filtre compact](images/library-browser-unreleased.png)
+
+*Navigateur de bibliothèque à venir (Unreleased), avec un instrument sélectionné et des boutons agrandis.*
+
 Ajout de composants :
 
 - `Add selected`
