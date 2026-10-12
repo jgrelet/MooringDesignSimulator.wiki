@@ -187,6 +187,8 @@ Length mode changes save immediately. Press **Enter** in any editable text field
 - **Apply correction** applies the editor's exact proposed length, with an undo snapshot. **Choose another rope** lets you click an eligible unlocked rope in the affected interval; another interval, a locked rope or an insufficient length is refused. Press **Esc** to cancel selection. Imposed clamped positions must stay within the corrected rope and are preserved by updating their ratios. Discrepancies greater than 1 mm are reported.
 - Adding terminals before or after simulation recalculates an `ajustable` rope in its constrained interval when possible. Otherwise apply a proposed correction; prepared locked slings retain their lengths.
 - Simulation validates the entire design, independently of selection. Incompatible imposed positions, unresolved auto ropes, invalid rope lengths, out-of-support clamps and components outside the water column block calculation with an explanatory dialog. Informational review reminders are separate from blocking errors.
+- **Upcoming version:** the main line must end with an **Anchors** component (seabed ballast). Simulation is blocked otherwise: add the anchor or move it to the end of the main line. Clamped instruments do not change this order. An initially zero ballast mass remains allowed so the simulation can recommend a mass.
+
 
 Position constraints and length locks persist through project save/reopen, simulation and library refresh.
 

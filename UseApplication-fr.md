@@ -183,6 +183,8 @@ Le choix du mode de longueur est enregistré immédiatement. Appuyer sur **Entr�
 - **Apply correction** applique la longueur exacte proposée par l'éditeur, avec possibilité d'annulation. **Choose another rope** permet de cliquer sur un cordage non verrouillé du tronçon concerné ; un autre tronçon, un cordage verrouillé ou trop court sont refusés. **Échap** annule la sélection. Les positions clampées imposées doivent rester dans le support corrigé et sont conservées par actualisation des ratios. Les écarts supérieurs à 1 mm sont signalés.
 - Ajouter des terminaux avant ou après simulation recalcule si possible un cordage `ajustable` dans son tronçon contraint. Sinon, appliquer une correction proposée ; les élingues verrouillées conservent leurs longueurs préparées.
 - La simulation valide toute la conception, indépendamment de la sélection. Des positions imposées incompatibles, des cordages auto non résolus, des longueurs invalides, des clamps hors du support ou des composants hors de la colonne d'eau bloquent le calcul avec une boîte explicative. Les rappels d'information restent distincts des erreurs bloquantes.
+- **Prochaine version :** la ligne principale doit se terminer par un composant **Anchors** (lest au fond). Sinon, la simulation est bloquée : ajouter le lest ou le déplacer en fin de ligne principale. Les instruments clampés ne modifient pas cet ordre. Une masse de lest initialement nulle reste autorisée pour que la simulation puisse proposer une masse.
+
 
 Contraintes de position et verrouillages persistent après sauvegarde/réouverture, simulation et actualisation de bibliothèque.
 
