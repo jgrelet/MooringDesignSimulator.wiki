@@ -84,13 +84,13 @@ style as the application. Select a complete row, or double-click it to add the
 component. The compact **Filter** field searches names and properties across all
 categories while keeping the current tab open; use its clear button to restore
 all rows. The catalogue is read-only; drag column boundaries to adjust widths and
-use the scrollbars for additional properties. The dock title bar has larger buttons,
-including a red close button. The panel title bar lets you detach
-or close it; double-click the title bar to dock or undock it.
+use the scrollbars for additional properties. The library stays anchored in the
+main window. Its compact close button turns red on hover; reopen the panel with
+**Library > Show library**. Drag the separator below the panel to adjust its height.
 
 ![Upcoming library browser with category tabs and a compact filter](images/library-browser-unreleased.png)
 
-*Upcoming library browser (Unreleased), with an instrument selected and larger dock controls.*
+*Upcoming anchored library browser (Unreleased), with an instrument selected and a compact close button.*
 
 You can add components from the selected library row using:
 

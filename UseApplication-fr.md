@@ -81,14 +81,14 @@ dessus pour ajouter le composant. Le champ compact **Filter** recherche dans les
 noms et propriétés de toutes les catégories, en conservant l'onglet ouvert ; son
 bouton d'effacement réaffiche toutes les lignes. Le catalogue est en lecture seule :
 faites glisser les séparateurs des colonnes pour ajuster leur largeur et utilisez
-les barres de défilement pour consulter les autres propriétés. Le panneau ancré
-propose des boutons plus grands, dont une fermeture rouge. La barre de titre
-permet de détacher ou fermer le panneau ; double-cliquez dessus pour l'ancrer ou
-le détacher.
+les barres de défilement pour consulter les autres propriétés. La bibliothèque
+reste ancrée dans la fenêtre principale. Son bouton de fermeture compact devient
+rouge au survol ; **Library > Show library** permet de réouvrir le panneau.
+Faites glisser le séparateur sous le panneau pour ajuster sa hauteur.
 
 ![Navigateur de bibliothèque à venir, avec onglets et filtre compact](images/library-browser-unreleased.png)
 
-*Navigateur de bibliothèque à venir (Unreleased), avec un instrument sélectionné et des boutons agrandis.*
+*Bibliothèque ancrée à venir (Unreleased), avec un instrument sélectionné et une fermeture compacte.*
 
 Ajout de composants :
 
