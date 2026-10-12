@@ -285,6 +285,8 @@ Interactive chart hovers:
 
 In **Summary**, **Selected anchor dry** is the dry mass chosen for the design; **Selected anchor wet** is its submerged mass. Distinguish these from calculated minima and recommendations. **Static convergence** reports convergence status; **Launch end** reports the actual end of the launch calculation. Check these diagnostics before interpreting charts.
 
+In the next version, **Recommended anchor dry** is first in bold, followed by **Selected anchor dry**, also in bold. Operational guideline: generally select twice **Recommended anchor dry**, up to about **1.5 t of selected dry ballast after doubling** (for example 500 kg recommended → 1000 kg selected). Above this, the designer adapts the ballast to component characteristics and breaking-load limits. Check structural limits at every mass. This is an additional practical margin beyond the calculated recommendation, which already includes its own safety factor; it is not applied automatically by the solver.
+
 **Simulation max rope piece (m)** defaults to 50 m. Existing saved settings are preserved. Summary shows the actual value; hover over it for convergence guidance. Compare 50, 25 and 10 m until the depths and tensions of interest stabilize.
 
 **Segments** distinguishes nominal segment-start **Design depth** from **Simulated depth** after stretch and inclination, using the selected surface/bottom reference. For clamped instruments, these describe attachment positions. **Δz** gives immersion change at that same point (positive downward, negative upward), independently of the display reference. Click a cell or row number to focus the corresponding Conception segment.

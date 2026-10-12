@@ -72,6 +72,10 @@ Paste follows **Insert: Before / After**, or inserts into an empty line. A suppo
 
 Paste refuses a second `ajustable` rope or several `auto` ropes in one interval. Cut and paste can be undone independently in the source and destination projects.
 
+In the next version: In **Conception**, **Edit > Unlock instruments** releases all instrument depth constraints, including clamped instruments, while retaining their attachments and ratios. **Edit > Unlock rope lengths** removes the length locks without changing fixed lengths or modes. Each action is undone in one step with **Undo**; results become outdated and must be recalculated. The actions are disabled in simulated plans and when no relevant lock exists.
+
+In the next version: When copying or cutting an **Anchors** component, its source deployment depth and position-review metadata are omitted; ballast mass and equipment characteristics are kept. Set or check the anchor position for the destination design instead of inheriting the source seabed constraint.
+
 ## Compare no current and several current profiles
 
 **No current** is the static zero-current reference. A calculation with a defined current profile adds **Current 1**; subsequent profiles get their own numbered, closable tabs.
@@ -82,7 +86,7 @@ Paste refuses a second `ajustable` rope or several `auto` ropes in one interval.
 4. Use **Set new environmental conditions**, beside **Undock results**, to enter or load another profile. Accepting a modified profile calculates it in a new tab; an unchanged profile creates no duplicate.
 5. Return to **Conception** to edit the mooring. Design changes invalidate results and close obsolete current comparisons.
 
-In the next version, length labels in read-only plans also show the absolute Segments-table immersion change, for example **Dyneema 6 mm (20.0 m / ΔZ: 1.4 m)**. Values use one decimal place in metres and are omitted when unavailable. ΔZ combines stretch and inclination effects; it is not the rope’s own elongation. The table retains its signed value, and Conception labels remain unchanged.
+In the next version: Immediately right of **Display** in a read-only plan, choose **ΔZ (m)** or **Length stretched (m)**. Labels keep the nominal length and add either the absolute Segments-table immersion change (for example **20.0 m / ΔZ: 1.4 m**), or the stretched rope length and available stretch percentage (for example **20.0 m / Length stretched: 20.8 m (4.0%)**). Values use one decimal place; unavailable values are omitted. ΔZ measures vertical displacement from conception, including stretch and inclination effects, rather than the rope’s own elongation. The table retains its signed Δz value. Conception labels are unchanged.
 
 **Undock results** moves the reference and current tabs together into a separate window. Selecting a tab there still displays its matching plan. **Dock results** or closing the window restores the whole set. Switching moorings reintegrates the previous mooring's detached results.
 

@@ -72,6 +72,10 @@ Le collage suit **Insert: Before / After**, ou insère dans la ligne vide. Un su
 
 Le collage refuse un deuxième cordage `ajustable` ou plusieurs `auto` dans un même intervalle. Couper et coller peuvent être annulés séparément dans les projets source et destination.
 
+Dans la prochaine version : Dans **Conception**, **Edit > Unlock instruments** libère toutes les profondeurs imposées des instruments, y compris ceux clampés, en conservant leurs attaches et ratios. **Edit > Unlock rope lengths** retire les verrous de longueur sans modifier les longueurs fixes ni les modes. Chaque action s’annule en une fois avec **Undo** ; les résultats deviennent périmés et doivent être recalculés. Les actions sont désactivées dans les plans simulés et lorsqu’aucun verrou concerné n’existe.
+
+Dans la prochaine version : Lors de la copie ou de la coupe d’un composant **Anchors**, sa profondeur de déploiement source et ses métadonnées de contrôle de position sont omises ; la masse du lest et les caractéristiques de l’équipement sont conservées. Définir ou vérifier la position du lest dans le mouillage destinataire au lieu d’hériter de la contrainte de fond du mouillage source.
+
 ## Comparer sans courant et avec plusieurs courants
 
 **No current** fournit la référence statique sans courant. Un calcul avec un profil défini ajoute **Current 1** ; les profils suivants ont leurs propres onglets numérotés et fermables.
@@ -82,7 +86,7 @@ Le collage refuse un deuxième cordage `ajustable` ou plusieurs `auto` dans un m
 4. Utiliser **Set new environmental conditions**, à côté de **Undock results**, pour saisir ou charger un autre profil. Valider un profil modifié lance son calcul dans un nouvel onglet ; un profil inchangé ne crée pas de doublon.
 5. Revenir à **Conception** pour modifier le mouillage. Une modification de conception invalide les résultats et ferme les comparaisons de courant devenues obsolètes.
 
-Dans la prochaine version, les libellés de longueur des plans non modifiables afficheront aussi la valeur absolue de la variation d’immersion du tableau Segments, par exemple **Dyneema 6 mm (20.0 m / ΔZ: 1.4 m)**. Les valeurs utilisent une décimale en mètres et sont omises si elles sont indisponibles. ΔZ combine les effets de l’allongement et de l’inclinaison ; ce n’est pas l’allongement propre du cordage. Le tableau conserve la valeur signée et les libellés de Conception restent inchangés.
+Dans la prochaine version : Juste à droite de **Display**, dans un plan non modifiable, choisir **ΔZ (m)** ou **Length stretched (m)**. Les libellés conservent la longueur nominale et ajoutent soit la valeur absolue de la variation d’immersion du tableau Segments (par exemple **20.0 m / ΔZ: 1.4 m**), soit la longueur étirée du cordage et son pourcentage d’allongement disponible (par exemple **20.0 m / Length stretched: 20.8 m (4.0%)**). Les valeurs utilisent une décimale ; les valeurs indisponibles sont omises. ΔZ mesure le déplacement vertical par rapport à la conception, combinant allongement et inclinaison, sans représenter l’allongement propre du cordage. Le tableau conserve son Δz signé. Les libellés de Conception restent inchangés.
 
 **Undock results** détache ensemble la référence et les résultats de la simulation dans une fenêtre séparée que l'on peut agrandir à souhait pour une expérience de lecture améliorée. La sélection d'un onglet dans cette fenêtre commande toujours l'affichage du plan correspondant. **Dock results** ou fermer la fenêtre réintègre l'ensemble dans la fenêtre principale. Passer à un autre mouillage réintègre les résultats détachés du précédent.
 
