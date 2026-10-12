@@ -82,6 +82,8 @@ Paste refuses a second `ajustable` rope or several `auto` ropes in one interval.
 4. Use **Set new environmental conditions**, beside **Undock results**, to enter or load another profile. Accepting a modified profile calculates it in a new tab; an unchanged profile creates no duplicate.
 5. Return to **Conception** to edit the mooring. Design changes invalidate results and close obsolete current comparisons.
 
+In the next version, length labels in read-only plans also show the absolute Segments-table immersion change, for example **Dyneema 6 mm (20.0 m / ΔZ: 1.4 m)**. Values use one decimal place in metres and are omitted when unavailable. ΔZ combines stretch and inclination effects; it is not the rope’s own elongation. The table retains its signed value, and Conception labels remain unchanged.
+
 **Undock results** moves the reference and current tabs together into a separate window. Selecting a tab there still displays its matching plan. **Dock results** or closing the window restores the whole set. Switching moorings reintegrates the previous mooring's detached results.
 
 In the upcoming version, when results are outdated, click **Run simulation** below the warning on any result page to rerun the current mooring with its current environmental settings. This uses the same action as the toolbar and menu.

@@ -82,6 +82,8 @@ Le collage refuse un deuxième cordage `ajustable` ou plusieurs `auto` dans un m
 4. Utiliser **Set new environmental conditions**, à côté de **Undock results**, pour saisir ou charger un autre profil. Valider un profil modifié lance son calcul dans un nouvel onglet ; un profil inchangé ne crée pas de doublon.
 5. Revenir à **Conception** pour modifier le mouillage. Une modification de conception invalide les résultats et ferme les comparaisons de courant devenues obsolètes.
 
+Dans la prochaine version, les libellés de longueur des plans non modifiables afficheront aussi la valeur absolue de la variation d’immersion du tableau Segments, par exemple **Dyneema 6 mm (20.0 m / ΔZ: 1.4 m)**. Les valeurs utilisent une décimale en mètres et sont omises si elles sont indisponibles. ΔZ combine les effets de l’allongement et de l’inclinaison ; ce n’est pas l’allongement propre du cordage. Le tableau conserve la valeur signée et les libellés de Conception restent inchangés.
+
 **Undock results** détache ensemble la référence et les résultats de la simulation dans une fenêtre séparée que l'on peut agrandir à souhait pour une expérience de lecture améliorée. La sélection d'un onglet dans cette fenêtre commande toujours l'affichage du plan correspondant. **Dock results** ou fermer la fenêtre réintègre l'ensemble dans la fenêtre principale. Passer à un autre mouillage réintègre les résultats détachés du précédent.
 
 Le passage entre **No current** et les onglets **Current** conserve la page de résultats et le graphique sélectionnés, y compris dans la fenêtre détachée, pour comparer directement les mêmes informations. Un clic droit ou un geste d’édition sur un composant simulé rappelle de revenir à **Conception**.
