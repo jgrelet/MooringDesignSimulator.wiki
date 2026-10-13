@@ -107,6 +107,8 @@ In **Mooring Profile**, a main-line float or instrument marker uses the segment-
 - **Mooring Profile** helps track instruments, depths and Δz. **Static Tension**, **Launch Tension**, **Launch Speed** and **Segment Angle** support further analysis; **Summary** also reports convergence and selected or recommended anchor masses.
 - **Rupture recovery** compares recovery following terminal breakage, with or without ballast release, and identifies affected equipment and buoyancy deficits. Terminal selection is synchronized with Conception.
 
+In the next version, launch traction and **Max structural anchor wet** account for buoyancy adding to drag during descent, while downward wet weight reduces traction. **Launch Tension (%)** is a percentage of breaking strength during deployment, including in **No current**; it is distinct from static utilization and rope stretch. Rerun older simulations before comparing results. Values may differ from V1, whose launch assumptions and rope-drag preparation differ. The structural anchor limit remains a steady-descent model estimate, not an operational ballast recommendation; also check the simulated transient launch maxima against component breaking loads.
+
 ## Display, reports and preparation
 
 - **Display columns**: choose **1 column** or **2 columns** in Conception; the choice persists across restarts.
