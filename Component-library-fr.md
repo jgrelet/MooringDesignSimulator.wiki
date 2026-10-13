@@ -102,7 +102,7 @@ est la suivante :
 | Géométrie | Formule recommandée | Exemple Ø 1 m × L 1 m |
 |---|---|---|
 | **Cylindre vertical** (lests, flotteurs compacts, instruments cylindriques) | Section circulaire $A = \dfrac{\pi D^2}{4}$ | **0,785 m²** (≈ $\pi/4$) |
-| **Corde / câble cylindrique** (par mètre linéaire) | $A \approx D \times 1\,\text{m}$ (aire latérale par mètre) | Ø 8,5 mm → **0,0085 m²** |
+| **Câble cylindrique** (par mètre linéaire) | $A \approx D \times 1\,\text{m}$ (aire latérale par mètre) | Ø 8,5 mm → **0,0085 m²** |
 | **Corps compact** (instrument boîtier, terminal) | Surface frontale réelle ou section équivalente | mesure ou estimation |
 
 **Ne pas confondre** avec l'aire latérale $D \times L$ d'un cylindre vertical
@@ -286,7 +286,7 @@ $$
    circulaire et aire latérale.
 3. **Ancres** : contrôler $m_{\text{sec}}$, $\rho_m$ et $A_{\text{proj}}$ avec
    la formule de masse immergée.
-4. **Cordes** : $A \approx D$ par mètre ; masse linéaire cohérente avec le
+4. **Câbles** : $A \approx D$ par mètre ; masse linéaire cohérente avec le
    diamètre et le matériau.
 5. **Images** : fichier BMP présent sous `library/Pictures/…`.
 6. **Rechargement** : `Reload current library`, puis contrôler infobulles et une
