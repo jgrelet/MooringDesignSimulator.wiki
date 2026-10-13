@@ -67,7 +67,7 @@ Par rapport à la V1, la récurrence des efforts et la formulation de la traîn�
 
 La V1 originale utilisait **1028 kg/m³ en statique**. La V2 adopte une valeur standard unique de **1025 kg/m³ (1,025 g/cm³)** pour toute la chaîne de traitement, avec ou sans courant. Les premières versions de la V2 utilisaient encore 1028 kg/m³ en statique et 1025 kg/m³ pour le lancement et la remontée ; cette différence interne est supprimée.
 
-La nouvelle valeur intervient dans la traînée et les conversions de masse sèche/immergée. Elle peut donc modifier légèrement les tensions, la géométrie sous courant et les masses de lest calculées par rapport aux résultats antérieurs. Les masses immergées saisies directement dans la bibliothèque restent des données du catalogue. Relancer la simulation pour obtenir les résultats avec cette convention ; les anciens projets ne sont pas réécrits automatiquement.
+La nouvelle valeur intervient dans la traînée et les conversions de masse sèche/immergée. Elle peut donc modifier légèrement les tensions, la géométrie sous courant et les masses de lest calculées par rapport aux résultats antérieurs. Les masses immergées saisies directement dans la bibliothèque restent des données de la librairie. Relancer la simulation pour obtenir les résultats avec cette convention ; les anciens projets ne sont pas réécrits automatiquement.
 
 ### Discrétisation des longs câbles et cordages
 

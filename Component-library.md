@@ -31,11 +31,11 @@ relocated when the destination folder changes.
 
 - Each **worksheet** is a component family: `Terminals`, `Floats`, `Ropes`,
   `Instruments`, `Releases`, `Anchors`.
-- Each **row** (from row 2 onward) is one catalogue entry.
+- Each **row** (from row 2 onward) is one library entry.
 - The **name** (`Name`) must stay unique and stable: legacy V1 import resolves
   components by name, not by row number.
 - After editing: save the Excel file, then use **Reload current library**. Open
-  project segments are resynchronised from the catalogue (project-only preferences
+  project segments are resynchronised from the library (project-only preferences
   such as vertical flip are preserved).
 
 ### 1.2 Recognised headers
@@ -62,8 +62,8 @@ The **`Laboratory`** column replaces **`Category`** without changing meaning.
 |---|---|---|
 | Seawater density | $\rho_e$ | 1025 kg/m³ |
 | Gravity | $g$ | 9.81 m/s² |
-| Steel (catalogue) | $\rho_a$ | 7850 kg/m³ |
-| Concrete (catalogue) | $\rho_b$ | 2400 kg/m³ |
+| Steel (library) | $\rho_a$ | 7850 kg/m³ |
+| Concrete (library) | $\rho_b$ | 2400 kg/m³ |
 
 Defined in `physical_constants.py`.
 

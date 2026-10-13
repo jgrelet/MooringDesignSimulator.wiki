@@ -83,7 +83,7 @@ Current behavior:
 style as the application. Select a complete row, or double-click it to add the
 component. The compact **Filter** field searches names and properties across all
 categories while keeping the current tab open; use its clear button to restore
-all rows. The catalogue is read-only; drag column boundaries to adjust widths and
+all rows. The library is read-only; drag column boundaries to adjust widths and
 use the scrollbars for additional properties. The library stays anchored in the
 main window. Its compact close button turns red on hover; reopen the panel with
 **Library > Show library**. Drag the separator below the panel to adjust its height.
@@ -340,7 +340,7 @@ Use **Help > View Logs...** to open the current log in the default text editor. 
 
 V1 anchor wet masses are converted to dry masses using anchor density. Re-import the original V1 project to correct an older import that predates this conversion. Imported auto ropes become fixed when their depth interval is bounded and unambiguous; review the resulting geometry.
 
-The A3 sheet's S/N boxes follow the catalogue equipment labels (`serial_number_labels`), including releases and equipment integrated into floats. Separate names with `|`: `RBR|Microcat` creates two boxes. An empty value creates no box. Refresh project components from the updated library to apply labels to an existing project.
+The A3 sheet's S/N boxes follow the library equipment labels (`serial_number_labels`), including releases and equipment integrated into floats. Separate names with `|`: `RBR|Microcat` creates two boxes. An empty value creates no box. Refresh project components from the updated library to apply labels to an existing project.
 
 ## Export for Mooring Simulator V1
 

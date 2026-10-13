@@ -67,7 +67,7 @@ Compared with V1, the force recurrence and drag formulation are retained. Before
 
 The original V1 used **1028 kg/m³ for static equilibrium**. V2 adopts a single standard value of **1025 kg/m³ (1.025 g/cm³)** throughout the calculation chain, with or without current. Earlier V2 versions still used 1028 kg/m³ for static equilibrium and 1025 kg/m³ for launch and recovery; this internal difference is removed.
 
-The new value affects drag and dry/submerged mass conversions. It can therefore slightly change tensions, geometry under current and calculated anchor masses compared with earlier results. Submerged masses entered directly in the library remain catalogue data. Run the simulation again to obtain results with this convention; existing projects are not automatically rewritten.
+The new value affects drag and dry/submerged mass conversions. It can therefore slightly change tensions, geometry under current and calculated anchor masses compared with earlier results. Submerged masses entered directly in the library remain library data. Run the simulation again to obtain results with this convention; existing projects are not automatically rewritten.
 
 ### Long-rope discretisation
 

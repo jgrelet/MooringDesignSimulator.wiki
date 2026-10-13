@@ -142,7 +142,7 @@ tangentiel, $V$ la vitesse du courant et $\alpha$ l'angle du segment.
 
 ## 2. Feuille `Terminals`
 
-Eléments de liaison entre les cables, cordages, élingues, instruments (manilles, anneaux).
+Eléments de liaison entre les câbles, cordages, élingues, instruments (manilles, anneaux).
 
 | Colonne | Unité | Comment la renseigner |
 |---|---|---|
@@ -217,7 +217,7 @@ Pour `Terminals`, `Instruments` et `Releases`, renseigner directement la **masse
 immergée mesurée** (`Mass (kg, Wet)` / `Mass (Wet, kg)`). La géométrie de ces
 éléments est souvent trop complexe pour déduire une masse immergée fiable à partir
 des seules dimensions ; la mesure en atelier (avec un peson après immersion en eau de mer par exemple) est
-la référence catalogue (librairie). L'import applique ensuite le signe solveur (valeur négative
+la référence de la librairie. L'import applique ensuite le signe solveur (valeur négative
 pour la flottabilité, valeur positive pour la masse immergée) sans modifier la
 valeur positive saisie dans Excel.
 

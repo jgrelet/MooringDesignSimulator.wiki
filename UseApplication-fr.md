@@ -79,7 +79,7 @@ Comportement actuel :
 de catégorie de l'application. Sélectionnez une ligne complète ou double-cliquez
 dessus pour ajouter le composant. Le champ compact **Filter** recherche dans les
 noms et propriétés de toutes les catégories, en conservant l'onglet ouvert ; son
-bouton d'effacement réaffiche toutes les lignes. Le catalogue est en lecture seule :
+bouton d'effacement réaffiche toutes les lignes. La librairie est en lecture seule :
 faites glisser les séparateurs des colonnes pour ajuster leur largeur et utilisez
 les barres de défilement pour consulter les autres propriétés. La bibliothèque
 reste ancrée dans la fenêtre principale. Son bouton de fermeture compact devient
