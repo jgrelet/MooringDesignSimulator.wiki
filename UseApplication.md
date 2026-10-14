@@ -2,7 +2,6 @@
 
 > **Upcoming after RC11 (Unreleased)**: Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved. Older screenshots retain their version labels.
 
-
 French version: [Utilisation de l'application](UseApplication-fr).
 
 This guide describes the version listed on [Home](Home). See [Interface guide](Interface) for constraints, the two levels of tabs, duplication and simulation comparisons.
@@ -184,11 +183,13 @@ Length mode changes save immediately. Press **Enter** in any editable text field
 - **Impose this depth** keeps the entered depth (surface reference) or height above seabed (bottom reference) during conception. Uncheck it to let the component follow the line; the field then shows its calculated position in read-only mode. Check it again to impose that position. Existing saved targets remain imposed until released. A free head follows bathymetry changes without resizing fixed ropes. Simulation can still change immersion through elongation and current.
 - A padlock after the component name in the right-hand column identifies an imposed depth, including for clamped instruments; it disappears when the position is released. A padlock beside a rope length identifies a locked length instead. Hover over a segment name, depth or image: below the segment number and length, its tooltip shows the available depth (or height above seabed) and Locked/Free status. Locked rope lengths are identified separately. Tooltips use normal text weight.
 - **Lock this length** protects a prepared fixed rope or sling. Its length appears in blue between parentheses with a lock marker. Explicitly unlock it before editing its length or changing its mode. Locked ropes cannot be `auto` or `ajustable` and are excluded from automatic adjustments and correction proposals.
+
+**Upcoming validation (Unreleased):** locking requires a finite, strictly positive length. NaN and infinite values are rejected before project data is written.
+
 - **Apply correction** applies the editor's exact proposed length, with an undo snapshot. **Choose another rope** lets you click an eligible unlocked rope in the affected interval; another interval, a locked rope or an insufficient length is refused. Press **Esc** to cancel selection. Imposed clamped positions must stay within the corrected rope and are preserved by updating their ratios. Discrepancies greater than 1 mm are reported.
 - Adding terminals before or after simulation recalculates an `ajustable` rope in its constrained interval when possible. Otherwise apply a proposed correction; prepared locked slings retain their lengths.
 - Simulation validates the entire design, independently of selection. Incompatible imposed positions, unresolved auto ropes, invalid rope lengths, out-of-support clamps and components outside the water column block calculation with an explanatory dialog. Informational review reminders are separate from blocking errors.
 - **Upcoming version:** the main line must end with an **Anchors** component (seabed ballast). Simulation is blocked otherwise: add the anchor or move it to the end of the main line. Clamped instruments do not change this order. An initially zero ballast mass remains allowed so the simulation can recommend a mass.
-
 
 Position constraints and length locks persist through project save/reopen, simulation and library refresh.
 
@@ -349,7 +350,6 @@ Use **File > Export for Mooring Simulator V1** to save a `.py` text project with
 The export checks exact component names against the supplied V1.1 reference workbook, `library/Library-v1.xls`. Missing names are listed in a warning after the file is saved. **V1 silently skips components absent from its loaded library**, including the head float; the imported mooring can therefore have incorrect lengths and depths. Add the listed components to the V1 library with the same names and physical properties, then check the complete mooring before simulating. Renaming another float does not make it equivalent.
 
 A custom V1 library may differ from the reference: this check is an aid, not a guarantee. Keep `Library-v1.xls` for V1 compatibility checks; do not load it as a V2 library.
-
 
 Export requires positive water depth and an anchor last on the main line. V1 accepts at most one clamped instrument per support: split the support before exporting if necessary. Unresolved auto lengths, out-of-water positions or invalid anchor density produce an explained refusal. The exported current profile is limited to the water column, interpolating at the seabed or extending the nearest speed.
 ## Upcoming after RC11: cache and session recovery

@@ -2,7 +2,6 @@
 
 > **À venir après RC11 (Unreleased)** : Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
 
-
 English version: [How to Use the Application](UseApplication).
 
 Ce guide décrit la version indiquée sur l’[accueil](Home-fr). Voir aussi [Guide de l'interface](Interface-fr) pour les contraintes, les deux niveaux d'onglets, la duplication et les comparaisons de simulation.
@@ -180,11 +179,13 @@ Le choix du mode de longueur est enregistré immédiatement. Appuyer sur **Entr�
 - **Impose this depth** maintient la profondeur saisie (référence surface) ou la hauteur au-dessus du fond (référence bottom) pendant la conception. Décocher laisse le composant suivre la ligne ; le champ affiche alors sa position calculée en lecture seule. Recocher impose cette position. Les cibles déjà sauvegardées restent imposées jusqu'à leur libération explicite. Une tête libre suit les variations de bathymétrie sans modifier les cordages fixes. La simulation peut néanmoins modifier l'immersion sous l'effet de l'allongement et du courant.
 - Un cadenas après le nom du composant dans la colonne de droite identifie une profondeur imposée, y compris pour les instruments clampés ; il disparaît lorsque la position est libérée. Le cadenas à côté de la longueur d'un cordage indique, lui, une longueur verrouillée. Survoler le nom, la profondeur ou l’image d’un segment : sous son numéro et sa longueur, l’infobulle affiche la profondeur disponible (ou la hauteur au-dessus du fond) et son état Locked/Free. Les longueurs de cordage verrouillées sont indiquées séparément. Les infobulles restent en police normale.
 - **Lock this length** protège une longueur préparée de cordage fixe ou d'élingue. Elle apparaît en bleu entre parenthèses avec un cadenas. Déverrouiller explicitement avant de modifier la longueur ou le mode. Un cordage verrouillé ne peut pas être `auto` ou `ajustable` et est exclu des ajustements automatiques et des propositions de correction.
+
+**Validation à venir (Unreleased) :** le verrouillage exige une longueur finie et strictement positive. Les valeurs NaN et infinies sont refusées avant écriture des données du projet.
+
 - **Apply correction** applique la longueur exacte proposée par l'éditeur, avec possibilité d'annulation. **Choose another rope** permet de cliquer sur un cordage non verrouillé du tronçon concerné ; un autre tronçon, un cordage verrouillé ou trop court sont refusés. **Échap** annule la sélection. Les positions clampées imposées doivent rester dans le support corrigé et sont conservées par actualisation des ratios. Les écarts supérieurs à 1 mm sont signalés.
 - Ajouter des terminaux avant ou après simulation recalcule si possible un cordage `ajustable` dans son tronçon contraint. Sinon, appliquer une correction proposée ; les élingues verrouillées conservent leurs longueurs préparées.
 - La simulation valide toute la conception, indépendamment de la sélection. Des positions imposées incompatibles, des cordages auto non résolus, des longueurs invalides, des clamps hors du support ou des composants hors de la colonne d'eau bloquent le calcul avec une boîte explicative. Les rappels d'information restent distincts des erreurs bloquantes.
 - **Prochaine version :** la ligne principale doit se terminer par un composant **Anchors** (lest au fond). Sinon, la simulation est bloquée : ajouter le lest ou le déplacer en fin de ligne principale. Les instruments clampés ne modifient pas cet ordre. Une masse de lest initialement nulle reste autorisée pour que la simulation puisse proposer une masse.
-
 
 Contraintes de position et verrouillages persistent après sauvegarde/réouverture, simulation et actualisation de bibliothèque.
 
@@ -325,7 +326,6 @@ Utiliser **File > Export for Mooring Simulator V1** pour enregistrer un projet t
 L’export vérifie les noms exacts dans la bibliothèque V1.1 de référence fournie, `library/Library-v1.xls`. Les noms absents sont listés dans un avertissement après l’enregistrement du fichier. **La V1 ignore silencieusement les composants absents de sa bibliothèque active**, y compris la flotta de tête : les longueurs et profondeurs du mouillage importé peuvent donc être incorrectes. Ajouter les composants signalés à la bibliothèque V1 avec les mêmes noms et propriétés physiques, puis vérifier que le mouillage est complet avant de simuler. Renommer une autre flotta ne la rend pas équivalente.
 
 Une bibliothèque V1 personnalisée peut différer de la référence : ce contrôle est une aide, pas une garantie. Conserver `Library-v1.xls` pour la compatibilité V1 ; ne pas la charger comme bibliothèque V2.
-
 
 L’export exige une bathymétrie positive et un lest en dernier sur la ligne principale. Le format V1 accepte au maximum un instrument clampé par support : diviser le support avant export si nécessaire. Une longueur auto non résolue, une position hors de l’eau ou une densité de lest invalide entraîne un refus expliqué. Le profil de courant exporté est limité à la colonne d’eau, avec interpolation au fond ou prolongement de la vitesse la plus proche.
 ## À venir après RC11 : cache et reprise de session
