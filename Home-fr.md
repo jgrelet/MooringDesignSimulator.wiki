@@ -1,17 +1,17 @@
 # Mooring Design Simulator v2 — Wiki
 
-## Documentation v2.1.0-RC11
+## Documentation v2.1.0-RC12
 
-Le wiki couvre les évolutions jusqu'à **v2.1.0-RC11**. Commencer par le [guide de l'interface](Interface-fr), puis consulter [Utilisation](UseApplication-fr) et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC11 est une préversion à venir, en cours de validation ; les archives disponibles sont listées sur [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
+Le wiki couvre les évolutions jusqu'à **v2.1.0-RC12**. Commencer par le [guide de l'interface](Interface-fr), puis consulter [Utilisation](UseApplication-fr) et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC12 est une préversion de test préparée pour validation ; les archives disponibles sont listées sur [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
 
 ### Une interface utilisateur pour concevoir et simuler simultanément un ou plusieurs mouillages océanographiques de subsurface
 
-- **Contraintes explicites** : imposer ou libérer chaque position, protéger les longueurs préparées, appliquer une correction proposée. Les cadenas et couleurs distinguent positions imposées, longueurs verrouillées et cordage `ajustable`.
+- **Contraintes explicites** : imposer ou libérer chaque position, protéger les longueurs préparées, appliquer une correction proposée. Les cadenas indiquent les contraintes ; la couleur spécifique reste réservée au câble `ajustable`.
 - **Plusieurs mouillages ouverts** : onglets indépendants, réorganisation, renommage et restauration de la session ; chaque mouillage conserve ses paramètres et son historique.
 - **Duplication et copier/coller** : dupliquer un mouillage complet ou transférer un groupe de segments avec ses instruments clampés ; Ctrl+A sélectionne toute la ligne.
 - **Comparaison des simulations** : référence **No current**, onglets **Current 1**, **Current 2**, etc., chacun associé à son plan simulé en lecture seule. Détacher les résultats permet de consulter les graphes et le diagramme ensemble.
 - **Lecture des résultats** : survol interactif, sélection liée aux tableaux, profondeur nominale/simulée et variation d'immersion Δz ; analyse de récupération après rupture.
-- **Présentation et atelier** : choix persistant d'une ou deux colonnes, aperçu PDF intégré et fiche de préparation A3 avec champs S/N.
+- **Présentation et atelier** : choix persistant d'une ou deux colonnes, aperçu PDF avec sommaire latéral non imprimé, choix des chapitres et champs de terrain remplissables dans le rapport et la fiche A3.
 
 `Mooring Design Simulator v2` est une application desktop Python/Qt pour concevoir des mouillages océanographiques statiques, gérer une bibliothèque de composants, lancer des simulations, visualiser les résultats et générer des rapports PDF.
 

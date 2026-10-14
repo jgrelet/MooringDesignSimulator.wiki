@@ -1,17 +1,17 @@
 # Mooring Design Simulator v2 Wiki
 
-## v2.1.0-RC11 documentation
+## v2.1.0-RC12 documentation
 
-This wiki covers changes through **v2.1.0-RC11**. Start with the [interface guide](Interface), then see [Usage](UseApplication) and [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC11 is an upcoming prerelease under validation; available archives are listed on [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
+This wiki covers changes through **v2.1.0-RC12**. Start with the [interface guide](Interface), then see [Usage](UseApplication) and [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC12 is a test candidate prepared for validation; available archives are listed on [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
 
 ### A user interface for simultaneously designing and simulating one or more subsurface oceanographic moorings
 
-- **Explicit constraints**: impose or free each position, protect prepared lengths and apply proposed corrections. Padlocks and colours distinguish imposed positions, locked lengths and the `ajustable` rope.
+- **Explicit constraints**: impose or free each position, protect prepared lengths and apply proposed corrections. Padlocks identify constraints; a dedicated colour still distinguishes the `ajustable` cable.
 - **Several open moorings**: independent tabs, reordering, renaming and session restoration; each mooring keeps its own settings and history.
 - **Duplication and clipboard**: duplicate a complete mooring or transfer segment groups with their clamped instruments; Ctrl+A selects the whole line.
 - **Simulation comparisons**: a **No current** reference and **Current 1**, **Current 2**, etc., each with its matching read-only simulated plan. Undock results to explore charts alongside the diagram.
 - **Result exploration**: interactive hover, table-linked selection, nominal/simulated depth and immersion change Δz; recovery analysis following breakage.
-- **Presentation and workshop**: persistent one/two-column layout, embedded PDF preview and an A3 preparation sheet with S/N fields.
+- **Presentation and workshop**: persistent one/two-column layout, PDF preview with non-printing chapter navigation, chapter selection and fillable field-work forms in reports and A3 sheets.
 
 French version: [Accueil (français)](Home-fr).
 

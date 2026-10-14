@@ -1,6 +1,6 @@
 # Utilisation de l'application
 
-> **À venir après RC11 (Unreleased)** : Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
+> **Préversion de test RC12** : Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
 
 English version: [How to Use the Application](UseApplication).
 
@@ -74,7 +74,7 @@ Comportement actuel :
 - l'action `Show library` ouvre le dock tabulaire à la demande ;
 - le workspace expose aussi une palette visuelle.
 
-**À venir (Unreleased) :** **Library > Show library** reprend le style des onglets
+**Préversion de test RC12 :** **Library > Show library** reprend le style des onglets
 de catégorie de l'application. Sélectionnez une ligne complète ou double-cliquez
 dessus pour ajouter le composant. Le champ compact **Filter** recherche dans les
 noms et propriétés de toutes les catégories, en conservant l'onglet ouvert ; son
@@ -85,9 +85,9 @@ reste ancrée dans la fenêtre principale. Son bouton de fermeture compact devie
 rouge au survol ; **Library > Show library** permet de réouvrir le panneau.
 Faites glisser le séparateur sous le panneau pour ajuster sa hauteur.
 
-![Navigateur de bibliothèque à venir, avec onglets et filtre compact](images/library-browser-unreleased.png)
+![Navigateur de librairie RC12 (aperçu de développement), avec onglets et filtre compact](images/library-browser-unreleased.png)
 
-*Bibliothèque ancrée à venir (Unreleased), avec un instrument sélectionné et une fermeture compacte.*
+*Librairie ancrée RC12 (aperçu de développement), avec un instrument sélectionné et une fermeture compacte.*
 
 Ajout de composants :
 
@@ -178,14 +178,14 @@ Le choix du mode de longueur est enregistré immédiatement. Appuyer sur **Entr�
 
 - **Impose this depth** maintient la profondeur saisie (référence surface) ou la hauteur au-dessus du fond (référence bottom) pendant la conception. Décocher laisse le composant suivre la ligne ; le champ affiche alors sa position calculée en lecture seule. Recocher impose cette position. Les cibles déjà sauvegardées restent imposées jusqu'à leur libération explicite. Une tête libre suit les variations de bathymétrie sans modifier les cordages fixes. La simulation peut néanmoins modifier l'immersion sous l'effet de l'allongement et du courant.
 - Un cadenas après le nom du composant dans la colonne de droite identifie une profondeur imposée, y compris pour les instruments clampés ; il disparaît lorsque la position est libérée. Le cadenas à côté de la longueur d'un cordage indique, lui, une longueur verrouillée. Survoler le nom, la profondeur ou l’image d’un segment : sous son numéro et sa longueur, l’infobulle affiche la profondeur disponible (ou la hauteur au-dessus du fond) et son état Locked/Free. Les longueurs de cordage verrouillées sont indiquées séparément. Les infobulles restent en police normale.
-- **Lock this length** protège une longueur préparée de cordage fixe ou d'élingue. Elle apparaît en bleu entre parenthèses avec un cadenas. Déverrouiller explicitement avant de modifier la longueur ou le mode. Un cordage verrouillé ne peut pas être `auto` ou `ajustable` et est exclu des ajustements automatiques et des propositions de correction.
+- **Lock this length** protège une longueur préparée de cordage fixe ou d'élingue. Elle apparaît dans la couleur normale du texte, entre parenthèses avec un cadenas. Déverrouiller explicitement avant de modifier la longueur ou le mode. Un cordage verrouillé ne peut pas être `auto` ou `ajustable` et est exclu des ajustements automatiques et des propositions de correction.
 
-**Validation à venir (Unreleased) :** le verrouillage exige une longueur finie et strictement positive. Les valeurs NaN et infinies sont refusées avant écriture des données du projet.
+**Validation RC12 :** le verrouillage exige une longueur finie et strictement positive. Les valeurs NaN et infinies sont refusées avant écriture des données du projet.
 
 - **Apply correction** applique la longueur exacte proposée par l'éditeur, avec possibilité d'annulation. **Choose another rope** permet de cliquer sur un cordage non verrouillé du tronçon concerné ; un autre tronçon, un cordage verrouillé ou trop court sont refusés. **Échap** annule la sélection. Les positions clampées imposées doivent rester dans le support corrigé et sont conservées par actualisation des ratios. Les écarts supérieurs à 1 mm sont signalés.
 - Ajouter des terminaux avant ou après simulation recalcule si possible un cordage `ajustable` dans son tronçon contraint. Sinon, appliquer une correction proposée ; les élingues verrouillées conservent leurs longueurs préparées.
 - La simulation valide toute la conception, indépendamment de la sélection. Des positions imposées incompatibles, des cordages auto non résolus, des longueurs invalides, des clamps hors du support ou des composants hors de la colonne d'eau bloquent le calcul avec une boîte explicative. Les rappels d'information restent distincts des erreurs bloquantes.
-- **Prochaine version :** la ligne principale doit se terminer par un composant **Anchors** (lest au fond). Sinon, la simulation est bloquée : ajouter le lest ou le déplacer en fin de ligne principale. Les instruments clampés ne modifient pas cet ordre. Une masse de lest initialement nulle reste autorisée pour que la simulation puisse proposer une masse.
+- **Préversion de test RC12 :** la ligne principale doit se terminer par un composant **Anchors** (lest au fond). Sinon, la simulation est bloquée : ajouter le lest ou le déplacer en fin de ligne principale. Les instruments clampés ne modifient pas cet ordre. Une masse de lest initialement nulle reste autorisée pour que la simulation puisse proposer une masse.
 
 Contraintes de position et verrouillages persistent après sauvegarde/réouverture, simulation et actualisation de bibliothèque.
 
@@ -212,7 +212,7 @@ Pour les instruments clampés :
 - `Target depth` et `Clamp ratio` restent liés ;
 - le workspace peut afficher la profondeur cible ;
 - le workspace peut afficher la distance de marquage depuis le haut du support ;
-- le marquage redémarre à chaque segment de câble ou de cordage ; si le premier instrument fixé est voisin de l'extrémité supérieure, une **marge** est appliquée (2,6 m par défaut, réglable dans `Configuration > Set global configuration` via **Rope marking tail (m)**).
+- le marquage redémarre à chaque segment de câble ou de cordage ; si le premier instrument fixé est voisin de l'extrémité supérieure, une **marge** est appliquée (1 m par défaut dans les nouvelles configurations, réglable dans `Configuration > Set global configuration` via **Rope marking tail (m)**).
 - **Relecture des profondeurs cibles** :
   - **Rouge** : la profondeur cible enregistrée est **en dehors** du tronçon support (câble ou cordage) — à corriger avant la simulation.
   - **Orange** (texte et bordure dans le diagramme, champ mis en évidence dans l'inspecteur) : la profondeur reste dans le tronçon mais peut être **obsolète** après une modification de la ligne (longueur d'un câble ou d'un cordage, déplacement, tronçon d'ajustement) — vérifier `Target depth` puis appuyer sur **Entrée** dans ce champ, même si sa valeur est inchangée.
@@ -290,7 +290,7 @@ Le PDF généré contient :
 - indicateurs déploiement et récupération ;
 - tableau des segments ;
 - inventaire ;
-- marquage des câbles et cordages (distances depuis le haut et le bas de chaque tronçon, avec la marge de sécurité de 2,6 m en tête du tronçon lorsque applicable) ;
+- marquage des câbles et cordages (distances depuis le haut et le bas de chaque tronçon, avec la marge de queue configurée en tête du tronçon lorsque applicable) ;
 - pages de graphes.
 
 ### Aperçu PDF et fiche de préparation
@@ -299,7 +299,7 @@ Après simulation, **Report > Generate report** ouvre directement l’aperçu PD
 
 Sans simulation, **File > Print > Mooring preparation sheet…** produit une fiche A3 sur une ou deux colonnes. La disposition continue Mooring Figure conserve les proportions des composants et les groupes de support, avec noms des instruments et cases S/N vierges. Rouvrir après modification de la conception. Les mêmes actions Save PDF et Print sont disponibles.
 
-Le rapport conserve Mooring Figure malgré le retrait de l’onglet Mooring à l’écran. Les tableaux regroupent supports et instruments fixés avec un poids immergé total, et les informations des instruments en bleu. Les profondeurs de ligne principale correspondent aux extrémités hautes depuis la surface. Les graphes occupent deux tracés pleine largeur par page. L’inventaire utilise Quantity/pcs pour les quantités et m pour les longueurs.
+Le rapport conserve Mooring Figure malgré le retrait de l’onglet Mooring à l’écran. Les tableaux présentent une ligne par composant avec les poids immergés individuels et un total de groupe identifié sur la ligne du support. Les instruments, largueurs, lests et le flotteur de tête ont un texte noir sur fond bleu clair. Les profondeurs de ligne principale correspondent aux extrémités hautes depuis la surface. Les graphes occupent deux tracés pleine largeur par page. L’inventaire utilise Quantity/pcs pour les quantités et m pour les longueurs.
 
 ## Import V1
 
@@ -323,24 +323,24 @@ Les cases S/N de la fiche A3 sont définies par les libellés d'équipements de 
 
 Utiliser **File > Export for Mooring Simulator V1** pour enregistrer un projet texte `.py` sans modifier le projet V2. Les longueurs fixes, les ratios de clampage, les profondeurs, le profil de courant et le poids immergé du lest sont exportés. Résoudre d’abord les cordages encore en auto.
 
-L’export vérifie les noms exacts dans la bibliothèque V1.1 de référence fournie, `library/Library-v1.xls`. Les noms absents sont listés dans un avertissement après l’enregistrement du fichier. **La V1 ignore silencieusement les composants absents de sa bibliothèque active**, y compris la flotta de tête : les longueurs et profondeurs du mouillage importé peuvent donc être incorrectes. Ajouter les composants signalés à la bibliothèque V1 avec les mêmes noms et propriétés physiques, puis vérifier que le mouillage est complet avant de simuler. Renommer une autre flotta ne la rend pas équivalente.
+L’export privilégie les noms exacts, puis les correspondances uniques en ignorant la casse, les espaces, les tirets et les underscores, dans la librairie V1.1 de référence fournie, `library/Library-v1.xls`. Les correspondances uniques sont écrites avec leur nom exact V1 sans renommer les composants V2. Les noms absents ou ambigus sont listés dans un avertissement après l’enregistrement du fichier. **La V1 ignore silencieusement les composants absents de sa bibliothèque active**, y compris la flotta de tête : les longueurs et profondeurs du mouillage importé peuvent donc être incorrectes. Ajouter les composants signalés à la bibliothèque V1 avec les mêmes noms et propriétés physiques, puis vérifier que le mouillage est complet avant de simuler. Renommer une autre flotta ne la rend pas équivalente.
 
 Une bibliothèque V1 personnalisée peut différer de la référence : ce contrôle est une aide, pas une garantie. Conserver `Library-v1.xls` pour la compatibilité V1 ; ne pas la charger comme bibliothèque V2.
 
 L’export exige une bathymétrie positive et un lest en dernier sur la ligne principale. Le format V1 accepte au maximum un instrument clampé par support : diviser le support avant export si nécessaire. Une longueur auto non résolue, une position hors de l’eau ou une densité de lest invalide entraîne un refus expliqué. Le profil de courant exporté est limité à la colonne d’eau, avec interpolation au fond ou prolongement de la vitesse la plus proche.
-## À venir après RC11 : cache et reprise de session
+## Préversion de test RC12 : cache et reprise de session
 
 **Configuration > Clean cache…** affiche le nombre et la taille des fichiers temporaires inutilisés et demande confirmation. Les mouillages ouverts, leur historique Annuler/Rétablir, les fichiers enregistrés, la configuration, les journaux et les copies référencées pour la reprise de session sont conservés. Les anciennes copies de récupération non référencées peuvent contenir du travail non enregistré et seront supprimées définitivement si vous confirmez. Fermer les autres instances, y compris les anciennes versions. Un fichier verrouillé ou inaccessible est signalé.
 
-À la fermeture normale, les historiques temporaires et les copies de travail des mouillages enregistrés sont supprimés ; les copies nécessaires à une reprise non enregistrée restent conservées. Sous Windows, la configuration se trouve dans `AppData/Local/mooringDesignSimulator`, les bases de travail dans `cache` et les journaux dans `Log`. Les paramètres et sessions de l’ancien dossier restent lisibles. Les journaux gardent une rotation de 5 Mo par fichier avec cinq sauvegardes. Une erreur de reprise distingue un fichier manquant d’un échec de lecture ; consulter **Help > View Logs** et rouvrir le fichier original. Ces changements ne sont pas encore distribués dans RC11.
+À la fermeture normale, les historiques temporaires et les copies de travail des mouillages enregistrés sont supprimés ; les copies nécessaires à une reprise non enregistrée restent conservées. Sous Windows, la configuration se trouve dans `AppData/Local/mooringDesignSimulator`, les bases de travail dans `cache` et les journaux dans `Log`. Les paramètres et sessions de l’ancien dossier restent lisibles. Les journaux gardent une rotation de 5 Mo par fichier avec cinq sauvegardes. Une erreur de reprise distingue un fichier manquant d’un échec de lecture ; consulter **Help > View Logs** et rouvrir le fichier original. Ces changements sont inclus dans la préversion de test RC12 ; RC11 conserve le comportement précédent.
 
 Les nouvelles configurations laissent l’auteur du projet vide ; le renseigner via **Configuration > Define project**.
 
-![Nettoyage du cache — à venir après RC11](images/cache-cleanup-unreleased.png)
+![Nettoyage du cache — aperçu de développement RC12](images/cache-cleanup-unreleased.png)
 
 À la fermeture, les anciens paramètres et journaux sont archivés dans Log/legacy-storage ; l’ancien dossier dupliqué est supprimé uniquement s’il est vide. Les fichiers inconnus et les bases de récupération sont conservés.
 
-## À venir (Unreleased) : rapports et concepteur
+## Préversion de test RC12 : rapports et concepteur
 
     <h3>Chapitres du rapport et formulaires de terrain</h3>
     <p>Avant <b>Report &gt; Generate report</b>, choisir les chapitres à inclure. Ils sont tous cochés initialement ;
@@ -372,3 +372,13 @@ Les instruments, largueurs, lests et le flotteur de tête ont un texte noir sur 
 Les autres flottabilités conservent leur fond normal. Les profondeurs sont mesurées depuis la surface au haut des éléments
 principaux et aux points d'attache des instruments clampés. Les valeurs de simulation sont inchangées.</li>
 </ul>
+
+### Aperçu du rapport RC12
+
+![Choix des chapitres RC12](images/report-chapters-rc12.png)
+
+*Aperçu de développement RC12 : tous les chapitres sont cochés initialement.*
+
+![Sommaire latéral permanent et champs de terrain RC12](images/report-contents-rc12.png)
+
+*Aperçu de développement RC12 avec Summary et Segments sélectionnés : Contents reste à gauche et n’est pas imprimé. Remplir les champs du PDF enregistré dans un lecteur compatible.*

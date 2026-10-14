@@ -1,6 +1,6 @@
 # Interface guide
 
-> **Upcoming after RC11 (Unreleased)**: Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved. Older screenshots retain their version labels.
+> **RC12 test candidate**: Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved. Older screenshots retain their version labels.
 
 
 French version: [Guide de l'interface](Interface-fr).
@@ -15,7 +15,7 @@ The editor shows the project **Depth reference**: `surface` means positive immer
 | --- | --- | --- |
 | **Impose this depth** | Imposes this component's position during conception. | Check to retain a depth or height; uncheck to follow the line and show its calculated position read-only. |
 | Padlock after the name in the right-hand column | Imposed position, including clamped instruments. | Identify positions to review before changing bathymetry. |
-| **Lock this length**; blue length with a padlock | Prepared rope or sling length excluded from automatic corrections. | Explicitly unlock before editing its length or mode. |
+| **Lock this length**; length with a padlock | Prepared rope or sling length excluded from automatic corrections. | Explicitly unlock before editing its length or mode. |
 | `auto` | Provisional length calculated between known positions. | One auto rope per interval; it becomes `fixed` once resolved. |
 | `ajustable`; amber length and marker | Rope retaining its adjustment role when anchor depth changes. | One per mooring, above the anchor; locked lengths stay protected. |
 | Red **[length undef]** | Missing or unresolved positive length. | Enter a length or complete the constraints before simulation. |
@@ -120,14 +120,14 @@ In the next version, launch traction and **Max structural anchor wet** account f
 
 See [Usage](UseApplication) for detailed settings and [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) for the history.
 
-## Upcoming after RC11: cache and session recovery
+## RC12 test candidate: cache and session recovery
 
 **Configuration > Clean cache…** shows the number and size of unused temporary files and asks for confirmation. Open moorings, their undo/redo history, saved files, configuration, logs and referenced session-recovery copies are kept. Unreferenced older recovery copies may contain unsaved work and will be permanently removed if you confirm. Close other instances, including older versions. Locked or inaccessible files are reported.
 
-Normal shutdown removes temporary histories and saved-mooring working copies; files needed for unsaved session recovery are retained. On Windows, configuration lives in `AppData/Local/mooringDesignSimulator`, working databases in `cache`, and logs in `Log`. Settings and sessions from the previous directory remain readable. On shutdown, old settings and logs are archived under Log/legacy-storage; the duplicated old directory is removed only when empty. Unknown files and recovery databases are kept. Logs retain rotation at 5 MB per file with five backups. Recovery warnings distinguish missing files from load failures; use **Help > View Logs** and reopen the original project file. These changes are not yet distributed in RC11.
+Normal shutdown removes temporary histories and saved-mooring working copies; files needed for unsaved session recovery are retained. On Windows, configuration lives in `AppData/Local/mooringDesignSimulator`, working databases in `cache`, and logs in `Log`. Settings and sessions from the previous directory remain readable. On shutdown, old settings and logs are archived under Log/legacy-storage; the duplicated old directory is removed only when empty. Unknown files and recovery databases are kept. Logs retain rotation at 5 MB per file with five backups. Recovery warnings distinguish missing files from load failures; use **Help > View Logs** and reopen the original project file. These changes are included in the RC12 test candidate; RC11 retains the previous behavior.
 
 New configurations leave the project author blank; enter it through **Configuration > Define project**.
 
-![Cache cleanup — upcoming after RC11](images/cache-cleanup-unreleased.png)
+![Cache cleanup — RC12 development preview](images/cache-cleanup-unreleased.png)
 
-Upcoming (Unreleased): segment selection is reciprocal between Segments and Conception or the active simulated plan, without switching tabs; the entire selected table row is bold. Right-click eligible instruments/fixed cables in Conception for Lock/Unlock with Undo/Redo; locked cable lengths retain a padlock with normal text colour.
+RC12 test candidate: segment selection is reciprocal between Segments and Conception or the active simulated plan, without switching tabs; the entire selected table row is bold. Right-click eligible instruments/fixed cables in Conception for Lock/Unlock with Undo/Redo; locked cable lengths retain a padlock with normal text colour.

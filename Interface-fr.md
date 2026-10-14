@@ -1,6 +1,6 @@
 # Guide de l'interface
 
-> **À venir après RC11 (Unreleased)** : Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
+> **Préversion de test RC12** : Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
 
 
 English version: [Interface guide](Interface).
@@ -15,7 +15,7 @@ L'éditeur affiche la **Depth reference** du projet : `surface` pour une immersi
 | --- | --- | --- |
 | **Impose this depth** | Impose la position de ce composant pendant la conception. | Cocher pour maintenir une profondeur ou une hauteur ; décocher pour suivre la ligne et afficher la position calculée en lecture seule. |
 | Cadenas après le nom, dans la colonne de droite | Position imposée, y compris pour un instrument clampé. | Repérer les positions à vérifier avant un changement de bathymétrie. |
-| **Lock this length** ; longueur bleue avec cadenas | Longueur de cordage ou d'élingue préparée, exclue des corrections automatiques. | Déverrouiller explicitement avant de modifier la longueur ou son mode. |
+| **Lock this length** ; longueur avec cadenas | Longueur de cordage ou d'élingue préparée, exclue des corrections automatiques. | Déverrouiller explicitement avant de modifier la longueur ou son mode. |
 | `auto` | Longueur provisoire calculable entre deux positions connues. | Un seul cordage auto par intervalle ; une fois résolu, il devient `fixed`. |
 | `ajustable` ; longueur et repère en ambre | Cordage conservant son rôle d'ajustement lors des changements de profondeur du lest. | Un seul dans le mouillage, au-dessus du lest ; les longueurs verrouillées restent protégées. |
 | **[length undef]**, en rouge | Longueur positive manquante ou non résolue. | Renseigner la longueur ou compléter les contraintes avant simulation. |
@@ -120,16 +120,16 @@ Dans la prochaine version, la traction de mise à l’eau et **Max structural an
 
 Voir [Utilisation](UseApplication-fr) pour les réglages détaillés et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) pour l'historique.
 
-## À venir après RC11 : cache et reprise de session
+## Préversion de test RC12 : cache et reprise de session
 
 **Configuration > Clean cache…** affiche le nombre et la taille des fichiers temporaires inutilisés et demande confirmation. Les mouillages ouverts, leur historique Annuler/Rétablir, les fichiers enregistrés, la configuration, les journaux et les copies référencées pour la reprise de session sont conservés. Les anciennes copies de récupération non référencées peuvent contenir du travail non enregistré et seront supprimées définitivement si vous confirmez. Fermer les autres instances, y compris les anciennes versions. Un fichier verrouillé ou inaccessible est signalé.
 
-À la fermeture normale, les historiques temporaires et les copies de travail des mouillages enregistrés sont supprimés ; les copies nécessaires à une reprise non enregistrée restent conservées. Sous Windows, la configuration se trouve dans `AppData/Local/mooringDesignSimulator`, les bases de travail dans `cache` et les journaux dans `Log`. Les paramètres et sessions de l’ancien dossier restent lisibles. Les journaux gardent une rotation de 5 Mo par fichier avec cinq sauvegardes. Une erreur de reprise distingue un fichier manquant d’un échec de lecture ; consulter **Help > View Logs** et rouvrir le fichier original. Ces changements ne sont pas encore distribués dans RC11.
+À la fermeture normale, les historiques temporaires et les copies de travail des mouillages enregistrés sont supprimés ; les copies nécessaires à une reprise non enregistrée restent conservées. Sous Windows, la configuration se trouve dans `AppData/Local/mooringDesignSimulator`, les bases de travail dans `cache` et les journaux dans `Log`. Les paramètres et sessions de l’ancien dossier restent lisibles. Les journaux gardent une rotation de 5 Mo par fichier avec cinq sauvegardes. Une erreur de reprise distingue un fichier manquant d’un échec de lecture ; consulter **Help > View Logs** et rouvrir le fichier original. Ces changements sont inclus dans la préversion de test RC12 ; RC11 conserve le comportement précédent.
 
 Les nouvelles configurations laissent l’auteur du projet vide ; le renseigner via **Configuration > Define project**.
 
-![Nettoyage du cache — à venir après RC11](images/cache-cleanup-unreleased.png)
+![Nettoyage du cache — aperçu de développement RC12](images/cache-cleanup-unreleased.png)
 
 À la fermeture, les anciens paramètres et journaux sont archivés dans Log/legacy-storage ; l’ancien dossier dupliqué est supprimé uniquement s’il est vide. Les fichiers inconnus et les bases de récupération sont conservés.
 
-À venir (Unreleased) : la sélection est réciproque entre Segments et Conception ou le plan simulé actif, sans changement d'onglet ; toute la ligne sélectionnée est en gras. Un clic droit sur un instrument ou un câble fixe éligible dans Conception donne accès à Lock/Unlock avec Undo/Redo ; les longueurs verrouillées conservent un cadenas avec une couleur de texte normale.
+Préversion de test RC12 : la sélection est réciproque entre Segments et Conception ou le plan simulé actif, sans changement d'onglet ; toute la ligne sélectionnée est en gras. Un clic droit sur un instrument ou un câble fixe éligible dans Conception donne accès à Lock/Unlock avec Undo/Redo ; les longueurs verrouillées conservent un cadenas avec une couleur de texte normale.

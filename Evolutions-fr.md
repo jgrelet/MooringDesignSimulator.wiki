@@ -1,6 +1,6 @@
 # Évolutions V1 → V2
 
-> **À venir après RC11 (Unreleased)** : la marge de queue par défaut passe à 1 m pour les nouvelles configurations. Les valeurs enregistrées sont conservées ; les descriptions à 2,6 m ci-dessous concernent RC11.
+> **Préversion de test RC12** : la marge de queue par défaut passe à 1 m pour les nouvelles configurations. Les longueurs de queue enregistrées, y compris les anciennes valeurs de 2,6 m, sont conservées.
 
 
 Cette page décrit comment **Mooring Design Simulator v2** prolonge l'application V1 originale : architecture, modèle de simulation, restitution et sorties opérationnelles. Elle s'adresse aux contributeurs et aux utilisateurs avancés qui doivent comprendre ce qui a changé dans la chaîne de traitement physique et dans les résultats affichés.
@@ -174,7 +174,7 @@ Component, Static Length, Depth, Tension, Angle, Dx, Dz, Buoy, Weight, Launch Te
 
 Le rapport inclut aussi l'inventaire, les graphes principaux, les lignes de synthèse déploiement / récupération et le marquage des câbles et cordages.
 
-Le **marquage des câbles et cordages** liste, pour chaque tronçon, les distances depuis le haut et depuis le bas vers chaque instrument fixé. Comme dans la conception, le marquage redémarre à chaque segment de câble ou de cordage. Si le premier instrument d'un tronçon est voisin de son extrémité supérieure, une **marge de 2,6 m** est appliquée : on ne mesure pas depuis l'extrémité mécanique exacte (épissure, manille, terminaison), mais depuis un repère reculé de 2,6 m depuis l'extrémité du tronçon.
+Le **marquage des câbles et cordages** liste, pour chaque tronçon, les distances depuis le haut et depuis le bas vers chaque instrument fixé. Comme dans la conception, le marquage redémarre à chaque segment de câble ou de cordage. Si le premier instrument d'un tronçon est voisin de son extrémité supérieure, une **marge de queue configurée (1 m par défaut pour les nouvelles configurations)** est appliquée : on ne mesure pas depuis l'extrémité mécanique exacte (épissure, manille, terminaison), mais depuis un repère reculé de la longueur de queue configurée depuis l'extrémité du tronçon.
 
 ## Principales améliorations V2 par rapport à V1
 

@@ -1,6 +1,6 @@
 # How to Use the Application
 
-> **Upcoming after RC11 (Unreleased)**: Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved. Older screenshots retain their version labels.
+> **RC12 test candidate**: Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved. Older screenshots retain their version labels.
 
 French version: [Utilisation de l'application](UseApplication-fr).
 
@@ -78,7 +78,7 @@ Current behavior:
 - the `Show library` action opens the spreadsheet-style dock when needed
 - the design workspace also exposes a visual component palette
 
-**Upcoming (Unreleased):** **Library > Show library** uses the same category-tab
+**RC12 test candidate:** **Library > Show library** uses the same category-tab
 style as the application. Select a complete row, or double-click it to add the
 component. The compact **Filter** field searches names and properties across all
 categories while keeping the current tab open; use its clear button to restore
@@ -87,9 +87,9 @@ use the scrollbars for additional properties. The library stays anchored in the
 main window. Its compact close button turns red on hover; reopen the panel with
 **Library > Show library**. Drag the separator below the panel to adjust its height.
 
-![Upcoming library browser with category tabs and a compact filter](images/library-browser-unreleased.png)
+![RC12 library browser (development preview) with category tabs and a compact filter](images/library-browser-unreleased.png)
 
-*Upcoming anchored library browser (Unreleased), with an instrument selected and a compact close button.*
+*RC12 library browser (development preview), with an instrument selected and a compact close button.*
 
 You can add components from the selected library row using:
 
@@ -182,14 +182,14 @@ Length mode changes save immediately. Press **Enter** in any editable text field
 
 - **Impose this depth** keeps the entered depth (surface reference) or height above seabed (bottom reference) during conception. Uncheck it to let the component follow the line; the field then shows its calculated position in read-only mode. Check it again to impose that position. Existing saved targets remain imposed until released. A free head follows bathymetry changes without resizing fixed ropes. Simulation can still change immersion through elongation and current.
 - A padlock after the component name in the right-hand column identifies an imposed depth, including for clamped instruments; it disappears when the position is released. A padlock beside a rope length identifies a locked length instead. Hover over a segment name, depth or image: below the segment number and length, its tooltip shows the available depth (or height above seabed) and Locked/Free status. Locked rope lengths are identified separately. Tooltips use normal text weight.
-- **Lock this length** protects a prepared fixed rope or sling. Its length appears in blue between parentheses with a lock marker. Explicitly unlock it before editing its length or changing its mode. Locked ropes cannot be `auto` or `ajustable` and are excluded from automatic adjustments and correction proposals.
+- **Lock this length** protects a prepared fixed rope or sling. Its length appears in the normal text colour between parentheses with a lock marker. Explicitly unlock it before editing its length or changing its mode. Locked ropes cannot be `auto` or `ajustable` and are excluded from automatic adjustments and correction proposals.
 
-**Upcoming validation (Unreleased):** locking requires a finite, strictly positive length. NaN and infinite values are rejected before project data is written.
+**RC12 validation:** locking requires a finite, strictly positive length. NaN and infinite values are rejected before project data is written.
 
 - **Apply correction** applies the editor's exact proposed length, with an undo snapshot. **Choose another rope** lets you click an eligible unlocked rope in the affected interval; another interval, a locked rope or an insufficient length is refused. Press **Esc** to cancel selection. Imposed clamped positions must stay within the corrected rope and are preserved by updating their ratios. Discrepancies greater than 1 mm are reported.
 - Adding terminals before or after simulation recalculates an `ajustable` rope in its constrained interval when possible. Otherwise apply a proposed correction; prepared locked slings retain their lengths.
 - Simulation validates the entire design, independently of selection. Incompatible imposed positions, unresolved auto ropes, invalid rope lengths, out-of-support clamps and components outside the water column block calculation with an explanatory dialog. Informational review reminders are separate from blocking errors.
-- **Upcoming version:** the main line must end with an **Anchors** component (seabed ballast). Simulation is blocked otherwise: add the anchor or move it to the end of the main line. Clamped instruments do not change this order. An initially zero ballast mass remains allowed so the simulation can recommend a mass.
+- **RC12 test candidate:** the main line must end with an **Anchors** component (seabed ballast). Simulation is blocked otherwise: add the anchor or move it to the end of the main line. Clamped instruments do not change this order. An initially zero ballast mass remains allowed so the simulation can recommend a mass.
 
 Position constraints and length locks persist through project save/reopen, simulation and library refresh.
 
@@ -216,7 +216,7 @@ For clamped instruments:
 - `Target depth` and `Clamp ratio` stay linked
 - the workspace can display the target depth
 - the workspace can also display the rope marking distance from the top of the support
-- marking restarts on every rope segment; when the first clamp sits near the upper end, a **tail margin** is applied (2.6 m by default, editable in `Configuration > Set global configuration` through **Rope marking tail (m)**)
+- marking restarts on every rope segment; when the first clamp sits near the upper end, a **tail margin** is applied (1 m by default in new configurations, editable in `Configuration > Set global configuration` through **Rope marking tail (m)**)
 - **Target depth review** :
   - **Red** : stored target depth is **outside** the support rope span — fix before simulation.
   - **Orange** (text + border in the diagram, highlighted field in the inspector) : target is still in-span but may be **stale** after a layout change (rope length, move, absorber) — review **Target depth** and press **Enter** in that field, even when its value is unchanged.
@@ -312,7 +312,7 @@ The generated PDF now includes:
 - deployment and recovery indicators
 - segment table
 - inventory
-- rope marking table (distances from the top and bottom of each rope segment, including the 2.6 m tail margin at the upper end when applicable)
+- rope marking table (distances from the top and bottom of each rope segment, including the configured tail margin at the upper end when applicable)
 - chart pages
 
 The chart section now uses dedicated pages for readability.
@@ -323,7 +323,7 @@ After simulation, **Report > Generate report** opens the embedded PDF preview di
 
 Without simulation, use **File > Print > Mooring preparation sheet…** for A3 preparation sheets on one or two columns. The continuous Mooring Figure layout preserves component proportions and support groups, with instrument names and blank S/N boxes. Reopen after editing the design. The same Save PDF and Print actions are available.
 
-The report retains Mooring Figure after removal of the on-screen Mooring tab. Segment tables group supports with clamped instruments and show one combined wet weight, with instrument information in blue. Mainline depths are upper-end depths from the surface. Charts use two full-width plots per page. Inventory uses Quantity/pcs for counts and m for lengths.
+The report retains Mooring Figure after removal of the on-screen Mooring tab. Segment tables show separate component rows with individual wet weights and a labelled group total on the support row. Instruments, releases, anchors and the head float use black text on a light-blue background. Mainline depths are upper-end depths from the surface. Charts use two full-width plots per page. Inventory uses Quantity/pcs for counts and m for lengths.
 
 ## Legacy V1 import
 
@@ -347,24 +347,24 @@ The A3 sheet's S/N boxes follow the library equipment labels (`serial_number_lab
 
 Use **File > Export for Mooring Simulator V1** to save a `.py` text project without changing the V2 project. Fixed rope lengths, clamp ratios, depths, the current profile and anchor submerged weight are exported. Resolve remaining auto ropes first.
 
-The export checks exact component names against the supplied V1.1 reference workbook, `library/Library-v1.xls`. Missing names are listed in a warning after the file is saved. **V1 silently skips components absent from its loaded library**, including the head float; the imported mooring can therefore have incorrect lengths and depths. Add the listed components to the V1 library with the same names and physical properties, then check the complete mooring before simulating. Renaming another float does not make it equivalent.
+The export prefers exact component names, then unique matches ignoring case, whitespace, hyphens and underscores, against the supplied V1.1 reference workbook, `library/Library-v1.xls`. Unique matches are written with their exact V1 spelling without renaming V2 components. Missing or ambiguous names are listed in a warning after the file is saved. **V1 silently skips components absent from its loaded library**, including the head float; the imported mooring can therefore have incorrect lengths and depths. Add the listed components to the V1 library with the same names and physical properties, then check the complete mooring before simulating. Renaming another float does not make it equivalent.
 
 A custom V1 library may differ from the reference: this check is an aid, not a guarantee. Keep `Library-v1.xls` for V1 compatibility checks; do not load it as a V2 library.
 
 Export requires positive water depth and an anchor last on the main line. V1 accepts at most one clamped instrument per support: split the support before exporting if necessary. Unresolved auto lengths, out-of-water positions or invalid anchor density produce an explained refusal. The exported current profile is limited to the water column, interpolating at the seabed or extending the nearest speed.
-## Upcoming after RC11: cache and session recovery
+## RC12 test candidate: cache and session recovery
 
 **Configuration > Clean cache…** shows the number and size of unused temporary files and asks for confirmation. Open moorings, their undo/redo history, saved files, configuration, logs and referenced session-recovery copies are kept. Unreferenced older recovery copies may contain unsaved work and will be permanently removed if you confirm. Close other instances, including older versions. Locked or inaccessible files are reported.
 
-Normal shutdown removes temporary histories and saved-mooring working copies; files needed for unsaved session recovery are retained. On Windows, configuration lives in `AppData/Local/mooringDesignSimulator`, working databases in `cache`, and logs in `Log`. Settings and sessions from the previous directory remain readable. Logs retain rotation at 5 MB per file with five backups. Recovery warnings distinguish missing files from load failures; use **Help > View Logs** and reopen the original project file. These changes are not yet distributed in RC11.
+Normal shutdown removes temporary histories and saved-mooring working copies; files needed for unsaved session recovery are retained. On Windows, configuration lives in `AppData/Local/mooringDesignSimulator`, working databases in `cache`, and logs in `Log`. Settings and sessions from the previous directory remain readable. Logs retain rotation at 5 MB per file with five backups. Recovery warnings distinguish missing files from load failures; use **Help > View Logs** and reopen the original project file. These changes are included in the RC12 test candidate; RC11 retains the previous behavior.
 
 New configurations leave the project author blank; enter it through **Configuration > Define project**.
 
-![Cache cleanup — upcoming after RC11](images/cache-cleanup-unreleased.png)
+![Cache cleanup — RC12 development preview](images/cache-cleanup-unreleased.png)
 
 On shutdown, old settings and logs are archived under Log/legacy-storage; the duplicated old directory is removed only when empty. Unknown files and recovery databases are kept.
 
-## Upcoming (Unreleased): report and designer improvements
+## RC12 test candidate: report and designer improvements
 
     <h3>Report chapters and field-work forms</h3>
     <p>Before <b>Report &gt; Generate report</b>, choose the chapters to include. All are selected initially;
@@ -395,3 +395,13 @@ Instruments, releases, anchors and the head float use black text on a light-blue
 Other floats keep their normal background. Main-line depths are upper-end depths from the surface;
 clamped instrument depths are attachment positions. The simulation values are unchanged.</li>
 </ul>
+
+### RC12 report preview
+
+![RC12 chapter selection](images/report-chapters-rc12.png)
+
+*RC12 development preview: all report chapters are selected initially.*
+
+![RC12 persistent Contents sidebar and field-work forms](images/report-contents-rc12.png)
+
+*RC12 development preview with Summary and Segments selected: Contents stays on the left and is not printed. Fill the saved PDF fields in a compatible reader.*

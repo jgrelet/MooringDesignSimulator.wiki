@@ -1,6 +1,6 @@
 # V1 to V2 evolution
 
-> **Upcoming after RC11 (Unreleased)**: the default tail margin becomes 1 m for new configurations. Saved values are preserved; the 2.6 m descriptions below concern RC11.
+> **RC12 test candidate**: the default tail margin becomes 1 m for new configurations. Saved tail lengths, including former 2.6 m settings, are preserved.
 
 
 This page describes how **Mooring Design Simulator v2** extends the legacy V1 application: architecture, simulation model, reporting, and operational outputs. It is written for contributors and advanced users who need to understand what changed in the physics pipeline and in the user-facing results.
@@ -174,7 +174,7 @@ Component, Static Length, Depth, Tension, Angle, Dx, Dz, Buoy, Weight, Launch Te
 
 Reports also include inventory, primary charts (mooring profile, backup, launch tension, launch speed), deployment/recovery summary rows, and rope marking tables.
 
-**Rope marking** lists, for each rope segment, the distances from the top and from the bottom to each clamped instrument. As in the design view, marking restarts on every rope segment. When the first clamp on a segment sits near its upper end, a **2.6 m tail margin** is applied: measurement does not start at the exact mechanical end (splice, shackle, termination hardware), but from a reference point 2.6 m below the rope top.
+**Rope marking** lists, for each rope segment, the distances from the top and from the bottom to each clamped instrument. As in the design view, marking restarts on every rope segment. When the first clamp on a segment sits near its upper end, a **configured tail margin (1 m by default for new configurations)** is applied: measurement does not start at the exact mechanical end (splice, shackle, termination hardware), but from a reference point below the rope top by the configured tail length.
 
 ## Main V2 improvements over V1
 
