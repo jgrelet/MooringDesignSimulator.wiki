@@ -339,3 +339,36 @@ Les nouvelles configurations laissent l’auteur du projet vide ; le renseigner 
 ![Nettoyage du cache — à venir après RC11](images/cache-cleanup-unreleased.png)
 
 À la fermeture, les anciens paramètres et journaux sont archivés dans Log/legacy-storage ; l’ancien dossier dupliqué est supprimé uniquement s’il est vide. Les fichiers inconnus et les bases de récupération sont conservés.
+
+## À venir (Unreleased) : rapports et concepteur
+
+    <h3>Chapitres du rapport et formulaires de terrain</h3>
+    <p>Avant <b>Report &gt; Generate report</b>, choisir les chapitres à inclure. Ils sont tous cochés initialement ;
+les choix validés sont mémorisés entre projets et redémarrages. Sélectionner au moins un chapitre.
+Annuler conserve les préférences précédentes. Le volet Contents reste visible à gauche pendant la lecture. Cliquer un chapitre pour le rejoindre ; ce volet n’est pas imprimé. Le PDF enregistré conserve les signets des chapitres pour les lecteurs externes compatibles.</p>
+    <p>La première page du rapport et de la fiche de préparation A3 contient neuf champs PDF remplissables et vierges :
+latitude et longitude des positions visée, finale et triangulée, puis date, heure et opérateur.
+Utiliser <b>Save PDF…</b>, puis remplir et enregistrer ces champs dans un lecteur PDF compatible.
+L'aperçu de l'application ne permet pas leur saisie.</p>
+    <p>Dans <b>Rope Markings</b>, <b>Design length (m)</b> est suivi de <b>Measured counter length (m)</b> :
+la longueur de conception multipliée par le coefficient d'étalonnage du compteur, même pour les câbles sans instrument.
+La queue de marquage n'est pas ajoutée à cette longueur. <b>Measured counter from top/bottom (m)</b> conservent les repères
+étalonnés depuis le haut et le bas ; la queue configurée continue à s'appliquer aux positions de marquage.</p>
+    <h3>Sélection, verrouillages et export V1</h3>
+    <p>Cliquer un segment dans Conception ou dans le plan simulé actif sélectionne et révèle sa ligne dans Segments.
+Un clic dans le tableau retrouve le composant dans le plan actif, y compris les instruments clampés et les câbles
+découpés pour le calcul, sans changer d'onglet. Toute la ligne sélectionnée passe en gras ; la précédente retrouve sa police normale. Les résultats restent en lecture seule.</p>
+    <p>Dans Conception, faire un clic droit sur un instrument ou un câble fixe éligible, puis choisir <b>Lock 🔒</b>
+ou <b>Unlock 🔓</b>. Ces actions reprennent les règles de profondeur/longueur de l'éditeur et acceptent Undo/Redo.
+Les longueurs automatiques et ajustables ne peuvent pas être verrouillées. Le cadenas reste affiché avec le texte de couleur normale.</p>
+    <p>L'export V1 privilégie les noms exacts de la librairie, puis les correspondances uniques en ignorant la casse,
+les espaces, les tirets et les underscores. Il écrit le nom exact de la librairie V1 sans renommer les composants V2.
+Les noms absents ou ambigus sont signalés ; vérifier ces composants dans la librairie V1 avant import.</p>
+
+<ul>
+      <li>Le tableau des segments présente une ligne par composant. Les instruments clampés indiquent leur support.
+Weight conserve les poids immergés individuels et affiche un total de groupe explicitement identifié sur la ligne du support.
+Les instruments, largueurs, lests et le flotteur de tête ont un texte noir sur fond bleu clair sur toute la ligne.
+Les autres flottabilités conservent leur fond normal. Les profondeurs sont mesurées depuis la surface au haut des éléments
+principaux et aux points d'attache des instruments clampés. Les valeurs de simulation sont inchangées.</li>
+</ul>

@@ -129,3 +129,5 @@ Normal shutdown removes temporary histories and saved-mooring working copies; fi
 New configurations leave the project author blank; enter it through **Configuration > Define project**.
 
 ![Cache cleanup — upcoming after RC11](images/cache-cleanup-unreleased.png)
+
+Upcoming (Unreleased): segment selection is reciprocal between Segments and Conception or the active simulated plan, without switching tabs; the entire selected table row is bold. Right-click eligible instruments/fixed cables in Conception for Lock/Unlock with Undo/Redo; locked cable lengths retain a padlock with normal text colour.

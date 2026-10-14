@@ -363,3 +363,35 @@ New configurations leave the project author blank; enter it through **Configurat
 ![Cache cleanup — upcoming after RC11](images/cache-cleanup-unreleased.png)
 
 On shutdown, old settings and logs are archived under Log/legacy-storage; the duplicated old directory is removed only when empty. Unknown files and recovery databases are kept.
+
+## Upcoming (Unreleased): report and designer improvements
+
+    <h3>Report chapters and field-work forms</h3>
+    <p>Before <b>Report &gt; Generate report</b>, choose the chapters to include. All are selected initially;
+accepted choices are remembered between projects and application restarts. Select at least one chapter.
+Cancel leaves the preferences unchanged. The Contents sidebar stays visible to the left while browsing. Click a chapter to navigate; the sidebar is not printed. Saved PDFs retain chapter bookmarks for compatible external readers.</p>
+    <p>The first page of both the report and the A3 preparation sheet contains nine blank, fillable PDF fields:
+latitude and longitude for target, final and triangulated positions, plus date, time and operator.
+Use <b>Save PDF…</b>, then fill and save these fields in a compatible PDF reader. The application's preview does not edit them.</p>
+    <p>In <b>Rope Markings</b>, <b>Design length (m)</b> is followed by <b>Measured counter length (m)</b>:
+design length multiplied by the configured counter calibration factor, including cables without instruments.
+No marking tail is added to this length. <b>Measured counter from top/bottom (m)</b> retain the calibrated marking positions;
+the configured tail still applies to marking positions.</p>
+    <h3>Selection, locks and V1 export</h3>
+    <p>Click a segment in Conception or an active simulated plan to select and reveal its row in Segments.
+Clicking a table row focuses the same component in the active plan, including clamped instruments and split cables,
+without changing tabs. The entire selected table row is bold; the previous row returns to normal text. Results remain read-only.</p>
+    <p>In Conception, right-click an instrument or an eligible fixed cable and choose <b>Lock 🔒</b> or <b>Unlock 🔓</b>.
+These actions use the same depth/length rules as the component editor and support Undo/Redo.
+Automatic and adjustable cable lengths cannot be locked. Locked cables retain the padlock using the normal text colour.</p>
+    <p>V1 export prefers exact library names, then unique matches ignoring case, whitespace, hyphens and underscores.
+It writes the exact V1 library spelling without renaming V2 components. Missing or ambiguous names are reported;
+verify these components against the V1 library before importing.</p>
+
+<ul>
+      <li>The segment table uses a separate row for each component. Clamped instruments identify their support.
+Weight shows individual signed wet weights and an explicitly labelled group total on the support row.
+Instruments, releases, anchors and the head float use black text on a light-blue background across the full row.
+Other floats keep their normal background. Main-line depths are upper-end depths from the surface;
+clamped instrument depths are attachment positions. The simulation values are unchanged.</li>
+</ul>

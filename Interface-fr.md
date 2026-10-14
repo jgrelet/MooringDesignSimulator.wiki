@@ -131,3 +131,5 @@ Les nouvelles configurations laissent l’auteur du projet vide ; le renseigner 
 ![Nettoyage du cache — à venir après RC11](images/cache-cleanup-unreleased.png)
 
 À la fermeture, les anciens paramètres et journaux sont archivés dans Log/legacy-storage ; l’ancien dossier dupliqué est supprimé uniquement s’il est vide. Les fichiers inconnus et les bases de récupération sont conservés.
+
+À venir (Unreleased) : la sélection est réciproque entre Segments et Conception ou le plan simulé actif, sans changement d'onglet ; toute la ligne sélectionnée est en gras. Un clic droit sur un instrument ou un câble fixe éligible dans Conception donne accès à Lock/Unlock avec Undo/Redo ; les longueurs verrouillées conservent un cadenas avec une couleur de texte normale.
