@@ -410,3 +410,19 @@ clamped instrument depths are attachment positions. The simulation values are un
 ![RC12 persistent Contents sidebar and field-work forms](images/report-contents-rc12.png)
 
 *RC12 development preview with Summary and Segments selected: Contents stays on the left and is not printed. Fill the saved PDF fields in a compatible reader.*
+
+## Upcoming after RC12: prepare rope lengths
+
+After validating the design and its static simulation, choose **Simulate > Adjust rope lengths…**. Select **No current** (default) or a current profile. Instrument immersion targets remain locked. Clamped instruments slide along their original cable support to reach their scientific immersion; neither their old ratio nor their distance from the upper end is fixed.
+
+1. Review the cable locks and select **Calculate / Recalculate**. The first eligible unlocked rope from the top of each interval between main-line targets is used; adjusted ropes are excluded. Remaining auto lengths are resolved before the trials.
+2. Red target rows show where the requested immersions cannot be reached. Stage a rope unlock and calculate again. Locking another cable lets the assistant select the next eligible one. Instruments are never unlocked. A clamp cannot leave its original support, and rope lengths must stay positive.
+3. Review the corrected lengths and immersion residuals. **Apply** requires every scientific target within **0.1 m**, after rounding rope lengths to **0.1 m**. Each trial recalculates the whole static equilibrium (up to 50 iterations); changing one length can affect several immersions.
+
+Trials and staged locks do not alter the project. **Cancel**, including calculation cancellation, changes nothing. **Apply** writes lengths, clamps and staged rope locks together as one **Undo/Redo** operation, then recalculates simulation results.
+
+After correction, requested immersions remain simulation objectives. Conception keeps the corrected preparation lengths even when their geometry before stretch no longer matches those immersions exactly. Labels show corrected lengths followed by initial lengths in parentheses. The **Rope preparation** results tab compares lengths, scientific targets, preparation-scenario immersions and residuals; it also shows the active simulation's immersion, which can differ under another current profile. Its immersion values are below surface, including for bottom-referenced projects.
+
+SQLite and JSON projects retain the preparation reference. Physical project changes mark it as needing recalculation. Reopen the assistant and recalculate before using those lengths for a changed design. **Use current lengths as a new preparation reference** replaces the original lengths only when applying a new campaign. The PDF summary includes the comparison tables; the report cover and **Deployment Sheet** identify the scenario, 0.1 m length step, 0.1 m tolerance and validity. Other simulation scenarios remain comparisons, not a guarantee that every target is met in every current.
+
+![Rope preparation assistant - upcoming after RC12; synthetic example](images/rope-preparation-unreleased.png)

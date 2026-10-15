@@ -387,3 +387,19 @@ principaux et aux points d'attache des instruments clampés. Les valeurs de simu
 ![Sommaire latéral permanent et champs de terrain RC12](images/report-contents-rc12.png)
 
 *Aperçu de développement RC12 avec Summary et Segments sélectionnés : Contents reste à gauche et n’est pas imprimé. Remplir les champs du PDF enregistré dans un lecteur compatible.*
+
+## Après RC12 : préparer les longueurs des câbles
+
+Après validation de la conception et de sa simulation statique, choisir **Simulate > Adjust rope lengths…**. Sélectionner **No current** par défaut ou un profil de courant. Les immersions scientifiques des instruments restent verrouillées. Les instruments clampés glissent sur leur câble support d'origine pour retrouver leur immersion ; ni leur ancien ratio ni leur distance depuis l'extrémité haute ne sont conservés.
+
+1. Vérifier les câbles verrouillés puis choisir **Calculate / Recalculate**. L'assistant utilise le premier câble éligible déverrouillé depuis le haut de chaque intervalle entre les objectifs de la ligne principale ; les câbles ajustables sont exclus. Les longueurs automatiques restantes sont résolues avant les essais.
+2. Les lignes rouges indiquent les immersions non atteintes. Préparer le déverrouillage d'un câble puis recalculer. Verrouiller un autre câble permet de sélectionner le suivant. Les instruments ne sont jamais déverrouillés. Un clamp reste sur son support d'origine et les longueurs doivent rester positives.
+3. Vérifier les longueurs proposées et les écarts d'immersion. **Apply** exige que chaque objectif soit atteint à **0,1 m** près après arrondi des longueurs à **0,1 m**. Chaque essai recalcule l'équilibre statique complet, dans une limite de 50 itérations ; changer une longueur peut modifier plusieurs immersions.
+
+Les essais et verrouillages préparés ne modifient pas le projet. **Cancel**, y compris pendant le calcul, ne change rien. **Apply** enregistre ensemble les longueurs, positions des clamps et verrouillages des câbles, avec une seule opération **Undo/Redo**, puis recalcule les simulations.
+
+Après correction, les immersions demandées restent les objectifs à atteindre en simulation. La conception conserve les longueurs préparées corrigées, même si leur géométrie avant allongement ne coïncide plus exactement avec ces immersions. Les libellés affichent les longueurs corrigées puis les longueurs initiales entre parenthèses. L'onglet **Rope preparation** compare les longueurs, objectifs scientifiques, immersions du scénario de préparation et écarts ; il affiche aussi l'immersion de la simulation active, qui peut différer sous un autre courant. Ces immersions sont exprimées sous la surface, y compris pour un projet référencé au fond.
+
+Les projets SQLite et JSON conservent la référence de préparation. Une modification physique du projet la marque comme à recalculer. Rouvrir l'assistant pour recalculer avant d'utiliser ces longueurs pour une conception modifiée. **Use current lengths as a new preparation reference** ne remplace les longueurs initiales qu'à l'application d'une nouvelle campagne. Le résumé PDF présente les tableaux comparatifs ; la couverture du rapport et la **Deployment Sheet** indiquent le scénario, le pas de 0,1 m, la tolérance de 0,1 m et la validité. Les autres scénarios restent des comparaisons et ne garantissent pas le respect de tous les objectifs sous tous les courants.
+
+![Assistant de préparation - après RC12 ; exemple synthétique](images/rope-preparation-unreleased.png)
