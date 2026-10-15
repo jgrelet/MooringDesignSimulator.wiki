@@ -408,10 +408,16 @@ Les projets SQLite et JSON conservent la référence de préparation. Une modifi
 
 **Target** est l'immersion demandée. **Before correction** est la simulation réelle de la conception actuelle ; **After correction** est celle de la proposition. Les deux utilisent le même scénario. Target et After doivent coïncider à 0,1 m près. L'immersion initiale de conception de la tête reste une référence même si sa profondeur n'est pas verrouillée : déplacer les clamps seuls ne doit pas masquer l'allongement de toute la ligne. Cette référence reste conservée lors des préparations suivantes, sans verrouiller la tête ni déverrouiller les instruments.
 
-**Design length** et **Prepared length** indiquent les longueurs des câbles avant et après correction ; **Change** et le total en dessous indiquent la longueur à retirer ou ajouter. Changer les verrouillages ou le scénario efface la proposition précédente. La fenêtre de progression agrandie suit le calcul global, ses itérations et sa validation finale ; elle n'atteint 100 % qu'à la fin.
+**Design length** et **Prepared length** indiquent les longueurs des câbles avant et après correction ; **Change** et le total en dessous indiquent la longueur à retirer ou ajouter. Changer les verrouillages ou le scénario efface la proposition précédente. La fenêtre de progression compacte est affichée à 0 % avant le calcul ; la majeure partie de sa plage est réservée à la validation par simulation complète, et elle n'atteint 100 % qu'à la fin.
+
+Si **Apply** est indisponible, lire le motif sous les tableaux : composant hors de la colonne d'eau, écart d'immersion ou défaut de convergence. En référence surface, la profondeur imposée du lest définit le fond pour la validation de préparation, comme pour la conception ; une bathymétrie enregistrée différente ne doit pas provoquer un faux refus.
 
 **Project current** désigne les conditions environnementales enregistrées dans le projet. **Current N** reprend le profil de cette simulation ouverte. Les profils identiques sont regroupés avec leurs deux origines ; **No current** reste le choix par défaut.
 
 Laisser **Start a new length reference from this design** décoché pour conserver les longueurs initiales entre parenthèses. Cette case est inactive avant la première préparation. Pour une campagne suivante, la cocher fait remplacer cette référence de longueur par les longueurs de conception actuelles lors d'Apply. Les immersions scientifiques et la référence de tête ne changent pas.
 
 ![Progression globale de préparation - après RC12](images/rope-preparation-progress-unreleased.png)
+
+La fenêtre de calcul est peinte à zéro avant le traitement (à venir après RC12).
+
+![Preparation progress at zero](images/rope-preparation-progress-zero-unreleased.png)

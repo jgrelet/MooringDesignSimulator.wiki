@@ -431,10 +431,16 @@ SQLite and JSON projects retain the preparation reference. Physical project chan
 
 **Target** is the requested immersion. **Before correction** is the actual simulation of the existing design; **After correction** is the simulation of the proposal. Both use the selected scenario. Target and After should agree within 0.1 m. The head's initial design immersion is retained as a reference even when it is not depth-locked: moving clamps alone must not hide stretch of the whole line. This reference persists across later preparations without locking the head or unlocking instruments.
 
-**Design length** and **Prepared length** show the cable lengths before and after correction; **Change** and the total below show how much to remove or add. Changing locks or scenario clears the previous proposal. The larger progress window follows the overall calculation, including its iterations and final validation; it reaches 100% only at completion.
+**Design length** and **Prepared length** show the cable lengths before and after correction; **Change** and the total below show how much to remove or add. Changing locks or scenario clears the previous proposal. The compact progress window is displayed at 0% before calculation; most of its range is reserved for the complete simulation validation, and it reaches 100% only at completion.
+
+If **Apply** is unavailable, read the reason below the tables: a component outside the water column, an immersion residual, or a convergence failure. In surface reference, the imposed anchor depth defines the seabed for preparation validation, matching ordinary design validation; a different stored bathymetry must not falsely reject an otherwise valid proposal.
 
 **Project current** means the environmental settings saved in the project. **Current N** means the profile stored with that open simulation. Identical profiles share one choice, labelled with both sources; **No current** remains the default.
 
 Leave **Start a new length reference from this design** unchecked to preserve the initial lengths in parentheses. It is disabled before the first preparation. On a later campaign, checking it makes Apply replace that length reference with the current design lengths. Scientific immersion targets and the retained head reference do not change.
 
 ![Overall preparation progress - upcoming after RC12](images/rope-preparation-progress-unreleased.png)
+
+The calculation window is painted at zero before processing (upcoming after RC12).
+
+![Preparation progress at zero](images/rope-preparation-progress-zero-unreleased.png)
