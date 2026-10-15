@@ -2,7 +2,7 @@
 
 > **À venir après RC12 :** **Deployment Sheet** remplace le libellé du menu de la fiche de préparation et dispose d’un raccourci avec une icône de flottabilité. Dans le rapport, **Inventory** commence toujours sur une nouvelle page et **Environmental current profiles** omet le tableau de référence sans courant. La première page du rapport comporte aussi un cadre imprimable **Comments**, sous les champs de terrain jusqu’à la marge basse. Le raccourci de flottabilité **Deployment Sheet** se trouve immédiatement à gauche de **Generate report** dans la barre d’outils Print et reste accessible avant simulation. Les signets des chapitres utilisent des destinations explicites pour fiabiliser la navigation dans l’aperçu Qt.
 
-![Première page du rapport avec cadre Comments — à venir après RC12 ; exemple synthétique](images/report-comments-unreleased.png)
+![Première page du rapport avec cadre Comments — à venir après RC12 ; démonstration FC4](images/report-comments-unreleased.png)
 
 
 > **Préversion de test RC12** : Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
@@ -400,6 +400,18 @@ Les essais et verrouillages préparés ne modifient pas le projet. **Cancel**, y
 
 Après correction, les immersions demandées restent les objectifs à atteindre en simulation. La conception conserve les longueurs préparées corrigées, même si leur géométrie avant allongement ne coïncide plus exactement avec ces immersions. Les libellés affichent les longueurs corrigées puis les longueurs initiales entre parenthèses. L'onglet **Rope preparation** compare les longueurs, objectifs scientifiques, immersions du scénario de préparation et écarts ; il affiche aussi l'immersion de la simulation active, qui peut différer sous un autre courant. Ces immersions sont exprimées sous la surface, y compris pour un projet référencé au fond.
 
-Les projets SQLite et JSON conservent la référence de préparation. Une modification physique du projet la marque comme à recalculer. Rouvrir l'assistant pour recalculer avant d'utiliser ces longueurs pour une conception modifiée. **Use current lengths as a new preparation reference** ne remplace les longueurs initiales qu'à l'application d'une nouvelle campagne. Le résumé PDF présente les tableaux comparatifs ; la couverture du rapport et la **Deployment Sheet** indiquent le scénario, le pas de 0,1 m, la tolérance de 0,1 m et la validité. Les autres scénarios restent des comparaisons et ne garantissent pas le respect de tous les objectifs sous tous les courants.
+Les projets SQLite et JSON conservent la référence de préparation. Une modification physique du projet la marque comme à recalculer. Rouvrir l'assistant pour recalculer avant d'utiliser ces longueurs pour une conception modifiée. **Start a new length reference from this design** ne remplace les longueurs initiales qu'à l'application d'une nouvelle campagne. Le résumé PDF présente les tableaux comparatifs ; la couverture du rapport et la **Deployment Sheet** indiquent le scénario, le pas de 0,1 m, la tolérance de 0,1 m et la validité. Les autres scénarios restent des comparaisons et ne garantissent pas le respect de tous les objectifs sous tous les courants.
 
-![Assistant de préparation - après RC12 ; exemple synthétique](images/rope-preparation-unreleased.png)
+![Assistant de préparation - après RC12 ; démonstration FC4](images/rope-preparation-unreleased.png)
+
+### Lire les comparaisons de préparation
+
+**Target** est l'immersion demandée. **Before correction** est la simulation réelle de la conception actuelle ; **After correction** est celle de la proposition. Les deux utilisent le même scénario. Target et After doivent coïncider à 0,1 m près. L'immersion initiale de conception de la tête reste une référence même si sa profondeur n'est pas verrouillée : déplacer les clamps seuls ne doit pas masquer l'allongement de toute la ligne. Cette référence reste conservée lors des préparations suivantes, sans verrouiller la tête ni déverrouiller les instruments.
+
+**Design length** et **Prepared length** indiquent les longueurs des câbles avant et après correction ; **Change** et le total en dessous indiquent la longueur à retirer ou ajouter. Changer les verrouillages ou le scénario efface la proposition précédente. La fenêtre de progression agrandie suit le calcul global, ses itérations et sa validation finale ; elle n'atteint 100 % qu'à la fin.
+
+**Project current** désigne les conditions environnementales enregistrées dans le projet. **Current N** reprend le profil de cette simulation ouverte. Les profils identiques sont regroupés avec leurs deux origines ; **No current** reste le choix par défaut.
+
+Laisser **Start a new length reference from this design** décoché pour conserver les longueurs initiales entre parenthèses. Cette case est inactive avant la première préparation. Pour une campagne suivante, la cocher fait remplacer cette référence de longueur par les longueurs de conception actuelles lors d'Apply. Les immersions scientifiques et la référence de tête ne changent pas.
+
+![Progression globale de préparation - après RC12](images/rope-preparation-progress-unreleased.png)

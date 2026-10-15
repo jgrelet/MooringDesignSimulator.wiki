@@ -2,7 +2,7 @@
 
 > **Upcoming after RC12:** **Deployment Sheet** replaces the preparation-sheet menu label and has a buoy toolbar shortcut. In the report, **Inventory** always starts on a new page, and **Environmental current profiles** omits the no-current reference table. The report cover also has a printable **Comments** frame from below the fieldwork header to the bottom margin. The **Deployment Sheet** buoy shortcut sits immediately left of **Generate report** in the Print toolbar and remains available before simulation. Chapter bookmarks use explicit destinations for reliable Qt preview navigation.
 
-![Report cover with Comments frame — upcoming after RC12; synthetic example](images/report-comments-unreleased.png)
+![Report cover with Comments frame — upcoming after RC12; FC4 demonstration](images/report-comments-unreleased.png)
 
 
 > **RC12 test candidate**: Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved. Older screenshots retain their version labels.
@@ -423,6 +423,18 @@ Trials and staged locks do not alter the project. **Cancel**, including calculat
 
 After correction, requested immersions remain simulation objectives. Conception keeps the corrected preparation lengths even when their geometry before stretch no longer matches those immersions exactly. Labels show corrected lengths followed by initial lengths in parentheses. The **Rope preparation** results tab compares lengths, scientific targets, preparation-scenario immersions and residuals; it also shows the active simulation's immersion, which can differ under another current profile. Its immersion values are below surface, including for bottom-referenced projects.
 
-SQLite and JSON projects retain the preparation reference. Physical project changes mark it as needing recalculation. Reopen the assistant and recalculate before using those lengths for a changed design. **Use current lengths as a new preparation reference** replaces the original lengths only when applying a new campaign. The PDF summary includes the comparison tables; the report cover and **Deployment Sheet** identify the scenario, 0.1 m length step, 0.1 m tolerance and validity. Other simulation scenarios remain comparisons, not a guarantee that every target is met in every current.
+SQLite and JSON projects retain the preparation reference. Physical project changes mark it as needing recalculation. Reopen the assistant and recalculate before using those lengths for a changed design. **Start a new length reference from this design** replaces the original lengths only when applying a new campaign. The PDF summary includes the comparison tables; the report cover and **Deployment Sheet** identify the scenario, 0.1 m length step, 0.1 m tolerance and validity. Other simulation scenarios remain comparisons, not a guarantee that every target is met in every current.
 
-![Rope preparation assistant - upcoming after RC12; synthetic example](images/rope-preparation-unreleased.png)
+![Rope preparation assistant - upcoming after RC12; FC4 demonstration](images/rope-preparation-unreleased.png)
+
+### Reading the preparation comparison
+
+**Target** is the requested immersion. **Before correction** is the actual simulation of the existing design; **After correction** is the simulation of the proposal. Both use the selected scenario. Target and After should agree within 0.1 m. The head's initial design immersion is retained as a reference even when it is not depth-locked: moving clamps alone must not hide stretch of the whole line. This reference persists across later preparations without locking the head or unlocking instruments.
+
+**Design length** and **Prepared length** show the cable lengths before and after correction; **Change** and the total below show how much to remove or add. Changing locks or scenario clears the previous proposal. The larger progress window follows the overall calculation, including its iterations and final validation; it reaches 100% only at completion.
+
+**Project current** means the environmental settings saved in the project. **Current N** means the profile stored with that open simulation. Identical profiles share one choice, labelled with both sources; **No current** remains the default.
+
+Leave **Start a new length reference from this design** unchecked to preserve the initial lengths in parentheses. It is disabled before the first preparation. On a later campaign, checking it makes Apply replace that length reference with the current design lengths. Scientific immersion targets and the retained head reference do not change.
+
+![Overall preparation progress - upcoming after RC12](images/rope-preparation-progress-unreleased.png)
