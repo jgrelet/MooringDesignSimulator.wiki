@@ -1,5 +1,7 @@
 # Utilisation de l'application
 
+> **À venir après RC12 :** **Deployment Sheet** remplace le libellé du menu de la fiche de préparation et dispose d’un raccourci avec une icône de flottabilité. Dans le rapport, **Inventory** commence toujours sur une nouvelle page et **Environmental current profiles** omet le tableau de référence sans courant.
+
 > **Préversion de test RC12** : Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
 
 English version: [How to Use the Application](UseApplication).
@@ -297,7 +299,7 @@ Le PDF généré contient :
 
 Après simulation, **Report > Generate report** ouvre directement l’aperçu PDF intégré. Le sablier reste visible pendant sa préparation. Parcourir les pages et ajuster le zoom, puis choisir **Save PDF…** ou **Print…** (aperçu avant impression). Fermer sans enregistrer abandonne l’aperçu ; la sauvegarde est facultative et aucun lecteur PDF externe n’est nécessaire.
 
-Sans simulation, **File > Print > Mooring preparation sheet…** produit une fiche A3 sur une ou deux colonnes. La disposition continue Mooring Figure conserve les proportions des composants et les groupes de support, avec noms des instruments et cases S/N vierges. Rouvrir après modification de la conception. Les mêmes actions Save PDF et Print sont disponibles.
+Sans simulation, **File > Print > Deployment Sheet…** produit une fiche A3 sur une ou deux colonnes. La disposition continue Mooring Figure conserve les proportions des composants et les groupes de support, avec noms des instruments et cases S/N vierges. Rouvrir après modification de la conception. Les mêmes actions Save PDF et Print sont disponibles.
 
 Le rapport conserve Mooring Figure malgré le retrait de l’onglet Mooring à l’écran. Les tableaux présentent une ligne par composant avec les poids immergés individuels et un total de groupe identifié sur la ligne du support. Les instruments, largueurs, lests et le flotteur de tête ont un texte noir sur fond bleu clair. Les profondeurs de ligne principale correspondent aux extrémités hautes depuis la surface. Les graphes occupent deux tracés pleine largeur par page. L’inventaire utilise Quantity/pcs pour les quantités et m pour les longueurs.
 

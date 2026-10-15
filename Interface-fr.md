@@ -1,5 +1,7 @@
 # Guide de l'interface
 
+> **À venir après RC12 :** Le message de lecture seule propose **Cancel** ou **Go to conception**. Un raccourci avec une icône de flottabilité ouvre **Deployment Sheet**, également dans **File > Print**. Les vitesses du courant sont affichées avec trois décimales sans modifier la précision du calcul.
+
 > **Préversion de test RC12** : Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
 
 
@@ -115,7 +117,7 @@ Dans la prochaine version, la traction de mise à l’eau et **Max structural an
 - Menu contextuel : remplacer tout composant, y compris un instrument clampé, par un composant de la même famille de la librairie ; les positions, contraintes et fixations compatibles sont conservées.
 - Valider les champs texte avec **Entrée** ; **Apply changes** est actif quand des modifications restent à valider. Les infobulles expliquent les unités et les références ; le curseur d'attente accompagne les traitements.
 - **Report > Generate report** ouvre l'aperçu intégré, avec **Save PDF…** et **Print…**. Le rapport liste les profils de courant ouverts sous forme de tableaux profondeur/vitesse.
-- **File > Print > Mooring preparation sheet…** prépare une fiche A3 avant simulation, avec noms d'instruments et champs S/N définis par la bibliothèque.
+- **File > Print > Deployment Sheet…** prépare une fiche A3 avant simulation, avec noms d'instruments et champs S/N définis par la bibliothèque.
 - L'import/export V1 dispose de contrôles de compatibilité ; vérifier les noms dans la bibliothèque V1 pour éviter des composants omis lors de l'import dans V1.
 
 Voir [Utilisation](UseApplication-fr) pour les réglages détaillés et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) pour l'historique.

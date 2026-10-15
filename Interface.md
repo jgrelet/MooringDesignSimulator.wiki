@@ -1,5 +1,7 @@
 # Interface guide
 
+> **Upcoming after RC12:** The read-only notice offers **Cancel** or **Go to conception**. A buoy toolbar shortcut opens **Deployment Sheet**, also available under **File > Print**. Environmental current speeds display three decimals while retaining calculation precision.
+
 > **RC12 test candidate**: Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved. Older screenshots retain their version labels.
 
 
@@ -115,7 +117,7 @@ In the next version, launch traction and **Max structural anchor wet** account f
 - Context menu: replace any component, including a clamped instrument, with a component from the same library family; compatible positions, constraints and attachments are preserved.
 - Validate text fields with **Enter**; **Apply changes** is enabled for pending edits. Tooltips explain units and references; a wait cursor accompanies processing.
 - **Report > Generate report** opens the embedded preview with **Save PDF…** and **Print…**. The report lists open current profiles as depth/speed tables.
-- **File > Print > Mooring preparation sheet…** creates an A3 sheet before simulation, with instrument names and library-defined S/N fields.
+- **File > Print > Deployment Sheet…** creates an A3 sheet before simulation, with instrument names and library-defined S/N fields.
 - V1 import/export includes compatibility checks; verify component names in the V1 library to avoid silent omissions when importing into V1.
 
 See [Usage](UseApplication) for detailed settings and [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) for the history.

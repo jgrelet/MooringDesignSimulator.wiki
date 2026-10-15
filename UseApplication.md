@@ -1,5 +1,7 @@
 # How to Use the Application
 
+> **Upcoming after RC12:** **Deployment Sheet** replaces the preparation-sheet menu label and has a buoy toolbar shortcut. In the report, **Inventory** always starts on a new page, and **Environmental current profiles** omits the no-current reference table.
+
 > **RC12 test candidate**: Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved. Older screenshots retain their version labels.
 
 French version: [Utilisation de l'application](UseApplication-fr).
@@ -321,7 +323,7 @@ The chart section now uses dedicated pages for readability.
 
 After simulation, **Report > Generate report** opens the embedded PDF preview directly. The wait cursor remains visible during preparation. Navigate pages and zoom, then choose **Save PDF…** or **Print…** (printer preview). Closing without saving discards the preview; saving is optional and no external PDF reader is required.
 
-Without simulation, use **File > Print > Mooring preparation sheet…** for A3 preparation sheets on one or two columns. The continuous Mooring Figure layout preserves component proportions and support groups, with instrument names and blank S/N boxes. Reopen after editing the design. The same Save PDF and Print actions are available.
+Without simulation, use **File > Print > Deployment Sheet…** for A3 preparation sheets on one or two columns. The continuous Mooring Figure layout preserves component proportions and support groups, with instrument names and blank S/N boxes. Reopen after editing the design. The same Save PDF and Print actions are available.
 
 The report retains Mooring Figure after removal of the on-screen Mooring tab. Segment tables show separate component rows with individual wet weights and a labelled group total on the support row. Instruments, releases, anchors and the head float use black text on a light-blue background. Mainline depths are upper-end depths from the surface. Charts use two full-width plots per page. Inventory uses Quantity/pcs for counts and m for lengths.
 
