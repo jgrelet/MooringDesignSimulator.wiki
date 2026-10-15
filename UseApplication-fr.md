@@ -394,19 +394,19 @@ Après validation de la conception et de sa simulation statique, choisir **Simul
 
 1. Vérifier les câbles verrouillés puis choisir **Calculate / Recalculate**. L'assistant utilise le premier câble éligible déverrouillé depuis le haut de chaque intervalle entre les objectifs de la ligne principale ; les câbles ajustables sont exclus. Les longueurs automatiques restantes sont résolues avant les essais.
 2. Les lignes rouges indiquent les immersions non atteintes. Préparer le déverrouillage d'un câble puis recalculer. Verrouiller un autre câble permet de sélectionner le suivant. Les instruments ne sont jamais déverrouillés. Un clamp reste sur son support d'origine et les longueurs doivent rester positives.
-3. Vérifier les longueurs proposées et les écarts d'immersion. **Apply** exige que chaque objectif soit atteint à **0,1 m** près après arrondi des longueurs à **0,1 m**. Chaque essai recalcule l'équilibre statique complet, dans une limite de 50 itérations ; changer une longueur peut modifier plusieurs immersions.
+3. Vérifier les longueurs proposées et les écarts d'immersion. **Apply** exige que chaque objectif soit atteint dans la tolérance choisie après arrondi des longueurs au pas choisi. Chaque essai recalcule l'équilibre statique complet, dans une limite de 50 itérations ; changer une longueur peut modifier plusieurs immersions.
 
 Les essais et verrouillages préparés ne modifient pas le projet. **Cancel**, y compris pendant le calcul, ne change rien. **Apply** enregistre ensemble les longueurs, positions des clamps et verrouillages des câbles, avec une seule opération **Undo/Redo**, puis recalcule les simulations.
 
-Après correction, les immersions demandées restent les objectifs à atteindre en simulation. La conception conserve les longueurs préparées corrigées, même si leur géométrie avant allongement ne coïncide plus exactement avec ces immersions. Les libellés affichent les longueurs corrigées puis les longueurs initiales entre parenthèses. L'onglet **Rope preparation** compare les longueurs, objectifs scientifiques, immersions du scénario de préparation et écarts ; il affiche aussi l'immersion de la simulation active, qui peut différer sous un autre courant. Ces immersions sont exprimées sous la surface, y compris pour un projet référencé au fond.
+Après correction, les immersions demandées restent les objectifs à atteindre en simulation. La conception conserve les longueurs préparées corrigées, même si leur géométrie avant allongement ne coïncide plus exactement avec ces immersions. Les libellés des dessins affichent uniquement les longueurs corrigées ; les longueurs initiales restent dans les tableaux comparatifs. L'onglet **Rope preparation** compare les longueurs, objectifs scientifiques, immersions du scénario de préparation et écarts ; il affiche aussi l'immersion de la simulation active, qui peut différer sous un autre courant. Ces immersions sont exprimées sous la surface, y compris pour un projet référencé au fond.
 
-Les projets SQLite et JSON conservent la référence de préparation. Une modification physique du projet la marque comme à recalculer. Rouvrir l'assistant pour recalculer avant d'utiliser ces longueurs pour une conception modifiée. **Start a new length reference from this design** ne remplace les longueurs initiales qu'à l'application d'une nouvelle campagne. Le résumé PDF présente les tableaux comparatifs ; la couverture du rapport et la **Deployment Sheet** indiquent le scénario, le pas de 0,1 m, la tolérance de 0,1 m et la validité. Les autres scénarios restent des comparaisons et ne garantissent pas le respect de tous les objectifs sous tous les courants.
+Les projets SQLite et JSON conservent la référence de préparation. Une modification physique du projet la marque comme à recalculer. Rouvrir l'assistant pour recalculer avant d'utiliser ces longueurs pour une conception modifiée. **Start a new length reference from this design** ne remplace les longueurs initiales qu'à l'application d'une nouvelle campagne. Le résumé PDF présente les tableaux comparatifs ; la couverture du rapport et la **Deployment Sheet** indiquent le scénario, le pas choisi, la tolérance choisie et la validité. Les autres scénarios restent des comparaisons et ne garantissent pas le respect de tous les objectifs sous tous les courants.
 
 ![Assistant de préparation - après RC12 ; démonstration FC4](images/rope-preparation-unreleased.png)
 
 ### Lire les comparaisons de préparation
 
-**Target** est l'immersion demandée. **Before correction** est la simulation réelle de la conception actuelle ; **After correction** est celle de la proposition. Les deux utilisent le même scénario. Target et After doivent coïncider à 0,1 m près. L'immersion initiale de conception de la tête reste une référence même si sa profondeur n'est pas verrouillée : déplacer les clamps seuls ne doit pas masquer l'allongement de toute la ligne. Cette référence reste conservée lors des préparations suivantes, sans verrouiller la tête ni déverrouiller les instruments.
+**Target** est l'immersion demandée. **Before correction** est la simulation réelle de la conception actuelle ; **After correction** est celle de la proposition. Les deux utilisent le même scénario. Target et After doivent coïncider dans la tolérance choisie. L'immersion initiale de conception de la tête reste une référence même si sa profondeur n'est pas verrouillée : déplacer les clamps seuls ne doit pas masquer l'allongement de toute la ligne. Cette référence reste conservée lors des préparations suivantes, sans verrouiller la tête ni déverrouiller les instruments.
 
 **Design length** et **Prepared length** indiquent les longueurs des câbles avant et après correction ; **Change** et le total en dessous indiquent la longueur à retirer ou ajouter. Changer les verrouillages ou le scénario efface la proposition précédente. La fenêtre de progression compacte est affichée à 0 % avant le calcul ; la majeure partie de sa plage est réservée à la validation par simulation complète, et elle n'atteint 100 % qu'à la fin.
 
@@ -414,10 +414,18 @@ Si **Apply** est indisponible, lire le motif sous les tableaux : composant hors 
 
 **Project current** désigne les conditions environnementales enregistrées dans le projet. **Current N** reprend le profil de cette simulation ouverte. Les profils identiques sont regroupés avec leurs deux origines ; **No current** reste le choix par défaut.
 
-Laisser **Start a new length reference from this design** décoché pour conserver les longueurs initiales entre parenthèses. Cette case est inactive avant la première préparation. Pour une campagne suivante, la cocher fait remplacer cette référence de longueur par les longueurs de conception actuelles lors d'Apply. Les immersions scientifiques et la référence de tête ne changent pas.
+Laisser **Start a new length reference from this design** décoché pour conserver les longueurs initiales dans les tableaux comparatifs. Cette case est inactive avant la première préparation. Pour une campagne suivante, la cocher fait remplacer cette référence de longueur par les longueurs de conception actuelles lors d'Apply. Les immersions scientifiques et la référence de tête ne changent pas.
 
 ![Progression globale de préparation - après RC12](images/rope-preparation-progress-unreleased.png)
 
 La fenêtre de calcul est peinte à zéro avant le traitement (à venir après RC12).
 
 ![Preparation progress at zero](images/rope-preparation-progress-zero-unreleased.png)
+
+**Length step (m)** fixe le pas d’arrondi des câbles et **Immersion tolerance (m)** fixe l’écart absolu maximal sur les immersions après arrondi. Les deux valent **0,1 m (10 cm)** par défaut. Calculate mémorise ces choix entre projets et redémarrages ; modifier un champ efface la proposition précédente et exige un recalcul. La case de renouvellement de référence de campagne reste un choix explicite non mémorisé. Les mentions PDF reprennent les valeurs réellement utilisées.
+
+Après une préparation valide, la **Deployment Sheet** affiche les immersions atteintes du scénario de préparation enregistré avec les longueurs corrigées, au lieu des profondeurs nominales avant allongement. Cet affichage est indépendant de l’onglet de simulation actif. Avant préparation, ou si elle doit être recalculée, la fiche utilise la géométrie nominale et indique le statut de préparation.
+
+Exemple FC4 préparé, à venir après RC12 : tête à 450 m, premier Microcat à 700 m et câble préparé de 86,6 m.
+
+![Deployment Sheet avec immersions préparées](images/deployment-prepared-unreleased.png)

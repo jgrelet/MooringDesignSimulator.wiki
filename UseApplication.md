@@ -417,19 +417,19 @@ After validating the design and its static simulation, choose **Simulate > Adjus
 
 1. Review the cable locks and select **Calculate / Recalculate**. The first eligible unlocked rope from the top of each interval between main-line targets is used; adjusted ropes are excluded. Remaining auto lengths are resolved before the trials.
 2. Red target rows show where the requested immersions cannot be reached. Stage a rope unlock and calculate again. Locking another cable lets the assistant select the next eligible one. Instruments are never unlocked. A clamp cannot leave its original support, and rope lengths must stay positive.
-3. Review the corrected lengths and immersion residuals. **Apply** requires every scientific target within **0.1 m**, after rounding rope lengths to **0.1 m**. Each trial recalculates the whole static equilibrium (up to 50 iterations); changing one length can affect several immersions.
+3. Review the corrected lengths and immersion residuals. **Apply** requires every scientific target within the selected tolerance, after rounding rope lengths to the selected step. Each trial recalculates the whole static equilibrium (up to 50 iterations); changing one length can affect several immersions.
 
 Trials and staged locks do not alter the project. **Cancel**, including calculation cancellation, changes nothing. **Apply** writes lengths, clamps and staged rope locks together as one **Undo/Redo** operation, then recalculates simulation results.
 
-After correction, requested immersions remain simulation objectives. Conception keeps the corrected preparation lengths even when their geometry before stretch no longer matches those immersions exactly. Labels show corrected lengths followed by initial lengths in parentheses. The **Rope preparation** results tab compares lengths, scientific targets, preparation-scenario immersions and residuals; it also shows the active simulation's immersion, which can differ under another current profile. Its immersion values are below surface, including for bottom-referenced projects.
+After correction, requested immersions remain simulation objectives. Conception keeps the corrected preparation lengths even when their geometry before stretch no longer matches those immersions exactly. Diagram labels show only corrected lengths; initial lengths remain in comparison tables. The **Rope preparation** results tab compares lengths, scientific targets, preparation-scenario immersions and residuals; it also shows the active simulation's immersion, which can differ under another current profile. Its immersion values are below surface, including for bottom-referenced projects.
 
-SQLite and JSON projects retain the preparation reference. Physical project changes mark it as needing recalculation. Reopen the assistant and recalculate before using those lengths for a changed design. **Start a new length reference from this design** replaces the original lengths only when applying a new campaign. The PDF summary includes the comparison tables; the report cover and **Deployment Sheet** identify the scenario, 0.1 m length step, 0.1 m tolerance and validity. Other simulation scenarios remain comparisons, not a guarantee that every target is met in every current.
+SQLite and JSON projects retain the preparation reference. Physical project changes mark it as needing recalculation. Reopen the assistant and recalculate before using those lengths for a changed design. **Start a new length reference from this design** replaces the original lengths only when applying a new campaign. The PDF summary includes the comparison tables; the report cover and **Deployment Sheet** identify the scenario, selected length step, immersion tolerance and validity. Other simulation scenarios remain comparisons, not a guarantee that every target is met in every current.
 
 ![Rope preparation assistant - upcoming after RC12; FC4 demonstration](images/rope-preparation-unreleased.png)
 
 ### Reading the preparation comparison
 
-**Target** is the requested immersion. **Before correction** is the actual simulation of the existing design; **After correction** is the simulation of the proposal. Both use the selected scenario. Target and After should agree within 0.1 m. The head's initial design immersion is retained as a reference even when it is not depth-locked: moving clamps alone must not hide stretch of the whole line. This reference persists across later preparations without locking the head or unlocking instruments.
+**Target** is the requested immersion. **Before correction** is the actual simulation of the existing design; **After correction** is the simulation of the proposal. Both use the selected scenario. Target and After should agree within the selected tolerance. The head's initial design immersion is retained as a reference even when it is not depth-locked: moving clamps alone must not hide stretch of the whole line. This reference persists across later preparations without locking the head or unlocking instruments.
 
 **Design length** and **Prepared length** show the cable lengths before and after correction; **Change** and the total below show how much to remove or add. Changing locks or scenario clears the previous proposal. The compact progress window is displayed at 0% before calculation; most of its range is reserved for the complete simulation validation, and it reaches 100% only at completion.
 
@@ -437,10 +437,18 @@ If **Apply** is unavailable, read the reason below the tables: a component outsi
 
 **Project current** means the environmental settings saved in the project. **Current N** means the profile stored with that open simulation. Identical profiles share one choice, labelled with both sources; **No current** remains the default.
 
-Leave **Start a new length reference from this design** unchecked to preserve the initial lengths in parentheses. It is disabled before the first preparation. On a later campaign, checking it makes Apply replace that length reference with the current design lengths. Scientific immersion targets and the retained head reference do not change.
+Leave **Start a new length reference from this design** unchecked to preserve the initial lengths in comparison tables. It is disabled before the first preparation. On a later campaign, checking it makes Apply replace that length reference with the current design lengths. Scientific immersion targets and the retained head reference do not change.
 
 ![Overall preparation progress - upcoming after RC12](images/rope-preparation-progress-unreleased.png)
 
 The calculation window is painted at zero before processing (upcoming after RC12).
 
 ![Preparation progress at zero](images/rope-preparation-progress-zero-unreleased.png)
+
+**Length step (m)** controls cable rounding and **Immersion tolerance (m)** controls the maximum absolute immersion error after rounding. Both default to **0.1 m (10 cm)**. Calculate saves these choices across projects and restarts; editing either field clears the previous proposal and requires recalculation. The campaign reference checkbox remains an explicit, unsaved choice. The PDF captions report the values actually used.
+
+After valid preparation, the **Deployment Sheet** displays the achieved immersions of the saved preparation scenario with the corrected cable lengths, rather than the nominal depths before stretch. This is independent of the active simulation tab. Before preparation, or when the preparation needs recalculation, the sheet uses nominal design geometry and shows the preparation status.
+
+Prepared FC4 example, upcoming after RC12: the head is at 450 m, the first Microcat at 700 m, and the prepared cable at 86.6 m.
+
+![Deployment Sheet with prepared immersions](images/deployment-prepared-unreleased.png)
