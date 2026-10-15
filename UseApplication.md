@@ -452,3 +452,17 @@ After valid preparation, the **Deployment Sheet** displays the achieved immersio
 Prepared FC4 example, upcoming after RC12: the head is at 450 m, the first Microcat at 700 m, and the prepared cable at 86.6 m.
 
 ![Deployment Sheet with prepared immersions](images/deployment-prepared-unreleased.png)
+
+### Upcoming after RC12: report figures, profiles and pagination
+
+**Mooring Figure** now uses the reported simulation’s immersions: upper ends of main-line components and clamp attachment points. Component proportions and prepared cable lengths are preserved. **Charts** includes **Mooring Profile** for each distinct open scenario, plus **Current Profile** for each nonzero current. Captions identify No current and Current profile N; duplicate profiles are omitted. Backup Profile, Launch Tension and Launch Speed correspond to the primary reported simulation.
+
+The preparation validation caption appears only on page 1 of the report and the **Deployment Sheet**. Later sheet pages reuse the space of the fieldwork header and preparation caption without changing the component scale or splitting support groups. In **Summary**, a page break separates rope preparation from **Deployment** and keeps **Deployment** and **Recovery** together when recovery information is available.
+
+FC4 examples, upcoming after RC12: simulated immersions in the report, mooring/current profiles and a compact continuation sheet.
+
+![Simulated report figure](images/report-prepared-immersions-unreleased.png)
+
+![Mooring and current profiles](images/report-current-charts-unreleased.png)
+
+![Deployment Sheet continuation page](images/deployment-continuation-unreleased.png)

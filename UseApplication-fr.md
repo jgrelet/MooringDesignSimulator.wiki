@@ -429,3 +429,17 @@ Après une préparation valide, la **Deployment Sheet** affiche les immersions a
 Exemple FC4 préparé, à venir après RC12 : tête à 450 m, premier Microcat à 700 m et câble préparé de 86,6 m.
 
 ![Deployment Sheet avec immersions préparées](images/deployment-prepared-unreleased.png)
+
+### À venir après RC12 : figures, profils et pagination du rapport
+
+**Mooring Figure** utilise désormais les immersions de la simulation rapportée : extrémités hautes de la ligne principale et points d’attache des instruments clampés. Les proportions des composants et les longueurs préparées restent conservées. **Charts** comprend **Mooring Profile** pour chaque scénario ouvert distinct et **Current Profile** pour chaque courant non nul. Les légendes No current et Current profile N identifient les scénarios ; les profils identiques ne sont pas répétés. Backup Profile, Launch Tension et Launch Speed correspondent à la simulation principale du rapport.
+
+La mention de validation de préparation reste uniquement sur la page 1 du rapport et de la **Deployment Sheet**. Les pages suivantes de la fiche récupèrent l’espace de l’en-tête de terrain et de cette mention, sans changer l’échelle des composants ni couper les groupes support/instruments. Dans **Summary**, un saut de page sépare la préparation des câbles de **Deployment** ; **Deployment** et **Recovery** restent sur la même page lorsque les informations de récupération sont disponibles.
+
+Exemples FC4, à venir après RC12 : immersions simulées dans le rapport, profils du mouillage et du courant, puis page de suite de la fiche.
+
+![Figure du rapport avec immersions simulées](images/report-prepared-immersions-unreleased.png)
+
+![Profils du mouillage et du courant](images/report-current-charts-unreleased.png)
+
+![Page de suite de la Deployment Sheet](images/deployment-continuation-unreleased.png)
