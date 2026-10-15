@@ -1,6 +1,9 @@
 # How to Use the Application
 
-> **Upcoming after RC12:** **Deployment Sheet** replaces the preparation-sheet menu label and has a buoy toolbar shortcut. In the report, **Inventory** always starts on a new page, and **Environmental current profiles** omits the no-current reference table.
+> **Upcoming after RC12:** **Deployment Sheet** replaces the preparation-sheet menu label and has a buoy toolbar shortcut. In the report, **Inventory** always starts on a new page, and **Environmental current profiles** omits the no-current reference table. The report cover also has a printable **Comments** frame from below the fieldwork header to the bottom margin. The **Deployment Sheet** buoy shortcut sits immediately left of **Generate report** in the Print toolbar and remains available before simulation. Chapter bookmarks use explicit destinations for reliable Qt preview navigation.
+
+![Report cover with Comments frame — upcoming after RC12; synthetic example](images/report-comments-unreleased.png)
+
 
 > **RC12 test candidate**: Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved. Older screenshots retain their version labels.
 

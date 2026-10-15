@@ -1,6 +1,9 @@
 # Utilisation de l'application
 
-> **À venir après RC12 :** **Deployment Sheet** remplace le libellé du menu de la fiche de préparation et dispose d’un raccourci avec une icône de flottabilité. Dans le rapport, **Inventory** commence toujours sur une nouvelle page et **Environmental current profiles** omet le tableau de référence sans courant.
+> **À venir après RC12 :** **Deployment Sheet** remplace le libellé du menu de la fiche de préparation et dispose d’un raccourci avec une icône de flottabilité. Dans le rapport, **Inventory** commence toujours sur une nouvelle page et **Environmental current profiles** omet le tableau de référence sans courant. La première page du rapport comporte aussi un cadre imprimable **Comments**, sous les champs de terrain jusqu’à la marge basse. Le raccourci de flottabilité **Deployment Sheet** se trouve immédiatement à gauche de **Generate report** dans la barre d’outils Print et reste accessible avant simulation. Les signets des chapitres utilisent des destinations explicites pour fiabiliser la navigation dans l’aperçu Qt.
+
+![Première page du rapport avec cadre Comments — à venir après RC12 ; exemple synthétique](images/report-comments-unreleased.png)
+
 
 > **Préversion de test RC12** : Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
 
