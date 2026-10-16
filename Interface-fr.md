@@ -28,7 +28,9 @@ Une profondeur imposée est une **contrainte de conception** : sous courant, l'i
 
 En cas d'écart entre deux positions imposées, l'éditeur propose la longueur finale nécessaire. **Apply correction to segment …** l'applique directement ; **Choose another rope** permet de cliquer sur un autre cordage admissible du même intervalle. La correction est immédiate et annulable. Un cordage verrouillé, trop court ou situé dans un autre intervalle est refusé avec une explication ; **Échap** annule le choix.
 
-Les contraintes incompatibles, longueurs invalides, cordages auto non résolus, clamps hors support et composants hors de l'eau bloquent la simulation. Une alerte orange de relecture est distincte d'une erreur bloquante : vérifier la position clampée, puis la valider, même inchangée.
+Les contraintes incompatibles, longueurs invalides, câbles auto non résolus, clamps hors support et composants hors de l’eau bloquent la simulation.
+
+**À venir après RC12 :** après une modification de géométrie d’un composant, les instruments à profondeur nominale imposée glissent sur leur câble support d’origine pour conserver leur immersion. Une confirmation informative présente un instrument par ligne. **OK** conserve les changements sans revalidation individuelle des profondeurs ; **Cancel** annule toute la modification, comme Annuler. Seules les cibles hors du support d’origine déclenchent un avertissement, avec leur profondeur et les limites du support ; corriger ces attaches avant simulation. Les attaches libres et les ratios issus d’une préparation de câbles validée conservent leurs règles distinctes.
 
 ## Deux niveaux d'onglets
 

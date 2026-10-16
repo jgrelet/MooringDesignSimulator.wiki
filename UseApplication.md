@@ -1,5 +1,7 @@
 # How to Use the Application
 
+**Upcoming after RC12:** creating a new mooring opens **Global configuration** automatically. **Water depth** starts empty, independently of other projects. With **surface** reference, the disabled field shows the existing mooring’s imposed anchor depth. With **bottom** reference, enter this project’s water depth; reference conversion preserves its decimal precision.
+
 > **Upcoming after RC12:** **Deployment Sheet** replaces the preparation-sheet menu label and has a buoy toolbar shortcut. In the report, **Inventory** always starts on a new page, and **Environmental current profiles** omits the no-current reference table. The report cover also has a printable **Comments** frame from below the fieldwork header to the bottom margin. The **Deployment Sheet** buoy shortcut sits immediately left of **Generate report** in the Print toolbar and remains available before simulation. Chapter bookmarks use explicit destinations for reliable Qt preview navigation.
 
 ![Report cover with Comments frame — upcoming after RC12; FC4 demonstration](images/report-comments-unreleased.png)

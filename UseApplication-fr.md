@@ -1,5 +1,7 @@
 # Utilisation de l'application
 
+**À venir après RC12 :** créer un mouillage ouvre automatiquement **Global configuration**. **Water depth** est initialement vide, indépendamment des autres projets. En référence **surface**, le champ grisé indique la profondeur imposée au lest d’un mouillage existant. En référence **bottom**, saisir la profondeur d’eau propre au projet ; la conversion de référence conserve ses décimales.
+
 > **À venir après RC12 :** **Deployment Sheet** remplace le libellé du menu de la fiche de préparation et dispose d’un raccourci avec une icône de flottabilité. Dans le rapport, **Inventory** commence toujours sur une nouvelle page et **Environmental current profiles** omet le tableau de référence sans courant. La première page du rapport comporte aussi un cadre imprimable **Comments**, sous les champs de terrain jusqu’à la marge basse. Le raccourci de flottabilité **Deployment Sheet** se trouve immédiatement à gauche de **Generate report** dans la barre d’outils Print et reste accessible avant simulation. Les signets des chapitres utilisent des destinations explicites pour fiabiliser la navigation dans l’aperçu Qt.
 
 ![Première page du rapport avec cadre Comments — à venir après RC12 ; démonstration FC4](images/report-comments-unreleased.png)
