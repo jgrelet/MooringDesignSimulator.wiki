@@ -21,9 +21,9 @@ Ce wiki a été aligné sur l'application V2 actuelle, publiée sous le nom **Mo
 
 English version: [Home (English)](Home).
 
-![Vue de conception RC8](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/mooring-designer-rc8.png)
+![Vue de conception RC13](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/mooring-designer-rc13.png)
 
-<p align="center"><em>RC8 — Conception sur deux colonnes, plusieurs mouillages ouverts et onglets de simulation.</em></p>
+<p align="center"><em>RC13 — Conception sur deux colonnes, librairie d’instruments, éditeur de composants et onglets de simulation.</em></p>
 
 ![Résultats de la simulation en statique ou avec courant](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/mooring-simulation-results-rc8.png)
 

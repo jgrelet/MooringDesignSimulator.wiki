@@ -21,9 +21,9 @@ French version: [Accueil (français)](Home-fr).
 
 This wiki has been refreshed to match the current V2 application renamed as MooringDesignSimulator.
 
-![RC8 design view](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/mooring-designer-rc8.png)
+![RC13 design view](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/mooring-designer-rc13.png)
 
-<p align="center"><em>RC8 — Two-column design, multiple open moorings and simulation tabs.</em></p>
+<p align="center"><em>RC13 — Two-column design, instrument library, component editor and simulation tabs.</em></p>
 
 ![Simulation results without current or with current](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/mooring-simulation-results-rc8.png)
 
