@@ -1,6 +1,6 @@
 # Modelisation
 
-> **Upcoming after RC11 (Unreleased)**: the default tail margin becomes 1 m for new configurations. Saved values are preserved; the 2.6 m descriptions below concern RC11.
+> **Since RC12**: the default tail margin is 1 m for new configurations. Saved values are preserved; the 2.6 m descriptions below concern RC11.
 
 
 French version: [Modélisation](Modelisation-fr).

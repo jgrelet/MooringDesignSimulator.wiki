@@ -1,10 +1,10 @@
 # How to Use the Application
 
-**Upcoming after RC12:** creating a new mooring opens **Global configuration** automatically. **Water depth** starts empty, independently of other projects. With **surface** reference, the disabled field shows the existing mooring’s imposed anchor depth. With **bottom** reference, enter this project’s water depth; reference conversion preserves its decimal precision.
+**RC13:** creating a new mooring opens **Global configuration** automatically. **Water depth** starts empty, independently of other projects. With **surface** reference, the disabled field shows the existing mooring’s imposed anchor depth. With **bottom** reference, enter this project’s water depth; reference conversion preserves its decimal precision.
 
-> **Upcoming after RC12:** **Deployment Sheet** replaces the preparation-sheet menu label and has a buoy toolbar shortcut. In the report, **Inventory** always starts on a new page, and **Environmental current profiles** omits the no-current reference table. The report cover also has a printable **Comments** frame from below the fieldwork header to the bottom margin. The **Deployment Sheet** buoy shortcut sits immediately left of **Generate report** in the Print toolbar and remains available before simulation. Chapter bookmarks use explicit destinations for reliable Qt preview navigation.
+> **RC13:** **Deployment Sheet** replaces the preparation-sheet menu label and has a buoy toolbar shortcut. In the report, **Inventory** always starts on a new page, and **Environmental current profiles** omits the no-current reference table. The report cover also has a printable **Comments** frame from below the fieldwork header to the bottom margin. The **Deployment Sheet** buoy shortcut sits immediately left of **Generate report** in the Print toolbar and remains available before simulation. Chapter bookmarks use explicit destinations for reliable Qt preview navigation.
 
-![Report cover with Comments frame — upcoming after RC12; FC4 demonstration](images/report-comments-unreleased.png)
+![Report cover with Comments frame — development capture after RC12; FC4 demonstration](images/report-comments-unreleased.png)
 
 
 > **RC12 test candidate**: Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved. Older screenshots retain their version labels.
@@ -295,7 +295,7 @@ Interactive chart hovers:
 
 In **Summary**, **Selected anchor dry** is the dry mass chosen for the design; **Selected anchor wet** is its submerged mass. Distinguish these from calculated minima and recommendations. **Static convergence** reports convergence status; **Launch end** reports the actual end of the launch calculation. Check these diagnostics before interpreting charts.
 
-In the next version, **Recommended anchor dry** is first in bold, followed by **Selected anchor dry**, also in bold. Operational guideline: generally select twice **Recommended anchor dry**, up to about **1.5 t of selected dry ballast after doubling** (for example 500 kg recommended → 1000 kg selected). Above this, the designer adapts the ballast to component characteristics and breaking-load limits. Check structural limits at every mass. This is an additional practical margin beyond the calculated recommendation, which already includes its own safety factor; it is not applied automatically by the solver.
+**Recommended anchor dry** is first in bold, followed by **Selected anchor dry**, also in bold. Operational guideline: generally select twice **Recommended anchor dry**, up to about **1.5 t of selected dry ballast after doubling** (for example 500 kg recommended → 1000 kg selected). Above this, the designer adapts the ballast to component characteristics and breaking-load limits. Check structural limits at every mass. This is an additional practical margin beyond the calculated recommendation, which already includes its own safety factor; it is not applied automatically by the solver.
 
 **Simulation max rope piece (m)** defaults to 50 m. Existing saved settings are preserved. Summary shows the actual value; hover over it for convergence guidance. Compare 50, 25 and 10 m until the depths and tensions of interest stabilize.
 
@@ -413,7 +413,7 @@ clamped instrument depths are attachment positions. The simulation values are un
 
 *RC12 development preview with Summary and Segments selected: Contents stays on the left and is not printed. Fill the saved PDF fields in a compatible reader.*
 
-## Upcoming after RC12: prepare rope lengths
+## RC13: prepare rope lengths
 
 After validating the design and its static simulation, choose **Simulate > Adjust rope lengths…**. Select **No current** (default) or a current profile. Instrument immersion targets remain locked. Clamped instruments slide along their original cable support to reach their scientific immersion; neither their old ratio nor their distance from the upper end is fixed.
 
@@ -427,7 +427,7 @@ After correction, requested immersions remain simulation objectives. Conception 
 
 SQLite and JSON projects retain the preparation reference. Physical project changes mark it as needing recalculation. Reopen the assistant and recalculate before using those lengths for a changed design. **Start a new length reference from this design** replaces the original lengths only when applying a new campaign. The PDF summary includes the comparison tables; the report cover and **Deployment Sheet** identify the scenario, selected length step, immersion tolerance and validity. Other simulation scenarios remain comparisons, not a guarantee that every target is met in every current.
 
-![Rope preparation assistant - upcoming after RC12; FC4 demonstration](images/rope-preparation-unreleased.png)
+![Rope preparation assistant - development capture after RC12; FC4 demonstration](images/rope-preparation-unreleased.png)
 
 ### Reading the preparation comparison
 
@@ -441,9 +441,9 @@ If **Apply** is unavailable, read the reason below the tables: a component outsi
 
 Leave **Start a new length reference from this design** unchecked to preserve the initial lengths in comparison tables. It is disabled before the first preparation. On a later campaign, checking it makes Apply replace that length reference with the current design lengths. Scientific immersion targets and the retained head reference do not change.
 
-![Overall preparation progress - upcoming after RC12](images/rope-preparation-progress-unreleased.png)
+![Overall preparation progress - development capture after RC12](images/rope-preparation-progress-unreleased.png)
 
-The calculation window is painted at zero before processing (upcoming after RC12).
+The calculation window is painted at zero before processing (RC13).
 
 ![Preparation progress at zero](images/rope-preparation-progress-zero-unreleased.png)
 
@@ -451,17 +451,17 @@ The calculation window is painted at zero before processing (upcoming after RC12
 
 After valid preparation, the **Deployment Sheet** displays the achieved immersions of the saved preparation scenario with the corrected cable lengths, rather than the nominal depths before stretch. This is independent of the active simulation tab. Before preparation, or when the preparation needs recalculation, the sheet uses nominal design geometry and shows the preparation status.
 
-Prepared FC4 example, upcoming after RC12: the head is at 450 m, the first Microcat at 700 m, and the prepared cable at 86.6 m.
+Prepared FC4 example, development capture after RC12: the head is at 450 m, the first Microcat at 700 m, and the prepared cable at 86.6 m.
 
 ![Deployment Sheet with prepared immersions](images/deployment-prepared-unreleased.png)
 
-### Upcoming after RC12: report figures, profiles and pagination
+### RC13: report figures, profiles and pagination
 
 **Mooring Figure** now uses the reported simulation’s immersions: upper ends of main-line components and clamp attachment points. Component proportions and prepared cable lengths are preserved. **Charts** includes **Mooring Profile** for each distinct open scenario, plus **Current Profile** for each nonzero current. Captions identify No current and Current profile N; duplicate profiles are omitted. Backup Profile, Launch Tension and Launch Speed correspond to the primary reported simulation.
 
 The preparation validation caption appears only on page 1 of the report and the **Deployment Sheet**. Later sheet pages reuse the space of the fieldwork header and preparation caption without changing the component scale or splitting support groups. In **Summary**, a page break separates rope preparation from **Deployment** and keeps **Deployment** and **Recovery** together when recovery information is available.
 
-FC4 examples, upcoming after RC12: simulated immersions in the report, mooring/current profiles and a compact continuation sheet.
+FC4 examples, development capture after RC12: simulated immersions in the report, mooring/current profiles and a compact continuation sheet.
 
 ![Simulated report figure](images/report-prepared-immersions-unreleased.png)
 

@@ -1,6 +1,6 @@
 # Interface guide
 
-> **Upcoming after RC12:** The read-only notice offers **Cancel** or **Go to conception**. A buoy toolbar shortcut opens **Deployment Sheet**, also available under **File > Print**. Environmental current speeds display three decimals while retaining calculation precision.
+> **RC13:** The read-only notice offers **Cancel** or **Go to conception**. A buoy toolbar shortcut opens **Deployment Sheet**, also available under **File > Print**. Environmental current speeds display three decimals while retaining calculation precision.
 
 > **RC12 test candidate**: Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved. Older screenshots retain their version labels.
 
@@ -30,7 +30,7 @@ When a span does not close between imposed positions, the editor proposes the re
 
 Incompatible constraints, invalid lengths, unresolved auto ropes, out-of-support clamps and components outside the water column block simulation.
 
-**Upcoming after RC12:** after a component geometry edit, instruments with imposed nominal depths slide along their original support cable to keep their immersion. An information dialog lists each instrument on its own line. **OK** keeps all changes without individual depth revalidation; **Cancel** restores the entire edit, like Undo. Only targets outside the original support produce a warning, with their target and the support depth limits; correct these attachments before simulation. Free attachments and ratios from validated rope preparation retain their separate rules.
+**RC13:** after a component geometry edit, instruments with imposed nominal depths slide along their original support cable to keep their immersion. An information dialog lists each instrument on its own line. **OK** keeps all changes without individual depth revalidation; **Cancel** restores the entire edit, like Undo. Only targets outside the original support produce a warning, with their target and the support depth limits; correct these attachments before simulation. Free attachments and ratios from validated rope preparation retain their separate rules.
 
 ## Two levels of tabs
 
@@ -76,9 +76,9 @@ Paste follows **Insert: Before / After**, or inserts into an empty line. A suppo
 
 Paste refuses a second `ajustable` rope or several `auto` ropes in one interval. Cut and paste can be undone independently in the source and destination projects.
 
-In the next version: In **Conception**, **Edit > Unlock instruments** releases all instrument depth constraints, including clamped instruments, while retaining their attachments and ratios. **Edit > Unlock rope lengths** removes the length locks without changing fixed lengths or modes. Each action is undone in one step with **Undo**; results become outdated and must be recalculated. The actions are disabled in simulated plans and when no relevant lock exists.
+In **Conception**, **Edit > Unlock instruments** releases all instrument depth constraints, including clamped instruments, while retaining their attachments and ratios. **Edit > Unlock rope lengths** removes the length locks without changing fixed lengths or modes. Each action is undone in one step with **Undo**; results become outdated and must be recalculated. The actions are disabled in simulated plans and when no relevant lock exists.
 
-In the next version: When copying or cutting an **Anchors** component, its source deployment depth and position-review metadata are omitted; ballast mass and equipment characteristics are kept. Set or check the anchor position for the destination design instead of inheriting the source seabed constraint.
+When copying or cutting an **Anchors** component, its source deployment depth and position-review metadata are omitted; ballast mass and equipment characteristics are kept. Set or check the anchor position for the destination design instead of inheriting the source seabed constraint.
 
 ## Compare no current and several current profiles
 
@@ -90,7 +90,7 @@ In the next version: When copying or cutting an **Anchors** component, its sourc
 4. Use **Set new environmental conditions**, beside **Undock results**, to enter or load another profile. Accepting a modified profile calculates it in a new tab; an unchanged profile creates no duplicate.
 5. Return to **Conception** to edit the mooring. Design changes invalidate results and close obsolete current comparisons.
 
-In the next version: Immediately right of **Display** in a read-only plan, choose **ΔZ (m)** **Length stretched (m)**, or **Length stretched (%)**. Labels keep the nominal length and add the absolute immersion change (**20.0 m / ΔZ: 1.4 m**), stretched rope length (**20.0 m / LS: 20.8 m**), or stretch percentage (**20.0 m / LS: 4.0 %**). **LS** abbreviates **Length stretched**; the two stretch values are displayed separately. Values use one decimal place; unavailable values are omitted. ΔZ measures vertical displacement from conception, including stretch and inclination effects, rather than the rope’s own elongation. The table retains its signed Δz value. Conception labels are unchanged.
+Immediately right of **Display** in a read-only plan, choose **ΔZ (m)** **Length stretched (m)**, or **Length stretched (%)**. Labels keep the nominal length and add the absolute immersion change (**20.0 m / ΔZ: 1.4 m**), stretched rope length (**20.0 m / LS: 20.8 m**), or stretch percentage (**20.0 m / LS: 4.0 %**). **LS** abbreviates **Length stretched**; the two stretch values are displayed separately. Values use one decimal place; unavailable values are omitted. ΔZ measures vertical displacement from conception, including stretch and inclination effects, rather than the rope’s own elongation. The table retains its signed Δz value. Conception labels are unchanged.
 
 **Undock results** moves the reference and current tabs together into a separate window. Selecting a tab there still displays its matching plan. **Dock results** or closing the window restores the whole set. Switching moorings reintegrates the previous mooring's detached results.
 
@@ -111,7 +111,7 @@ In **Mooring Profile**, a main-line float or instrument marker uses the segment-
 - **Mooring Profile** helps track instruments, depths and Δz. **Static Tension**, **Launch Tension**, **Launch Speed** and **Segment Angle** support further analysis; **Summary** also reports convergence and selected or recommended anchor masses.
 - **Rupture recovery** compares recovery following terminal breakage, with or without ballast release, and identifies affected equipment and buoyancy deficits. Terminal selection is synchronized with Conception.
 
-In the next version, launch traction and **Max structural anchor wet** account for buoyancy adding to drag during descent, while downward wet weight reduces traction. **Launch Tension (%)** is a percentage of breaking strength during deployment, including in **No current**; it is distinct from static utilization and rope stretch. Rerun older simulations before comparing results. Values may differ from V1, whose launch assumptions and rope-drag preparation differ. The structural anchor limit remains a steady-descent model estimate, not an operational ballast recommendation; also check the simulated transient launch maxima against component breaking loads.
+Launch traction and **Max structural anchor wet** account for buoyancy adding to drag during descent, while downward wet weight reduces traction. **Launch Tension (%)** is a percentage of breaking strength during deployment, including in **No current**; it is distinct from static utilization and rope stretch. Rerun older simulations before comparing results. Values may differ from V1, whose launch assumptions and rope-drag preparation differ. The structural anchor limit remains a steady-descent model estimate, not an operational ballast recommendation; also check the simulated transient launch maxima against component breaking loads.
 
 ## Display, reports and preparation
 

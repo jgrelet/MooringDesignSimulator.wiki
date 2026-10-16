@@ -1,6 +1,6 @@
 # Component library Excel guide (`Library-v2.xls`)
 
-> **Upcoming after RC12:** Open either **.xls** or **.xlsx** with **Library > Load new library**. Both use the same V2 metadata, component rules and physical-value normalization. The chosen source is never rewritten. Same-stem workbooks have separate `.xls.sqlite3` and `.xlsx.sqlite3` caches. Formula results must already be saved by Excel or LibreOffice; unresolved calculations and Excel error cells are rejected. The default stays `Library-v2.xls`. Explicit conversion of an older library creates a separate `.xls` V2 copy. Maintainer scripts that rewrite XLS sources are not XLSX editors.
+> **RC13:** Open either **.xls** or **.xlsx** with **Library > Load new library**. Both use the same V2 metadata, component rules and physical-value normalization. The chosen source is never rewritten. Same-stem workbooks have separate `.xls.sqlite3` and `.xlsx.sqlite3` caches. Formula results must already be saved by Excel or LibreOffice; unresolved calculations and Excel error cells are rejected. The default stays `Library-v2.xls`. Explicit conversion of an older library creates a separate `.xls` V2 copy. Maintainer scripts that rewrite XLS sources are not XLSX editors.
 
 This document explains how to fill the columns in `library/Library-v2.xls`, worksheet
 by worksheet. These values feed the SQLite cache, tooltips, the static simulation,

@@ -1,10 +1,10 @@
 # Utilisation de l'application
 
-**À venir après RC12 :** créer un mouillage ouvre automatiquement **Global configuration**. **Water depth** est initialement vide, indépendamment des autres projets. En référence **surface**, le champ grisé indique la profondeur imposée au lest d’un mouillage existant. En référence **bottom**, saisir la profondeur d’eau propre au projet ; la conversion de référence conserve ses décimales.
+**RC13 :** créer un mouillage ouvre automatiquement **Global configuration**. **Water depth** est initialement vide, indépendamment des autres projets. En référence **surface**, le champ grisé indique la profondeur imposée au lest d’un mouillage existant. En référence **bottom**, saisir la profondeur d’eau propre au projet ; la conversion de référence conserve ses décimales.
 
-> **À venir après RC12 :** **Deployment Sheet** remplace le libellé du menu de la fiche de préparation et dispose d’un raccourci avec une icône de flottabilité. Dans le rapport, **Inventory** commence toujours sur une nouvelle page et **Environmental current profiles** omet le tableau de référence sans courant. La première page du rapport comporte aussi un cadre imprimable **Comments**, sous les champs de terrain jusqu’à la marge basse. Le raccourci de flottabilité **Deployment Sheet** se trouve immédiatement à gauche de **Generate report** dans la barre d’outils Print et reste accessible avant simulation. Les signets des chapitres utilisent des destinations explicites pour fiabiliser la navigation dans l’aperçu Qt.
+> **RC13 :** **Deployment Sheet** remplace le libellé du menu de la fiche de préparation et dispose d’un raccourci avec une icône de flottabilité. Dans le rapport, **Inventory** commence toujours sur une nouvelle page et **Environmental current profiles** omet le tableau de référence sans courant. La première page du rapport comporte aussi un cadre imprimable **Comments**, sous les champs de terrain jusqu’à la marge basse. Le raccourci de flottabilité **Deployment Sheet** se trouve immédiatement à gauche de **Generate report** dans la barre d’outils Print et reste accessible avant simulation. Les signets des chapitres utilisent des destinations explicites pour fiabiliser la navigation dans l’aperçu Qt.
 
-![Première page du rapport avec cadre Comments — à venir après RC12 ; démonstration FC4](images/report-comments-unreleased.png)
+![Première page du rapport avec cadre Comments — capture de développement après RC12 ; démonstration FC4](images/report-comments-unreleased.png)
 
 
 > **Préversion de test RC12** : Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
@@ -275,7 +275,7 @@ Survol interactif des graphes :
 
 Dans **Summary**, **Selected anchor dry** est la masse sèche choisie pour la conception ; **Selected anchor wet** est sa masse immergée. Ne pas confondre ces valeurs avec les minima et la recommandation calculés. **Static convergence** indique l’état de convergence ; **Launch end** indique la fin effective du calcul de lancement. Vérifier ces diagnostics avant d’interpréter les courbes.
 
-Dans la prochaine version, **Recommended anchor dry** sera affiché en premier et en gras, suivi de **Selected anchor dry**, également en gras. Consigne opérationnelle : généralement, retenir deux fois **Recommended anchor dry**, jusqu’à environ **1,5 t de lest sec sélectionné après multiplication par deux** (par exemple 500 kg recommandés → 1000 kg sélectionnés). Au-delà, le concepteur adapte le lest aux caractéristiques des éléments et aux contraintes de rupture. Vérifier les limites structurelles quelle que soit la masse. Cette marge pratique s’ajoute à la recommandation calculée, qui inclut déjà son propre coefficient de sécurité ; elle n’est pas appliquée automatiquement par le solveur.
+**Recommended anchor dry** est affiché en premier et en gras, suivi de **Selected anchor dry**, également en gras. Consigne opérationnelle : généralement, retenir deux fois **Recommended anchor dry**, jusqu’à environ **1,5 t de lest sec sélectionné après multiplication par deux** (par exemple 500 kg recommandés → 1000 kg sélectionnés). Au-delà, le concepteur adapte le lest aux caractéristiques des éléments et aux contraintes de rupture. Vérifier les limites structurelles quelle que soit la masse. Cette marge pratique s’ajoute à la recommandation calculée, qui inclut déjà son propre coefficient de sécurité ; elle n’est pas appliquée automatiquement par le solveur.
 
 **Simulation max rope piece (m)** vaut 50 m par défaut. Les réglages déjà enregistrés sont conservés. Summary indique la valeur utilisée ; son survol affiche les conseils de convergence. Comparer avec 50, 25 et 10 m jusqu’à stabilisation des profondeurs et tensions pertinentes.
 
@@ -390,7 +390,7 @@ principaux et aux points d'attache des instruments clampés. Les valeurs de simu
 
 *Aperçu de développement RC12 avec Summary et Segments sélectionnés : Contents reste à gauche et n’est pas imprimé. Remplir les champs du PDF enregistré dans un lecteur compatible.*
 
-## Après RC12 : préparer les longueurs des câbles
+## RC13 : préparer les longueurs des câbles
 
 Après validation de la conception et de sa simulation statique, choisir **Simulate > Adjust rope lengths…**. Sélectionner **No current** par défaut ou un profil de courant. Les immersions scientifiques des instruments restent verrouillées. Les instruments clampés glissent sur leur câble support d'origine pour retrouver leur immersion ; ni leur ancien ratio ni leur distance depuis l'extrémité haute ne sont conservés.
 
@@ -420,7 +420,7 @@ Laisser **Start a new length reference from this design** décoché pour conserv
 
 ![Progression globale de préparation - après RC12](images/rope-preparation-progress-unreleased.png)
 
-La fenêtre de calcul est peinte à zéro avant le traitement (à venir après RC12).
+La fenêtre de calcul est peinte à zéro avant le traitement (RC13).
 
 ![Preparation progress at zero](images/rope-preparation-progress-zero-unreleased.png)
 
@@ -428,17 +428,17 @@ La fenêtre de calcul est peinte à zéro avant le traitement (à venir après R
 
 Après une préparation valide, la **Deployment Sheet** affiche les immersions atteintes du scénario de préparation enregistré avec les longueurs corrigées, au lieu des profondeurs nominales avant allongement. Cet affichage est indépendant de l’onglet de simulation actif. Avant préparation, ou si elle doit être recalculée, la fiche utilise la géométrie nominale et indique le statut de préparation.
 
-Exemple FC4 préparé, à venir après RC12 : tête à 450 m, premier Microcat à 700 m et câble préparé de 86,6 m.
+Exemple FC4 préparé, capture de développement après RC12 : tête à 450 m, premier Microcat à 700 m et câble préparé de 86,6 m.
 
 ![Deployment Sheet avec immersions préparées](images/deployment-prepared-unreleased.png)
 
-### À venir après RC12 : figures, profils et pagination du rapport
+### RC13 : figures, profils et pagination du rapport
 
 **Mooring Figure** utilise désormais les immersions de la simulation rapportée : extrémités hautes de la ligne principale et points d’attache des instruments clampés. Les proportions des composants et les longueurs préparées restent conservées. **Charts** comprend **Mooring Profile** pour chaque scénario ouvert distinct et **Current Profile** pour chaque courant non nul. Les légendes No current et Current profile N identifient les scénarios ; les profils identiques ne sont pas répétés. Backup Profile, Launch Tension et Launch Speed correspondent à la simulation principale du rapport.
 
 La mention de validation de préparation reste uniquement sur la page 1 du rapport et de la **Deployment Sheet**. Les pages suivantes de la fiche récupèrent l’espace de l’en-tête de terrain et de cette mention, sans changer l’échelle des composants ni couper les groupes support/instruments. Dans **Summary**, un saut de page sépare la préparation des câbles de **Deployment** ; **Deployment** et **Recovery** restent sur la même page lorsque les informations de récupération sont disponibles.
 
-Exemples FC4, à venir après RC12 : immersions simulées dans le rapport, profils du mouillage et du courant, puis page de suite de la fiche.
+Exemples FC4, capture de développement après RC12 : immersions simulées dans le rapport, profils du mouillage et du courant, puis page de suite de la fiche.
 
 ![Figure du rapport avec immersions simulées](images/report-prepared-immersions-unreleased.png)
 

@@ -1,11 +1,13 @@
 # Mooring Design Simulator v2 — Wiki
 
-## Documentation v2.1.0-RC12
+## Documentation v2.1.0-RC13
 
-Le wiki couvre les évolutions jusqu'à **v2.1.0-RC12**. Commencer par le [guide de l'interface](Interface-fr), puis consulter [Utilisation](UseApplication-fr) et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC12 est une préversion de test préparée pour validation ; les archives disponibles sont listées sur [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
+Le wiki couvre les évolutions jusqu'à **v2.1.0-RC13**. Commencer par le [guide de l'interface](Interface-fr), puis consulter [Utilisation](UseApplication-fr) et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC13 est une préversion de test ; les archives disponibles sont listées sur [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
 
 ### Une interface utilisateur pour concevoir et simuler simultanément un ou plusieurs mouillages océanographiques de subsurface
 
+- **Préparation des câbles** : ajuster les longueurs pour un scénario statique, conserver les immersions scientifiques, vérifier les clamps et retrouver la préparation validée dans les rapports et Deployment Sheets.
+- **Librairies Excel** : ouvrir une source XLS ou XLSX avec les mêmes validations V2 et des caches distincts.
 - **Contraintes explicites** : imposer ou libérer chaque position, protéger les longueurs préparées, appliquer une correction proposée. Les cadenas indiquent les contraintes ; la couleur spécifique reste réservée au câble `ajustable`.
 - **Plusieurs mouillages ouverts** : onglets indépendants, réorganisation, renommage et restauration de la session ; chaque mouillage conserve ses paramètres et son historique.
 - **Duplication et copier/coller** : dupliquer un mouillage complet ou transférer un groupe de segments avec ses instruments clampés ; Ctrl+A sélectionne toute la ligne.
