@@ -1,5 +1,7 @@
 # Guide de l'interface
 
+> **À venir après RC13 :** L’icône de simulation représente un mouillage avec une flèche verte de lancement. Le raccourci câble et règle **Adjust rope lengths** se trouve juste après, avant **Deployment Sheet** et **Generate report**. Il ouvre le même assistant que **Simulate > Adjust rope lengths…**.
+
 > **RC13 :** Le message de lecture seule propose **Cancel** ou **Go to conception**. Un raccourci avec une icône de flottabilité ouvre **Deployment Sheet**, également dans **File > Print**. Les vitesses du courant sont affichées avec trois décimales sans modifier la précision du calcul.
 
 > **Préversion de test RC12** : Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
