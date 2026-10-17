@@ -25,15 +25,20 @@ Keep a copy of custom V1 libraries. V2 ships `library/Library-v2.xls` and `Libra
 
 ## Verify the download (SHA-256)
 
-If the release provides `mooringDesignSimulator-release.zip.sha256`, download it beside the ZIP before extracting the archive. In PowerShell, compare the two digests:
+For upcoming releases, download the single `SHA256SUMS-<version>.txt` manifest
+beside the archives. No individual `.sha256` file is required. In PowerShell,
+compare the archive digest with the line for its exact filename in the manifest,
+ignoring letter case:
 
 ```powershell
-Get-FileHash .\mooringDesignSimulator-release.zip -Algorithm SHA256
-Get-Content .\mooringDesignSimulator-release.zip.sha256
+Get-FileHash .\mooringDesignSimulator-windows-amd64.zip -Algorithm SHA256
+Get-Content .\SHA256SUMS-<version>.txt
 ```
 
-They must match (ignoring letter case). On Linux, use `sha256sum -c mooringDesignSimulator-release.zip.sha256`; on macOS, use `shasum -a 256 -c mooringDesignSimulator-release.zip.sha256`.
-
-After extraction, check `mooringDesignSimulator.exe` against `mooringDesignSimulator.exe.sha256` in the same way. The separate release asset `SHA256SUMS-<version>.txt` lists the executable, ZIP and changelog digests.
+Replace `<version>` with the downloaded version. On Linux, use
+`sha256sum -c SHA256SUMS-<version>.txt`; on macOS, use
+`shasum -a 256 -c SHA256SUMS-<version>.txt`. These commands check every entry:
+download all listed files or compare only the line for your archive. The GitHub
+manifest covers the platform archives and delivery documents.
 
 Obtain the checksums from the official release. A SHA-256 digest verifies file integrity against that reference; it is not a digital publisher signature.

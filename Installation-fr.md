@@ -25,15 +25,21 @@ Conserver une copie des bibliothèques personnalisées V1. La distribution V2 ut
 
 ## Vérifier le téléchargement (SHA-256)
 
-Si la livraison fournit un fichier `mooringDesignSimulator-release.zip.sha256`, téléchargez-le à côté du ZIP avant de décompresser l’archive. Dans PowerShell, comparez les deux empreintes :
+Pour les prochaines livraisons, utilisez le manifeste unique `SHA256SUMS-<version>.txt`
+avec les archives. Aucun fichier `.sha256` individuel n'est requis.
+Dans PowerShell, comparez l'empreinte de l'archive avec la ligne portant son nom
+exact dans le manifeste (sans tenir compte des majuscules/minuscules) :
 
 ```powershell
-Get-FileHash .\mooringDesignSimulator-release.zip -Algorithm SHA256
-Get-Content .\mooringDesignSimulator-release.zip.sha256
+Get-FileHash .\mooringDesignSimulator-windows-amd64.zip -Algorithm SHA256
+Get-Content .\SHA256SUMS-<version>.txt
 ```
 
-Elles doivent être identiques (sans tenir compte des majuscules/minuscules). Sur Linux, utilisez `sha256sum -c mooringDesignSimulator-release.zip.sha256` ; sur macOS, `shasum -a 256 -c mooringDesignSimulator-release.zip.sha256`.
-
-Après extraction, vérifiez de la même manière `mooringDesignSimulator.exe` avec `mooringDesignSimulator.exe.sha256`. Le fichier `SHA256SUMS-<version>.txt`, fourni séparément avec la livraison, regroupe les empreintes de l’exécutable, du ZIP et du changelog.
+Remplacez `<version>` par la version de la livraison. Sous Linux, utilisez
+`sha256sum -c SHA256SUMS-<version>.txt` ; sous macOS,
+`shasum -a 256 -c SHA256SUMS-<version>.txt`. Ces commandes examinent toutes les
+lignes : il faut disposer de tous les fichiers ou comparer uniquement la ligne
+de votre archive. Le manifeste GitHub couvre les archives de chaque plateforme
+et les documents de livraison.
 
 Téléchargez les empreintes depuis la publication officielle. Une empreinte SHA-256 permet de vérifier l’intégrité du fichier par comparaison avec cette référence ; elle ne constitue pas une signature numérique de l’éditeur.
