@@ -108,3 +108,21 @@ Pour le détail des équations, du couplage d'allongement et des évolutions V1�
 ## Lest recommandé et angle signé
 
 Le calcul du lest recommandé utilise la charge verticale et l’**amplitude** de la charge horizontale juste au-dessus du lest, avec le coefficient de sécurité existant de 1,5 : `Mimmergé = 1,5 × (V + 0,6 × |H|)`, où V et H sont les charges en kg-force. Un angle négatif décrit la géométrie de la ligne ; il ne doit pas soustraire la charge horizontale. Le résultat est converti en masse sèche selon la masse volumique du matériau du lest. Cette indication de dimensionnement ne simule ni la tenue au fond, ni le glissement, ni le basculement du lest.
+
+## À venir après RC13 : étalonnage du compteur par type de câble
+
+Ouvrir **Configuration > Rope counter calibration…**, ou **Edit measurement profiles…** dans la configuration globale. L'onglet **Measurement profiles** propose **Parafil Kevlar**, **Rilsan-coated steel** (acier enduit de Rilsan), **Nylon** et **Dyneema**, ainsi que **Default (unassigned)**. Ajouter et renommer les profils pour d'autres matériaux ou conditions de mesure ; mesurer le coefficient avec le câble et la poulie compteuse utilisés. Ce sont des profils de mesure, pas des propriétés mécaniques.
+
+Pourcentage et ratio restent synchronisés : **-2,5 % = 0,9750**. Les nouveaux profils de matériau démarrent à **1,0000** ; l'ancien coefficient global devient le ratio initial de Default. Dans **Cable assignments**, associer explicitement chaque référence exacte de câble à son profil. Le matériau n'est jamais déduit du nom. Un câble non associé utilise le profil Default, affiché explicitement.
+
+**OK** enregistre une copie dans le projet et actualise les modèles réutilisables pour les nouveaux projets. Les copies existantes sont indépendantes : modifier les modèles ne change jamais les ratios d'un autre projet ouvert ou enregistré. Un projet sans copie reçoit les modèles courants à sa première ouverture ; l'enregistrer pour les conserver. **Load reusable templates** remplace explicitement le brouillon du dialogue ; **Cancel** l'abandonne. Réaffecter les câbles avant de supprimer un profil utilisé. L'étalonnage du projet est conservé dans les sauvegardes SQLite/JSON et géré par **Undo/Redo** ; annuler une modification du projet ne change pas les modèles réutilisables.
+
+Dans **Rope Markings** du rapport, chaque câble affiche son profil et son ratio. **Longueur compteur = longueur de conception × ratio du profil**, y compris sans instrument. Les repères compteur depuis le haut et le bas utilisent le même ratio ; les règles de queue restent inchangées. L'étalonnage ne modifie ni la simulation, ni les immersions scientifiques demandées.
+
+![Profils de mesure du compteur — développement après RC13](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-profiles-unreleased.png)
+
+*Développement après RC13 — profils modifiables avec des coefficients neutres donnés en exemple.*
+
+![Associations des câbles — développement après RC13](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-assignments-unreleased.png)
+
+*Développement après RC13 — références de câbles associées explicitement ; les noms présentés sont illustratifs.*

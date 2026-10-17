@@ -115,3 +115,21 @@ For a detailed comparison with the V1 stage report, the solver equations, stretc
 ## Recommended anchor and signed inclination
 
 The recommended anchor calculation uses the vertical load and the **magnitude** of the horizontal load immediately above the anchor, with the existing safety factor of 1.5: `Mwet = 1.5 × (V + 0.6 × |H|)`, where V and H are loads in kg-force. A negative inclination describes the line geometry; it must not subtract the horizontal load. The result is converted to dry mass using the anchor material density. This remains sizing guidance, not a seabed holding, sliding or overturning simulation.
+
+## Upcoming after RC13: counter calibration by cable type
+
+Open **Configuration > Rope counter calibration…**, or **Edit measurement profiles…** in global configuration. The **Measurement profiles** tab provides **Parafil Kevlar**, **Rilsan-coated steel**, **Nylon** and **Dyneema**, plus **Default (unassigned)**. Add and rename profiles to accommodate other materials or measurement conditions; measure the coefficient with the actual cable and counter wheel. These are measurement profiles, not mechanical material properties.
+
+Percentage and ratio stay synchronized: **-2.5% = 0.9750**. All new material profiles start at **1.0000**; the previous global coefficient becomes the initial Default ratio. In **Cable assignments**, explicitly associate each exact cable reference with its profile. No material is inferred from a name. Unassigned cables use the labelled Default profile.
+
+**OK** stores a project copy and updates reusable templates for new projects. Existing snapshots are independent: changing templates never changes another open or saved project's ratios. Projects without a snapshot receive the current templates on first opening; save them to retain that copy. **Load reusable templates** explicitly replaces the dialog draft, while **Cancel** discards the draft. Reassign cables before removing a profile they use. Project calibration supports **Undo/Redo** and SQLite/JSON saves; undoing a project edit leaves reusable templates unchanged.
+
+In report **Rope Markings**, each cable shows its profile and ratio. **Measured counter length = design length × profile ratio**, including cables without instruments. Counter marking distances from top/bottom use the same ratio; the tail rules remain unchanged. Calibration changes neither the simulation nor the scientific immersion targets.
+
+![Counter measurement profiles — development after RC13](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-profiles-unreleased.png)
+
+*Development after RC13 — editable profile list, with neutral example coefficients.*
+
+![Cable assignments — development after RC13](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-assignments-unreleased.png)
+
+*Development after RC13 — explicit cable-reference assignments; names shown are illustrative.*

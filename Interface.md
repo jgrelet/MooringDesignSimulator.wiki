@@ -137,3 +137,9 @@ New configurations leave the project author blank; enter it through **Configurat
 ![Cache cleanup — RC12 development preview](images/cache-cleanup-unreleased.png)
 
 RC12 test candidate: segment selection is reciprocal between Segments and Conception or the active simulated plan, without switching tabs; the entire selected table row is bold. Right-click eligible instruments/fixed cables in Conception for Lock/Unlock with Undo/Redo; locked cable lengths retain a padlock with normal text colour.
+
+## Upcoming after RC13: move a component directly
+
+In **Conception**, drag a main-line component by its image or name and release it at the blue insertion line. The pointer position determines the move boundary, independently of **After | Before**, which still controls additions from the library. Hold near the top or bottom edge to scroll a long mooring; both diagram columns accept moves.
+
+A support travels with its clamped instruments. Their support relationships and requested immersions are retained; the usual attachment confirmation appears when geometry changes, and cancelling restores the previous design. A clamped instrument cannot be detached or reassigned by this gesture. The moved component stays selected. **Undo/Redo** handles the whole move in one step and results become outdated. Simulated plans remain read-only.

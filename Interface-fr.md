@@ -139,3 +139,9 @@ Les nouvelles configurations laissent l’auteur du projet vide ; le renseigner 
 À la fermeture, les anciens paramètres et journaux sont archivés dans Log/legacy-storage ; l’ancien dossier dupliqué est supprimé uniquement s’il est vide. Les fichiers inconnus et les bases de récupération sont conservés.
 
 Préversion de test RC12 : la sélection est réciproque entre Segments et Conception ou le plan simulé actif, sans changement d'onglet ; toute la ligne sélectionnée est en gras. Un clic droit sur un instrument ou un câble fixe éligible dans Conception donne accès à Lock/Unlock avec Undo/Redo ; les longueurs verrouillées conservent un cadenas avec une couleur de texte normale.
+
+## À venir après RC13 : déplacer directement un composant
+
+Dans **Conception**, faire glisser un composant de la ligne principale par son image ou son nom, puis le déposer sur la ligne bleue d'insertion. Le curseur détermine la position, indépendamment de **After | Before**, qui reste utilisé pour les ajouts depuis la librairie. Maintenir le curseur près du bord supérieur ou inférieur pour faire défiler un long mouillage ; les deux colonnes acceptent les déplacements.
+
+Un câble support se déplace avec ses instruments clampés. Leurs supports et immersions demandées sont conservés ; la confirmation habituelle apparaît si la géométrie change, et son annulation restaure la conception précédente. Ce geste ne détache pas un instrument clampé et ne change pas son support. Le composant déplacé reste sélectionné. **Undo/Redo** annule ou rétablit tout le déplacement en une opération ; les résultats deviennent périmés. Les plans simulés restent en lecture seule.
