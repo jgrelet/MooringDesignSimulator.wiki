@@ -1,5 +1,9 @@
 # Utilisation de l'application
 
+**À venir (Unreleased)** — Help > About et l’écran de démarrage affichent après la version la même date de compilation du paquet, en UTC, conservée aux lancements suivants. Depuis les sources, l’indication est « source checkout (not compiled) ».
+
+![Identification au démarrage depuis les sources - développement après RC13](images/build-identification-source-unreleased.png)
+
 **RC13 :** créer un mouillage ouvre automatiquement **Global configuration**. **Water depth** est initialement vide, indépendamment des autres projets. En référence **surface**, le champ grisé indique la profondeur imposée au lest d’un mouillage existant. En référence **bottom**, saisir la profondeur d’eau propre au projet ; la conversion de référence conserve ses décimales.
 
 > **RC13 :** **Deployment Sheet** remplace le libellé du menu de la fiche de préparation et dispose d’un raccourci avec une icône de flottabilité. Dans le rapport, **Inventory** commence toujours sur une nouvelle page et **Environmental current profiles** omet le tableau de référence sans courant. La première page du rapport comporte aussi un cadre imprimable **Comments**, sous les champs de terrain jusqu’à la marge basse. Le raccourci de flottabilité **Deployment Sheet** se trouve immédiatement à gauche de **Generate report** dans la barre d’outils Print et reste accessible avant simulation. Les signets des chapitres utilisent des destinations explicites pour fiabiliser la navigation dans l’aperçu Qt.
@@ -406,7 +410,7 @@ Tous les instruments figurent dans le tableau des immersions, y compris ceux san
 
 ![Tableau des immersions - cinq instruments et référence de tête ; exemple synthétique, développement après RC13](images/preparation-instruments-unreleased.png)
 
-Avant Generate report ou Deployment Sheet, choisir Conception ou une Preparation enregistrée valide comme origine du schéma, puis inclure ou non l’allongement des câbles dans le calcul. L’équilibre statique est recalculé pour ce choix sans modifier les deux états enregistrés. Conception utilise le profil de courant du projet ; Preparation utilise son scénario enregistré. La couverture PDF, Summary et la légende du schéma indiquent l’origine, le choix d’allongement et le scénario ; la fiche A3 reprend ces informations en pied de page. Une préparation périmée reste visible mais ne peut être sélectionnée pour l’export avant recalcul. Le rapport est disponible sans simulation préalable séparée.
+Avant Generate report ou Deployment Sheet, choisir Conception ou une Preparation enregistrée valide comme origine du schéma, puis inclure ou non l’allongement des câbles dans le calcul. L’équilibre statique est recalculé pour ce choix sans modifier les deux états enregistrés. Conception utilise le profil de courant du projet ; Preparation utilise son scénario enregistré. La couverture du rapport PDF indique seule l’origine, le choix d’allongement et le scénario ; la fiche A3 reprend ces informations en pied de page. Une préparation périmée reste visible mais ne peut être sélectionnée pour l’export avant recalcul. Le rapport est disponible sans simulation préalable séparée.
 
 ![Origine du PDF et choix d’allongement - développement après RC13](images/report-source-unreleased.png)
 

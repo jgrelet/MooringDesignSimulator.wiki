@@ -1,5 +1,9 @@
 # How to Use the Application
 
+**Upcoming (Unreleased)** — Help > About and the startup splash show the same UTC packaging date after the version, retained across subsequent launches. Source runs show “source checkout (not compiled)”.
+
+![Startup identification when running from source - development after RC13](images/build-identification-source-unreleased.png)
+
 **RC13:** creating a new mooring opens **Global configuration** automatically. **Water depth** starts empty, independently of other projects. With **surface** reference, the disabled field shows the existing mooring’s imposed anchor depth. With **bottom** reference, enter this project’s water depth; reference conversion preserves its decimal precision.
 
 > **RC13:** **Deployment Sheet** replaces the preparation-sheet menu label and has a buoy toolbar shortcut. In the report, **Inventory** always starts on a new page, and **Environmental current profiles** omits the no-current reference table. The report cover also has a printable **Comments** frame from below the fieldwork header to the bottom margin. The **Deployment Sheet** buoy shortcut sits immediately left of **Generate report** in the Print toolbar and remains available before simulation. Chapter bookmarks use explicit destinations for reliable Qt preview navigation.
@@ -429,7 +433,7 @@ All instruments appear in the immersion table, including instruments without an 
 
 ![Preparation instrument table - five instruments plus the head reference; synthetic example, development after RC13](images/preparation-instruments-unreleased.png)
 
-Before Generate report or Deployment Sheet, choose Conception or a valid saved Preparation as the diagram source, then include or exclude rope elongation in the calculation. The static equilibrium is recalculated for this choice without changing either saved state. Conception uses the project current profile; Preparation uses its saved scenario. The PDF cover, Summary and diagram legend identify the source, elongation choice and scenario; the A3 sheet repeats this information in its footer. A stale preparation remains visible but cannot be selected for export until recalculated. Report generation is available before running a separate simulation.
+Before Generate report or Deployment Sheet, choose Conception or a valid saved Preparation as the diagram source, then include or exclude rope elongation in the calculation. The static equilibrium is recalculated for this choice without changing either saved state. Conception uses the project current profile; Preparation uses its saved scenario. The PDF cover alone identifies the source, elongation choice and scenario; the A3 sheet repeats this information in its footer. A stale preparation remains visible but cannot be selected for export until recalculated. Report generation is available before running a separate simulation.
 
 ![PDF source and elongation options - development after RC13](images/report-source-unreleased.png)
 
