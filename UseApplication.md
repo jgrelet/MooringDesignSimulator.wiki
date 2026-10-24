@@ -1,6 +1,6 @@
 # How to Use the Application
 
-**Upcoming (Unreleased)** — Help > About and the startup splash show the same UTC packaging date after the version, retained across subsequent launches. Source runs show “source checkout (not compiled)”.
+**RC14** — Help > About and the startup splash show the same UTC packaging date after the version, retained across subsequent launches. Source runs show “source checkout (not compiled)”.
 
 ![Startup identification when running from source - development after RC13](images/build-identification-source-unreleased.png)
 
@@ -425,9 +425,9 @@ After validating the design and its static simulation, choose **Simulate > Adjus
 2. Red target rows show where the requested immersions cannot be reached. Stage a rope unlock and calculate again. Locking another cable lets the assistant select the next eligible one. Instruments are never unlocked. A clamp cannot leave its original support, and rope lengths must stay positive.
 3. Review the corrected lengths and immersion residuals. **Apply** requires every scientific target within the selected tolerance, after rounding rope lengths to the selected step. Each trial recalculates the whole static equilibrium (up to 50 iterations); changing one length can affect several immersions.
 
-Trials and staged locks do not alter the project. **Cancel**, including calculation cancellation, changes nothing. In RC13, **Apply** writes lengths, clamps and staged rope locks to the design. The upcoming behavior below preserves the original design.
+Trials and staged locks do not alter the project. **Cancel**, including calculation cancellation, changes nothing. In RC13, **Apply** writes lengths, clamps and staged rope locks to the design. RC14 preserves the original design as described below.
 
-**Upcoming (Unreleased)** — Conception retains the original editable mooring, its target depths and design lengths. Apply saves a separate read-only Preparation tab with the cable lengths to prepare and calculated immersions under tension in the saved scenario. Double-click that tab to rename it. The comparison tables retain scientific targets, achieved immersions and residuals for the saved scenario. SQLite and JSON preserve both states; Undo/Redo also restores the preparation and its name. Editing Conception retains the saved preparation but marks it as needing recalculation. Reopen Adjust rope lengths to replace it with a newly validated preparation.
+**RC14** — Conception retains the original editable mooring, its target depths and design lengths. Apply saves a separate read-only Preparation tab with the cable lengths to prepare and calculated immersions under tension in the saved scenario. Double-click that tab to rename it. The comparison tables retain scientific targets, achieved immersions and residuals for the saved scenario. SQLite and JSON preserve both states; Undo/Redo also restores the preparation and its name. Editing Conception retains the saved preparation but marks it as needing recalculation. Reopen Adjust rope lengths to replace it with a newly validated preparation.
 
 All instruments appear in the immersion table, including instruments without an imposed depth; Target and Residual are blank for these free instruments. The head reference is retained separately. The drawing and Achieved values use the same recalculated equilibrium in the saved scenario, including elongation. Selecting a cable or instrument in a table focuses its drawing; selecting it in the drawing selects and scrolls its table row. The segment status bar follows this selection, including with detached results.
 

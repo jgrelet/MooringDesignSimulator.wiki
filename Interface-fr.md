@@ -1,6 +1,6 @@
 # Guide de l'interface
 
-> **À venir après RC13 :** L’icône de simulation représente un mouillage avec une flèche verte de lancement. Le raccourci câble et règle **Adjust rope lengths** se trouve juste après, avant **Deployment Sheet** et **Generate report**. Il ouvre le même assistant que **Simulate > Adjust rope lengths…**.
+> **RC14 :** L’icône de simulation représente un mouillage avec une flèche verte de lancement. Le raccourci câble et règle **Adjust rope lengths** se trouve juste après, avant **Deployment Sheet** et **Generate report**. Il ouvre le même assistant que **Simulate > Adjust rope lengths…**.
 
 > **RC13 :** Le message de lecture seule propose **Cancel** ou **Go to conception**. Un raccourci avec une icône de flottabilité ouvre **Deployment Sheet**, également dans **File > Print**. Les vitesses du courant sont affichées avec trois décimales sans modifier la précision du calcul.
 
@@ -140,7 +140,7 @@ Les nouvelles configurations laissent l’auteur du projet vide ; le renseigner 
 
 Préversion de test RC12 : la sélection est réciproque entre Segments et Conception ou le plan simulé actif, sans changement d'onglet ; toute la ligne sélectionnée est en gras. Un clic droit sur un instrument ou un câble fixe éligible dans Conception donne accès à Lock/Unlock avec Undo/Redo ; les longueurs verrouillées conservent un cadenas avec une couleur de texte normale.
 
-## À venir après RC13 : déplacer directement un composant
+## RC14 : déplacer directement un composant
 
 Dans **Conception**, faire glisser un composant de la ligne principale par son image ou son nom, puis le déposer sur la ligne bleue d'insertion. Le curseur détermine la position, indépendamment de **After | Before**, qui reste utilisé pour les ajouts depuis la librairie. Maintenir le curseur près du bord supérieur ou inférieur pour faire défiler un long mouillage ; les deux colonnes acceptent les déplacements.
 

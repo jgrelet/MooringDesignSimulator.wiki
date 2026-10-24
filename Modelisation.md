@@ -116,7 +116,7 @@ For a detailed comparison with the V1 stage report, the solver equations, stretc
 
 The recommended anchor calculation uses the vertical load and the **magnitude** of the horizontal load immediately above the anchor, with the existing safety factor of 1.5: `Mwet = 1.5 × (V + 0.6 × |H|)`, where V and H are loads in kg-force. A negative inclination describes the line geometry; it must not subtract the horizontal load. The result is converted to dry mass using the anchor material density. This remains sizing guidance, not a seabed holding, sliding or overturning simulation.
 
-## Upcoming after RC13: counter calibration by cable type
+## RC14: counter calibration by cable type
 
 Open **Configuration > Rope counter calibration…**, or **Edit measurement profiles…** in global configuration. The **Measurement profiles** tab provides **Parafil Kevlar**, **Rilsan-coated steel**, **Nylon** and **Dyneema**, plus **Default (unassigned)**. Add and rename profiles to accommodate other materials or measurement conditions; measure the coefficient with the actual cable and counter wheel. These are measurement profiles, not mechanical material properties.
 

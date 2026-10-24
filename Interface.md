@@ -1,6 +1,6 @@
 # Interface guide
 
-> **Upcoming after RC13:** The simulation toolbar icon shows a mooring with a green launch arrow. The cable-and-ruler **Adjust rope lengths** shortcut sits immediately after it, before **Deployment Sheet** and **Generate report**. It opens the same assistant as **Simulate > Adjust rope lengths…**.
+> **RC14:** The simulation toolbar icon shows a mooring with a green launch arrow. The cable-and-ruler **Adjust rope lengths** shortcut sits immediately after it, before **Deployment Sheet** and **Generate report**. It opens the same assistant as **Simulate > Adjust rope lengths…**.
 
 > **RC13:** The read-only notice offers **Cancel** or **Go to conception**. A buoy toolbar shortcut opens **Deployment Sheet**, also available under **File > Print**. Environmental current speeds display three decimals while retaining calculation precision.
 
@@ -138,7 +138,7 @@ New configurations leave the project author blank; enter it through **Configurat
 
 RC12 test candidate: segment selection is reciprocal between Segments and Conception or the active simulated plan, without switching tabs; the entire selected table row is bold. Right-click eligible instruments/fixed cables in Conception for Lock/Unlock with Undo/Redo; locked cable lengths retain a padlock with normal text colour.
 
-## Upcoming after RC13: move a component directly
+## RC14: move a component directly
 
 In **Conception**, drag a main-line component by its image or name and release it at the blue insertion line. The pointer position determines the move boundary, independently of **After | Before**, which still controls additions from the library. Hold near the top or bottom edge to scroll a long mooring; both diagram columns accept moves.
 
