@@ -429,6 +429,8 @@ Trials and staged locks do not alter the project. **Cancel**, including calculat
 
 **RC14** — Conception retains the original editable mooring, its target depths and design lengths. Apply saves a separate read-only Preparation tab with the cable lengths to prepare and calculated immersions under tension in the saved scenario. Double-click that tab to rename it. The comparison tables retain scientific targets, achieved immersions and residuals for the saved scenario. SQLite and JSON preserve both states; Undo/Redo also restores the preparation and its name. Editing Conception retains the saved preparation but marks it as needing recalculation. Reopen Adjust rope lengths to replace it with a newly validated preparation.
 
+**Upcoming after RC14** — Editing a scientific immersion target keeps it valid and shows its new value beside a blue lock in the designer. Apply changes, then choose Adjust rope lengths to review a new preparation. Calculated positions remain separate from targets; cable lengths and clamp positions remain unchanged until a proposal is validated.
+
 All instruments appear in the immersion table, including instruments without an imposed depth; Target and Residual are blank for these free instruments. The head reference is retained separately. The drawing and Achieved values use the same recalculated equilibrium in the saved scenario, including elongation. Selecting a cable or instrument in a table focuses its drawing; selecting it in the drawing selects and scrolls its table row. The segment status bar follows this selection, including with detached results.
 
 ![Preparation instrument table - five instruments plus the head reference; synthetic example, development after RC13](images/preparation-instruments-unreleased.png)
