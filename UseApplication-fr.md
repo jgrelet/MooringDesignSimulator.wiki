@@ -1,5 +1,7 @@
 # Utilisation de l'application
 
+> **À venir après RC15 :** en référence **surface**, la profondeur imposée au lest est aussi enregistrée dans `project.water_depth`, dans les projets SQLite et les instantanés JSON. Modifier la contrainte du lest actualise automatiquement cette valeur. Rouvrir puis enregistrer un ancien projet avant de le lire avec un outil externe. Les longueurs des câbles et les cibles scientifiques sont conservées, ainsi que les préparations valides. En référence **bottom**, la profondeur d’eau reste un paramètre explicite du projet.
+
 **RC14** — Help > About et l’écran de démarrage affichent après la version la même date de compilation du paquet, en UTC, conservée aux lancements suivants. Depuis les sources, l’indication est « source checkout (not compiled) ».
 
 ![Identification au démarrage depuis les sources - développement après RC13](images/build-identification-source-unreleased.png)

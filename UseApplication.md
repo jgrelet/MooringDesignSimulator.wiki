@@ -1,5 +1,7 @@
 # How to Use the Application
 
+> **Upcoming after RC15:** with **surface** reference, the imposed anchor depth is also stored as `project.water_depth` in SQLite projects and JSON snapshots. Editing the anchor constraint updates this value automatically. Reopen and save an older project before reading it with an external tool. Cable lengths and scientific targets are preserved, as are valid rope preparations. With **bottom** reference, water depth remains an explicit project setting.
+
 **RC14** — Help > About and the startup splash show the same UTC packaging date after the version, retained across subsequent launches. Source runs show “source checkout (not compiled)”.
 
 ![Startup identification when running from source - development after RC13](images/build-identification-source-unreleased.png)
