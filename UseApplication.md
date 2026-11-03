@@ -1,5 +1,7 @@
 # How to Use the Application
 
+> **Upcoming after RC15:** The current is a signed horizontal component in m/s along one fixed axis: positive and negative values flow in opposite directions. The static solver preserves the signs of both normal and tangential drag, including profiles that reverse direction with depth. In symmetric conditions, reversing the whole profile mirrors angles and horizontal positions, while depths, tensions and ballast guidance remain identical. Recalculate existing simulations and rope preparations: the tangential correction can also change positive-current results. This planar model does not assign a geographic bearing; imported speed magnitudes alone do not provide one. Ascent drift is signed along the same axis, rather than a geographical trajectory.
+
 > **Upcoming after RC15:** with **surface** reference, the imposed anchor depth is also stored as `project.water_depth` in SQLite projects and JSON snapshots. Editing the anchor constraint updates this value automatically. Reopen and save an older project before reading it with an external tool. Cable lengths and scientific targets are preserved, as are valid rope preparations. With **bottom** reference, water depth remains an explicit project setting.
 
 **RC14** — Help > About and the startup splash show the same UTC packaging date after the version, retained across subsequent launches. Source runs show “source checkout (not compiled)”.
