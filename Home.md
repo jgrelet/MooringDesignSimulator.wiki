@@ -1,12 +1,12 @@
 # Mooring Design Simulator v2 Wiki
 
-## v2.1.0-RC14 documentation
+## v2.1.0-RC15 documentation
 
-This wiki covers changes through **v2.1.0-RC14**. Start with the [interface guide](Interface), then see [Usage](UseApplication) and [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC14 is a test candidate; available archives are listed on [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
+This wiki covers changes through **v2.1.0-RC15**. Start with the [interface guide](Interface), then see [Usage](UseApplication) and [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC15 is a test candidate; available archives are listed on [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
 
 ### A user interface for simultaneously designing and simulating one or more subsurface oceanographic moorings
 
-- **Rope preparation**: adjust cable lengths for a static scenario, preserve scientific immersion targets, review sliding clamps and record the validated preparation in reports and Deployment Sheets.
+- **Rope preparation**: adopt validated cable lengths and clamp positions as the editable working Conception, preserve scientific immersion targets and initial-length comparisons, and recalculate every open current scenario with its own profile. Results identify their geometry source; Undo restores the full previous design.
 - **Excel libraries**: load XLS or XLSX sources with the same V2 validation and separate caches.
 - **Explicit constraints**: impose or free each position, protect prepared lengths and apply proposed corrections. Padlocks identify constraints; a dedicated colour still distinguishes the `ajustable` cable.
 - **Several open moorings**: independent tabs, reordering, renaming and session restoration; each mooring keeps its own settings and history.

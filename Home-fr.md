@@ -1,12 +1,12 @@
 # Mooring Design Simulator v2 — Wiki
 
-## Documentation v2.1.0-RC14
+## Documentation v2.1.0-RC15
 
-Le wiki couvre les évolutions jusqu'à **v2.1.0-RC14**. Commencer par le [guide de l'interface](Interface-fr), puis consulter [Utilisation](UseApplication-fr) et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC14 est une préversion de test ; les archives disponibles sont listées sur [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
+Le wiki couvre les évolutions jusqu'à **v2.1.0-RC15**. Commencer par le [guide de l'interface](Interface-fr), puis consulter [Utilisation](UseApplication-fr) et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC15 est une préversion de test ; les archives disponibles sont listées sur [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
 
 ### Une interface utilisateur pour concevoir et simuler simultanément un ou plusieurs mouillages océanographiques de subsurface
 
-- **Préparation des câbles** : ajuster les longueurs pour un scénario statique, conserver les immersions scientifiques, vérifier les clamps et retrouver la préparation validée dans les rapports et Deployment Sheets.
+- **Préparation des câbles** : adopter les longueurs de câbles et positions de clamps validées comme Conception de travail modifiable, conserver les objectifs scientifiques et les comparaisons aux longueurs initiales, puis recalculer chaque scénario ouvert avec son profil de courant. Les résultats indiquent leur origine ; Annuler restaure toute la conception précédente.
 - **Librairies Excel** : ouvrir une source XLS ou XLSX avec les mêmes validations V2 et des caches distincts.
 - **Contraintes explicites** : imposer ou libérer chaque position, protéger les longueurs préparées, appliquer une correction proposée. Les cadenas indiquent les contraintes ; la couleur spécifique reste réservée au câble `ajustable`.
 - **Plusieurs mouillages ouverts** : onglets indépendants, réorganisation, renommage et restauration de la session ; chaque mouillage conserve ses paramètres et son historique.
