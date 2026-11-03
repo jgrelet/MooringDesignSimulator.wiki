@@ -1,6 +1,6 @@
 # How to Use the Application
 
-> **Upcoming after RC15:** Component labels in designer views start with their segment number, for example #11 Aquamicro. The number follows the project order and matches the segment tables.
+> **Upcoming after RC15:** Component labels in designer views start with their segment number, for example #11 Aquamicro. The number follows the project order and matches the segment tables. Report figures use the same labels with exactly one segment-number prefix.
 
 > **Upcoming after RC15:** The current is a signed horizontal component in m/s along one fixed axis: positive and negative values flow in opposite directions. The static solver preserves the signs of both normal and tangential drag, including profiles that reverse direction with depth. In symmetric conditions, reversing the whole profile mirrors angles and horizontal positions, while depths, tensions and ballast guidance remain identical. Recalculate existing simulations and rope preparations: the tangential correction can also change positive-current results. This planar model does not assign a geographic bearing; imported speed magnitudes alone do not provide one. Ascent drift is signed along the same axis, rather than a geographical trajectory.
 
