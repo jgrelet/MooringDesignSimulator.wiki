@@ -457,3 +457,5 @@ Exemples FC4, capture de développement après RC12 : immersions simulées dans 
 ![Profils du mouillage et du courant](images/report-current-charts-unreleased.png)
 
 ![Page de suite de la Deployment Sheet](images/deployment-continuation-unreleased.png)
+
+**À venir après RC14** — Valider une préparation recalcule **No current** et tous les scénarios **Current** ouverts avec les longueurs de câbles et les positions de clamps préparées. Chaque onglet Current conserve son propre profil de courant. Les tableaux, graphiques et plans simulés utilisent cette même géométrie enregistrée ; **Source** l’identifie au-dessus des résultats. Conception reste éditable avec ses longueurs d’origine. Les simulations suivantes utilisent la Preparation valide ; en son absence, elles utilisent Conception. Design depth et Δz se rapportent à la géométrie nominale de la source affichée. L’inclinaison sous courant peut éloigner les instruments de leurs objectifs scientifiques. En cas d’échec du recalcul, les résultats périmés sont effacés et la préparation enregistrée est conservée.

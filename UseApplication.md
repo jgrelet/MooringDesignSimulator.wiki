@@ -480,3 +480,5 @@ FC4 examples, development capture after RC12: simulated immersions in the report
 ![Mooring and current profiles](images/report-current-charts-unreleased.png)
 
 ![Deployment Sheet continuation page](images/deployment-continuation-unreleased.png)
+
+**Upcoming after RC14** — Validating a preparation recalculates **No current** and all open **Current** scenarios using the prepared cable lengths and clamp positions. Each Current tab retains its own current profile. Tables, charts and simulated plans use that same saved geometry; **Source** identifies it above the results. Conception remains editable with its original lengths. Subsequent simulations use the valid Preparation; without one they use Conception. Design depth and Δz refer to the nominal geometry of the displayed source. Current-induced inclination can move instruments away from their scientific targets. If recalculation fails, outdated results are cleared while the saved preparation is retained.
