@@ -55,7 +55,7 @@ Right-click a component in **Conception**, choose **Replace component type...**,
 
 **Duplicate mooring** creates a complete copy in a new unsaved tab, preserving current profile, constraints, locked ropes, adjustment role and clamped instruments. Simulation results are not copied.
 
-Suggested campaign workflow:
+Suggested cruise workflow:
 
 1. Design and save the reference mooring.
 2. Duplicate it through **File** or its tab's context menu.

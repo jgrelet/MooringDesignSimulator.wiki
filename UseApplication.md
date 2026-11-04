@@ -60,7 +60,7 @@ The application also supports:
 - JSON export/import for readable project snapshots
 - import/export in the legacy V1 format (`.py` files), with compatibility checks; see the dedicated sections below
 
-## Several moorings for a campaign
+## Several moorings for a cruise
 
 Save and Save As are available only when the active designer contains at least one segment. Closing the last tab leaves an empty Untitled editor. Opening a project reuses the active unsaved empty editor if it has no pending edits, including when its working database was restored at startup. An already saved mooring or an empty mooring with edited project information or environmental settings keeps its own tab. New tabs reuse the loaded component library; after changing its Excel file, use **Library > Reload current library**. Use **Help > User documentation (Wiki)** to open the public English/French guide in your browser.
 
@@ -457,7 +457,7 @@ If **Apply** is unavailable, read the reason below the tables: a component outsi
 
 **Project current** means the environmental settings saved in the project. **Current N** means the profile stored with that open simulation. Identical profiles share one choice, labelled with both sources; **No current** remains the default.
 
-Leave **Start a new length reference from this design** unchecked to preserve the initial lengths in comparison tables. It is disabled before the first preparation. On a later campaign, checking it makes Apply replace that length reference with the current design lengths. Scientific immersion targets and the retained head reference do not change.
+Leave **Start a new length reference from this design** unchecked to preserve the initial lengths in comparison tables. It is disabled before the first preparation. On a later cruise, checking it makes Apply replace that length reference with the current design lengths. Scientific immersion targets and the retained head reference do not change.
 
 ![Overall preparation progress - development capture after RC12](images/rope-preparation-progress-unreleased.png)
 
@@ -465,7 +465,7 @@ The calculation window is painted at zero before processing (RC13).
 
 ![Preparation progress at zero](images/rope-preparation-progress-zero-unreleased.png)
 
-**Length step (m)** controls cable rounding and **Immersion tolerance (m)** controls the maximum absolute immersion error after rounding. Both default to **0.1 m (10 cm)**. Calculate saves these choices across projects and restarts; editing either field clears the previous proposal and requires recalculation. The campaign reference checkbox remains an explicit, unsaved choice. The PDF captions report the values actually used.
+**Length step (m)** controls cable rounding and **Immersion tolerance (m)** controls the maximum absolute immersion error after rounding. Both default to **0.1 m (10 cm)**. Calculate saves these choices across projects and restarts; editing either field clears the previous proposal and requires recalculation. The cruise reference checkbox remains an explicit, unsaved choice. The PDF captions report the values actually used.
 
 After valid preparation, the **Deployment Sheet** displays the achieved immersions of the saved preparation scenario with the corrected cable lengths, rather than the nominal depths before stretch. This is independent of the active simulation tab. Before preparation, or when the preparation needs recalculation, the sheet uses nominal design geometry and shows the preparation status.
 
