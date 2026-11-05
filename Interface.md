@@ -1,5 +1,7 @@
 # Interface guide
 
+> **Upcoming after RC15:** Clamped instruments always show their numbered names, including free attachments. After a structural edit, attached instruments are numbered immediately after their support, preserving main-line order. Attachment positions and cable lengths are unchanged.
+
 > **RC14:** The simulation toolbar icon shows a mooring with a green launch arrow. The cable-and-ruler **Adjust rope lengths** shortcut sits immediately after it, before **Deployment Sheet** and **Generate report**. It opens the same assistant as **Simulate > Adjust rope lengths…**.
 
 > **RC13:** The read-only notice offers **Cancel** or **Go to conception**. A buoy toolbar shortcut opens **Deployment Sheet**, also available under **File > Print**. Environmental current speeds display three decimals while retaining calculation precision.
