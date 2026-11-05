@@ -130,6 +130,9 @@ La traction de mise à l’eau et **Max structural anchor wet** tiennent compte 
 ## Affichage, rapports et préparation
 
 - **Display columns** : choisir **1 column** ou **2 columns** dans Design ; le choix est conservé au redémarrage.
+
+**À venir (Unreleased) :** Le dernier choix Display est partagé entre les vues Design, No current, Current et Preparation du mouillage en cours, y compris les résultats détachés, et reste conservé après recalcul. Les autres mouillages ouverts gardent leur propre mode d’affichage.
+
 - Menu contextuel : remplacer tout composant, y compris un instrument clampé, par un composant de la même famille de la librairie ; les positions, contraintes et fixations compatibles sont conservées.
 - Valider les champs texte avec **Entrée** ; **Apply changes** est actif quand des modifications restent à valider. Les infobulles expliquent les unités et les références ; le curseur d'attente accompagne les traitements.
 - **Report > Generate report** ouvre l'aperçu intégré, avec **Save PDF…** et **Print…**. Le rapport liste les profils de courant ouverts sous forme de tableaux profondeur/vitesse.

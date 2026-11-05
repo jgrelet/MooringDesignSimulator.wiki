@@ -130,6 +130,9 @@ Launch traction and **Max structural anchor wet** account for buoyancy adding to
 ## Display, reports and preparation
 
 - **Display columns**: choose **1 column** or **2 columns** in Design; the choice persists across restarts.
+
+**Upcoming (Unreleased):** The last Display choice is shared by Design, No current, Current and Preparation views of the current mooring, including detached results, and survives recalculation. Other open moorings keep their own displayed mode.
+
 - Context menu: replace any component, including a clamped instrument, with a component from the same library family; compatible positions, constraints and attachments are preserved.
 - Validate text fields with **Enter**; **Apply changes** is enabled for pending edits. Tooltips explain units and references; a wait cursor accompanies processing.
 - **Report > Generate report** opens the embedded preview with **Save PDF…** and **Print…**. The report lists open current profiles as depth/speed tables.
