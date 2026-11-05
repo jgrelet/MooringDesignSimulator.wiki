@@ -1,12 +1,14 @@
 # Interface guide
 
+> **Upcoming after RC15:** The editable **Conception** tab is renamed **Design**, including return-to-editing commands and report source choices. **Design depth** in Segments remains the nominal start depth (or clamped attachment depth) captured from the selected geometry when simulation runs; **Simulated depth** includes stretch and current-induced inclination. A validated Preparation adopts its geometry into Design. Existing versioned screenshots may still show the former tab name.
+
 > **Upcoming after RC15:** Component tooltips omit dry mass except for anchors, whose dry mass is used to derive submerged weight. Submerged masses remain available for simulation.
 
 > **Upcoming after RC15:** Clamped instruments always show their numbered names, including free attachments. After a structural edit, attached instruments are numbered immediately after their support, preserving main-line order. Attachment positions and cable lengths are unchanged.
 
 > **RC14:** The simulation toolbar icon shows a mooring with a green launch arrow. The cable-and-ruler **Adjust rope lengths** shortcut sits immediately after it, before **Deployment Sheet** and **Generate report**. It opens the same assistant as **Simulate > Adjust rope lengths…**.
 
-> **RC13:** The read-only notice offers **Cancel** or **Go to conception**. A buoy toolbar shortcut opens **Deployment Sheet**, also available under **File > Print**. Environmental current speeds display three decimals while retaining calculation precision.
+> **RC13:** The read-only notice offers **Cancel** or **Go to Design**. A buoy toolbar shortcut opens **Deployment Sheet**, also available under **File > Print**. Environmental current speeds display three decimals while retaining calculation precision.
 
 > **RC12 test candidate**: Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved. Older screenshots retain their version labels.
 
@@ -43,7 +45,7 @@ Incompatible constraints, invalid lengths, unresolved auto ropes, out-of-support
 | Level | Contents | What belongs to it |
 | --- | --- | --- |
 | Mooring tabs above the designer | One mooring or variant per tab. | Its configuration, current profile, selection, undo/redo history and simulations. |
-| **Conception**, **No current**, **Current 1**, etc. | Editable design and calculations for the active mooring. | A matching simulated plan for each result; simulated plans are read-only. |
+| **Design**, **No current**, **Current 1**, etc. | Editable design and calculations for the active mooring. | A matching simulated plan for each result; simulated plans are read-only. |
 
 **File > New mooring** and **Open mooring** add tabs. Opening an already open file selects its tab. Drag tabs to reorder them; their order and the active tab are restored on restart. Simulations must then be run again.
 
@@ -53,7 +55,7 @@ Save and report commands apply to the active mooring. Closing a tab or the appli
 
 ## Replace a component
 
-Right-click a component in **Conception**, choose **Replace component type...**, then select a replacement from the library. Only the same component family is offered. This applies to all families and to clamped instruments. The segment keeps its position and constraints; ropes also keep their lengths and compatible clamped instruments. A clamped replacement keeps its support and attachment position. The new component supplies its physical properties and image. An incompatible clamp attachment is refused. Press **Esc** to cancel; the replacement can be undone.
+Right-click a component in **Design**, choose **Replace component type...**, then select a replacement from the library. Only the same component family is offered. This applies to all families and to clamped instruments. The segment keeps its position and constraints; ropes also keep their lengths and compatible clamped instruments. A clamped replacement keeps its support and attachment position. The new component supplies its physical properties and image. An incompatible clamp attachment is refused. Press **Esc** to cancel; the replacement can be undone.
 
 ## Duplicate a mooring or reuse part of a line
 
@@ -82,7 +84,7 @@ Paste follows **Insert: Before / After**, or inserts into an empty line. A suppo
 
 Paste refuses a second `ajustable` rope or several `auto` ropes in one interval. Cut and paste can be undone independently in the source and destination projects.
 
-In **Conception**, **Edit > Unlock instruments** releases all instrument depth constraints, including clamped instruments, while retaining their attachments and ratios. **Edit > Unlock rope lengths** removes the length locks without changing fixed lengths or modes. Each action is undone in one step with **Undo**; results become outdated and must be recalculated. The actions are disabled in simulated plans and when no relevant lock exists.
+In **Design**, **Edit > Unlock instruments** releases all instrument depth constraints, including clamped instruments, while retaining their attachments and ratios. **Edit > Unlock rope lengths** removes the length locks without changing fixed lengths or modes. Each action is undone in one step with **Undo**; results become outdated and must be recalculated. The actions are disabled in simulated plans and when no relevant lock exists.
 
 When copying or cutting an **Anchors** component, its source deployment depth and position-review metadata are omitted; ballast mass and equipment characteristics are kept. Set or check the anchor position for the destination design instead of inheriting the source seabed constraint.
 
@@ -94,15 +96,15 @@ When copying or cutting an **Anchors** component, its source deployment depth an
 2. Select **No current**: the left-hand plan shows simulated positions for that reference.
 3. Select **Current 1**: its plan shows positions computed under that current; explore its tables and charts.
 4. Use **Set new environmental conditions**, beside **Undock results**, to enter or load another profile. Accepting a modified profile calculates it in a new tab; an unchanged profile creates no duplicate.
-5. Return to **Conception** to edit the mooring. Design changes invalidate results and close obsolete current comparisons.
+5. Return to **Design** to edit the mooring. Design changes invalidate results and close obsolete current comparisons.
 
-Immediately right of **Display** in a read-only plan, choose **ΔZ (m)** **Length stretched (m)**, or **Length stretched (%)**. Labels keep the nominal length and add the absolute immersion change (**20.0 m / ΔZ: 1.4 m**), stretched rope length (**20.0 m / LS: 20.8 m**), or stretch percentage (**20.0 m / LS: 4.0 %**). **LS** abbreviates **Length stretched**; the two stretch values are displayed separately. Values use one decimal place; unavailable values are omitted. ΔZ measures vertical displacement from conception, including stretch and inclination effects, rather than the rope’s own elongation. The table retains its signed Δz value. Conception labels are unchanged.
+Immediately right of **Display** in a read-only plan, choose **ΔZ (m)** **Length stretched (m)**, or **Length stretched (%)**. Labels keep the nominal length and add the absolute immersion change (**20.0 m / ΔZ: 1.4 m**), stretched rope length (**20.0 m / LS: 20.8 m**), or stretch percentage (**20.0 m / LS: 4.0 %**). **LS** abbreviates **Length stretched**; the two stretch values are displayed separately. Values use one decimal place; unavailable values are omitted. ΔZ measures vertical displacement from conception, including stretch and inclination effects, rather than the rope’s own elongation. The table retains its signed Δz value. Design labels are unchanged.
 
 **Undock results** moves the reference and current tabs together into a separate window. Selecting a tab there still displays its matching plan. **Dock results** or closing the window restores the whole set. Switching moorings reintegrates the previous mooring's detached results.
 
 In the upcoming version, when results are outdated, click **Run simulation** below the warning on any result page to rerun the current mooring with its current environmental settings. This uses the same action as the toolbar and menu.
 
-Switching between **No current** and **Current** tabs retains the selected result page and chart, including in the detached window, so you can compare the same information directly. A right-click or editing gesture on a simulated component reminds you to return to **Conception**.
+Switching between **No current** and **Current** tabs retains the selected result page and chart, including in the detached window, so you can compare the same information directly. A right-click or editing gesture on a simulated component reminds you to return to **Design**.
 
 **Mooring Profile** follows the geometry of the solver pieces. Float and instrument markers, including instruments clamped inside a rope, lie on this line in the charts and reports.
 
@@ -113,15 +115,15 @@ In **Mooring Profile**, a main-line float or instrument marker uses the segment-
 - **Segments** distinguishes **Design depth** and **Simulated depth** at the segment start or clamped attachment. Both use the project's reference and display two decimal places.
 - **Δz** is the immersion change at that same point: positive downward, negative upward, independently of the display reference. Stretch can change immersion even without current.
 - **Vertical distance from top** is a cumulative vertical projection, distinct from Δz.
-- Click **Segments** or **Breaking strength** to focus the matching component in Conception. Chart hover shows values and highlights the corresponding segment; **Current Profile** shows speed/depth without selecting a segment.
+- Click **Segments** or **Breaking strength** to focus the matching component in Design. Chart hover shows values and highlights the corresponding segment; **Current Profile** shows speed/depth without selecting a segment.
 - **Mooring Profile** helps track instruments, depths and Δz. **Static Tension**, **Launch Tension**, **Launch Speed** and **Segment Angle** support further analysis; **Summary** also reports convergence and selected or recommended anchor masses.
-- **Rupture recovery** compares recovery following terminal breakage, with or without ballast release, and identifies affected equipment and buoyancy deficits. Terminal selection is synchronized with Conception.
+- **Rupture recovery** compares recovery following terminal breakage, with or without ballast release, and identifies affected equipment and buoyancy deficits. Terminal selection is synchronized with Design.
 
 Launch traction and **Max structural anchor wet** account for buoyancy adding to drag during descent, while downward wet weight reduces traction. **Launch Tension (%)** is a percentage of breaking strength during deployment, including in **No current**; it is distinct from static utilization and rope stretch. Rerun older simulations before comparing results. Values may differ from V1, whose launch assumptions and rope-drag preparation differ. The structural anchor limit remains a steady-descent model estimate, not an operational ballast recommendation; also check the simulated transient launch maxima against component breaking loads.
 
 ## Display, reports and preparation
 
-- **Display columns**: choose **1 column** or **2 columns** in Conception; the choice persists across restarts.
+- **Display columns**: choose **1 column** or **2 columns** in Design; the choice persists across restarts.
 - Context menu: replace any component, including a clamped instrument, with a component from the same library family; compatible positions, constraints and attachments are preserved.
 - Validate text fields with **Enter**; **Apply changes** is enabled for pending edits. Tooltips explain units and references; a wait cursor accompanies processing.
 - **Report > Generate report** opens the embedded preview with **Save PDF…** and **Print…**. The report lists open current profiles as depth/speed tables.
@@ -140,14 +142,14 @@ New configurations leave the project author blank; enter it through **Configurat
 
 ![Cache cleanup — RC12 development preview](images/cache-cleanup-unreleased.png)
 
-RC12 test candidate: segment selection is reciprocal between Segments and Conception or the active simulated plan, without switching tabs; the entire selected table row is bold. Right-click eligible instruments/fixed cables in Conception for Lock/Unlock with Undo/Redo; locked cable lengths retain a padlock with normal text colour.
+RC12 test candidate: segment selection is reciprocal between Segments and Design or the active simulated plan, without switching tabs; the entire selected table row is bold. Right-click eligible instruments/fixed cables in Design for Lock/Unlock with Undo/Redo; locked cable lengths retain a padlock with normal text colour.
 
 ## RC14: move a component directly
 
-In **Conception**, drag a main-line component by its image or name and release it at the blue insertion line. The pointer position determines the move boundary, independently of **After | Before**, which still controls additions from the library. Hold near the top or bottom edge to scroll a long mooring; both diagram columns accept moves.
+In **Design**, drag a main-line component by its image or name and release it at the blue insertion line. The pointer position determines the move boundary, independently of **After | Before**, which still controls additions from the library. Hold near the top or bottom edge to scroll a long mooring; both diagram columns accept moves.
 
 A support travels with its clamped instruments. Their support relationships and requested immersions are retained; the usual attachment confirmation appears when geometry changes, and cancelling restores the previous design. A clamped instrument cannot be detached or reassigned by this gesture. The moved component stays selected. **Undo/Redo** handles the whole move in one step and results become outdated. Simulated plans remain read-only.
 
-**Upcoming after RC15.** In Conception, select a float or instrument and choose <b>Use as scientific target</b> to adopt the displayed depth as an immersion objective, including in a new mooring. This explicit action preserves cable lengths and clamp positions. The editor then shows <b>Keep scientific target</b>; apply target edits before reviewing <b>Adjust rope lengths</b>.
+**Upcoming after RC15.** In Design, select a float or instrument and choose <b>Use as scientific target</b> to adopt the displayed depth as an immersion objective, including in a new mooring. This explicit action preserves cable lengths and clamp positions. The editor then shows <b>Keep scientific target</b>; apply target edits before reviewing <b>Adjust rope lengths</b>.
 
-**Upcoming after RC15.** Drag the Conception, No current, Current and Preparation tabs to reorder them. Result tabs can also be reordered in the detached window. New Current scenarios appear before Preparation. Only additional Current scenarios have a close button: Conception and No current are base views, and Preparation stays linked to the saved preparation. The chosen order is kept while docking results and refreshing Preparation; it is not saved when reopening the project.
+**Upcoming after RC15.** Drag the Design, No current, Current and Preparation tabs to reorder them. Result tabs can also be reordered in the detached window. New Current scenarios appear before Preparation. Only additional Current scenarios have a close button: Design and No current are base views, and Preparation stays linked to the saved preparation. The chosen order is kept while docking results and refreshing Preparation; it is not saved when reopening the project.

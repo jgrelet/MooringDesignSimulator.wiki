@@ -1,12 +1,14 @@
 # Guide de l'interface
 
+> **À venir après RC15 :** L’onglet modifiable **Conception** devient **Design**, ainsi que les commandes de retour à l’édition et les choix de source des rapports. **Design depth** dans Segments reste la profondeur nominale de début de segment (ou de fixation d’un instrument clampé), capturée dans la géométrie choisie au lancement du calcul ; **Simulated depth** inclut l’allongement et l’inclinaison sous courant. Une Preparation validée est adoptée dans Design. Les captures de versions antérieures peuvent encore montrer l’ancien nom.
+
 > **À venir après RC15 :** Les info-bulles des composants n’affichent pas de masse sèche, sauf pour les lests dont la masse sèche sert à calculer le poids immergé. Les masses immergées restent disponibles pour la simulation.
 
 > **À venir après RC15 :** Les instruments clampés affichent toujours leur libellé numéroté, même sans profondeur imposée. Après une modification de structure, ils sont numérotés juste après leur support, sans changer l’ordre de la ligne principale, les positions de clampage ni les longueurs des câbles.
 
 > **RC14 :** L’icône de simulation représente un mouillage avec une flèche verte de lancement. Le raccourci câble et règle **Adjust rope lengths** se trouve juste après, avant **Deployment Sheet** et **Generate report**. Il ouvre le même assistant que **Simulate > Adjust rope lengths…**.
 
-> **RC13 :** Le message de lecture seule propose **Cancel** ou **Go to conception**. Un raccourci avec une icône de flottabilité ouvre **Deployment Sheet**, également dans **File > Print**. Les vitesses du courant sont affichées avec trois décimales sans modifier la précision du calcul.
+> **RC13 :** Le message de lecture seule propose **Cancel** ou **Go to Design**. Un raccourci avec une icône de flottabilité ouvre **Deployment Sheet**, également dans **File > Print**. Les vitesses du courant sont affichées avec trois décimales sans modifier la précision du calcul.
 
 > **Préversion de test RC12** : Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
 
@@ -43,7 +45,7 @@ Les contraintes incompatibles, longueurs invalides, câbles auto non résolus, c
 | Niveau | Contenu | Ce qui est conservé |
 | --- | --- | --- |
 | Onglets de mouillages, au-dessus du concepteur | Un mouillage ou une variante par onglet. | Configuration, courant, sélection, historique Annuler/Rétablir et simulations propres au projet. |
-| **Conception**, **No current**, **Current 1**, etc. | Conception éditable et résultats des différents calculs du mouillage actif. | Un plan simulé associé à chaque résultat ; les plans simulés sont en lecture seule. |
+| **Design**, **No current**, **Current 1**, etc. | Design éditable et résultats des différents calculs du mouillage actif. | Un plan simulé associé à chaque résultat ; les plans simulés sont en lecture seule. |
 
 **File > New mooring** et **Open mooring** ajoutent un onglet. Ouvrir un fichier déjà ouvert retrouve son onglet. Faire glisser les onglets pour les réordonner ; leur ordre et l'onglet actif sont restaurés au prochain lancement. Les simulations doivent alors être relancées.
 
@@ -53,7 +55,7 @@ La sauvegarde et le rapport concernent le mouillage actif. Fermer un onglet ou l
 
 ## Remplacer un composant
 
-Dans **Conception**, faire un clic droit sur un composant, choisir **Replace component type...**, puis sélectionner son remplaçant dans la bibliothèque. Seule la même famille de composants est proposée. Toutes les familles sont concernées, ainsi que les instruments clampés. Le segment conserve sa position et ses contraintes ; les cordages conservent aussi leurs longueurs et leurs instruments clampés compatibles. Un instrument clampé conserve son support et sa position de fixation. Le nouveau composant fournit ses propriétés physiques et son image. Une fixation incompatible est refusée. Appuyer sur **Échap** pour annuler ; le remplacement peut être annulé par **Undo**.
+Dans **Design**, faire un clic droit sur un composant, choisir **Replace component type...**, puis sélectionner son remplaçant dans la bibliothèque. Seule la même famille de composants est proposée. Toutes les familles sont concernées, ainsi que les instruments clampés. Le segment conserve sa position et ses contraintes ; les cordages conservent aussi leurs longueurs et leurs instruments clampés compatibles. Un instrument clampé conserve son support et sa position de fixation. Le nouveau composant fournit ses propriétés physiques et son image. Une fixation incompatible est refusée. Appuyer sur **Échap** pour annuler ; le remplacement peut être annulé par **Undo**.
 
 ## Dupliquer un mouillage ou réutiliser une portion de ligne
 
@@ -82,7 +84,7 @@ Le collage suit **Insert: Before / After**, ou insère dans la ligne vide. Un su
 
 Le collage refuse un deuxième cordage `ajustable` ou plusieurs `auto` dans un même intervalle. Couper et coller peuvent être annulés séparément dans les projets source et destination.
 
-Dans **Conception**, **Edit > Unlock instruments** libère toutes les profondeurs imposées des instruments, y compris ceux clampés, en conservant leurs attaches et ratios. **Edit > Unlock rope lengths** retire les verrous de longueur sans modifier les longueurs fixes ni les modes. Chaque action s’annule en une fois avec **Undo** ; les résultats deviennent périmés et doivent être recalculés. Les actions sont désactivées dans les plans simulés et lorsqu’aucun verrou concerné n’existe.
+Dans **Design**, **Edit > Unlock instruments** libère toutes les profondeurs imposées des instruments, y compris ceux clampés, en conservant leurs attaches et ratios. **Edit > Unlock rope lengths** retire les verrous de longueur sans modifier les longueurs fixes ni les modes. Chaque action s’annule en une fois avec **Undo** ; les résultats deviennent périmés et doivent être recalculés. Les actions sont désactivées dans les plans simulés et lorsqu’aucun verrou concerné n’existe.
 
 Lors de la copie ou de la coupe d’un composant **Anchors**, sa profondeur de déploiement source et ses métadonnées de contrôle de position sont omises ; la masse du lest et les caractéristiques de l’équipement sont conservées. Définir ou vérifier la position du lest dans le mouillage destinataire au lieu d’hériter de la contrainte de fond du mouillage source.
 
@@ -94,13 +96,13 @@ Lors de la copie ou de la coupe d’un composant **Anchors**, sa profondeur de d
 2. Sélectionner **No current** : le plan de gauche affiche les positions simulées de cette référence.
 3. Sélectionner **Current 1** : le plan affiche les positions calculées sous ce courant ; consulter ses tableaux et graphes.
 4. Utiliser **Set new environmental conditions**, à côté de **Undock results**, pour saisir ou charger un autre profil. Valider un profil modifié lance son calcul dans un nouvel onglet ; un profil inchangé ne crée pas de doublon.
-5. Revenir à **Conception** pour modifier le mouillage. Une modification de conception invalide les résultats et ferme les comparaisons de courant devenues obsolètes.
+5. Revenir à **Design** pour modifier le mouillage. Une modification de conception invalide les résultats et ferme les comparaisons de courant devenues obsolètes.
 
-Juste à droite de **Display**, dans un plan non modifiable, choisir **ΔZ (m)** **Length stretched (m)** ou **Length stretched (%)**. Les libellés conservent la longueur nominale et ajoutent la variation d’immersion absolue (**20.0 m / ΔZ: 1.4 m**), la longueur étirée (**20.0 m / LS: 20.8 m**) ou le pourcentage d’allongement (**20.0 m / LS: 4.0 %**). **LS** abrège **Length stretched** ; les deux valeurs d’allongement sont affichées séparément. Les valeurs utilisent une décimale ; les valeurs indisponibles sont omises. ΔZ mesure le déplacement vertical par rapport à la conception, combinant allongement et inclinaison, sans représenter l’allongement propre du cordage. Le tableau conserve son Δz signé. Les libellés de Conception restent inchangés.
+Juste à droite de **Display**, dans un plan non modifiable, choisir **ΔZ (m)** **Length stretched (m)** ou **Length stretched (%)**. Les libellés conservent la longueur nominale et ajoutent la variation d’immersion absolue (**20.0 m / ΔZ: 1.4 m**), la longueur étirée (**20.0 m / LS: 20.8 m**) ou le pourcentage d’allongement (**20.0 m / LS: 4.0 %**). **LS** abrège **Length stretched** ; les deux valeurs d’allongement sont affichées séparément. Les valeurs utilisent une décimale ; les valeurs indisponibles sont omises. ΔZ mesure le déplacement vertical par rapport à la conception, combinant allongement et inclinaison, sans représenter l’allongement propre du cordage. Le tableau conserve son Δz signé. Les libellés de Design restent inchangés.
 
 **Undock results** détache ensemble la référence et les résultats de la simulation dans une fenêtre séparée que l'on peut agrandir à souhait pour une expérience de lecture améliorée. La sélection d'un onglet dans cette fenêtre commande toujours l'affichage du plan correspondant. **Dock results** ou fermer la fenêtre réintègre l'ensemble dans la fenêtre principale. Passer à un autre mouillage réintègre les résultats détachés du précédent.
 
-Le passage entre **No current** et les onglets **Current** conserve la page de résultats et le graphique sélectionnés, y compris dans la fenêtre détachée, pour comparer directement les mêmes informations. Un clic droit ou un geste d’édition sur un composant simulé rappelle de revenir à **Conception**.
+Le passage entre **No current** et les onglets **Current** conserve la page de résultats et le graphique sélectionnés, y compris dans la fenêtre détachée, pour comparer directement les mêmes informations. Un clic droit ou un geste d’édition sur un composant simulé rappelle de revenir à **Design**.
 
 **Mooring Profile** suit la géométrie des tronçons du solveur. Les marqueurs des flotteurs et des instruments, y compris ceux clampés à l’intérieur d’un cordage, se trouvent sur ce tracé dans les graphiques et les rapports.
 
@@ -111,9 +113,9 @@ Dans **Mooring Profile**, le marqueur d’un flotteur ou d’un instrument de la
 - **Segments** distingue **Design depth** et **Simulated depth** à l'extrémité haute du segment, ou à l'attache d'un instrument clampé. Les deux utilisent la référence du projet et affichent deux décimales.
 - **Δz** mesure la variation d'immersion au même point : positif vers le bas, négatif vers le haut, quelle que soit la référence d'affichage. Même sans courant, l'allongement peut modifier l'immersion.
 - **Vertical distance from top** est une projection verticale cumulée, distincte de Δz.
-- Cliquer dans **Segments** ou **Breaking strength** retrouve le composant correspondant dans Conception. Survoler les courbes affiche les valeurs et met en évidence le segment associé ; **Current Profile** montre vitesse/profondeur sans sélectionner de segment.
+- Cliquer dans **Segments** ou **Breaking strength** retrouve le composant correspondant dans Design. Survoler les courbes affiche les valeurs et met en évidence le segment associé ; **Current Profile** montre vitesse/profondeur sans sélectionner de segment.
 - **Mooring Profile** permet de suivre les instruments, leurs profondeurs et Δz. **Static Tension**, **Launch Tension**, **Launch Speed** et **Segment Angle** complètent l'analyse ; **Summary** expose aussi la convergence et les masses de lest sélectionnées ou recommandées.
-- **Rupture recovery** compare la récupération après rupture d'un terminal, avec ou sans largage du lest, et identifie les équipements concernés et les déficits de flottabilité. Le choix du terminal est synchronisé avec Conception.
+- **Rupture recovery** compare la récupération après rupture d'un terminal, avec ou sans largage du lest, et identifie les équipements concernés et les déficits de flottabilité. Le choix du terminal est synchronisé avec Design.
 
 Lorsque les résultats sont périmés, cliquer sur **Run simulation** sous l'avertissement, dans n'importe quelle page de résultats, pour recalculer le mouillage courant avec ses conditions environnementales actuelles. Ce bouton déclenche la même action que la barre d'outils et le menu.
 
@@ -121,7 +123,7 @@ La traction de mise à l’eau et **Max structural anchor wet** tiennent compte 
 
 ## Affichage, rapports et préparation
 
-- **Display columns** : choisir **1 column** ou **2 columns** dans Conception ; le choix est conservé au redémarrage.
+- **Display columns** : choisir **1 column** ou **2 columns** dans Design ; le choix est conservé au redémarrage.
 - Menu contextuel : remplacer tout composant, y compris un instrument clampé, par un composant de la même famille de la librairie ; les positions, contraintes et fixations compatibles sont conservées.
 - Valider les champs texte avec **Entrée** ; **Apply changes** est actif quand des modifications restent à valider. Les infobulles expliquent les unités et les références ; le curseur d'attente accompagne les traitements.
 - **Report > Generate report** ouvre l'aperçu intégré, avec **Save PDF…** et **Print…**. Le rapport liste les profils de courant ouverts sous forme de tableaux profondeur/vitesse.
@@ -142,14 +144,14 @@ Les nouvelles configurations laissent l’auteur du projet vide ; le renseigner 
 
 À la fermeture, les anciens paramètres et journaux sont archivés dans Log/legacy-storage ; l’ancien dossier dupliqué est supprimé uniquement s’il est vide. Les fichiers inconnus et les bases de récupération sont conservés.
 
-Préversion de test RC12 : la sélection est réciproque entre Segments et Conception ou le plan simulé actif, sans changement d'onglet ; toute la ligne sélectionnée est en gras. Un clic droit sur un instrument ou un câble fixe éligible dans Conception donne accès à Lock/Unlock avec Undo/Redo ; les longueurs verrouillées conservent un cadenas avec une couleur de texte normale.
+Préversion de test RC12 : la sélection est réciproque entre Segments et Design ou le plan simulé actif, sans changement d'onglet ; toute la ligne sélectionnée est en gras. Un clic droit sur un instrument ou un câble fixe éligible dans Design donne accès à Lock/Unlock avec Undo/Redo ; les longueurs verrouillées conservent un cadenas avec une couleur de texte normale.
 
 ## RC14 : déplacer directement un composant
 
-Dans **Conception**, faire glisser un composant de la ligne principale par son image ou son nom, puis le déposer sur la ligne bleue d'insertion. Le curseur détermine la position, indépendamment de **After | Before**, qui reste utilisé pour les ajouts depuis la librairie. Maintenir le curseur près du bord supérieur ou inférieur pour faire défiler un long mouillage ; les deux colonnes acceptent les déplacements.
+Dans **Design**, faire glisser un composant de la ligne principale par son image ou son nom, puis le déposer sur la ligne bleue d'insertion. Le curseur détermine la position, indépendamment de **After | Before**, qui reste utilisé pour les ajouts depuis la librairie. Maintenir le curseur près du bord supérieur ou inférieur pour faire défiler un long mouillage ; les deux colonnes acceptent les déplacements.
 
 Un câble support se déplace avec ses instruments clampés. Leurs supports et immersions demandées sont conservés ; la confirmation habituelle apparaît si la géométrie change, et son annulation restaure la conception précédente. Ce geste ne détache pas un instrument clampé et ne change pas son support. Le composant déplacé reste sélectionné. **Undo/Redo** annule ou rétablit tout le déplacement en une opération ; les résultats deviennent périmés. Les plans simulés restent en lecture seule.
 
-**À venir après RC15.** Dans Conception, choisir un flotteur ou un instrument puis <b>Use as scientific target</b> pour utiliser la profondeur affichée comme objectif d’immersion, y compris dans un nouveau mouillage. Cette action conserve les longueurs des câbles et les positions des clamps. L’éditeur affiche ensuite <b>Keep scientific target</b> ; valider les modifications avant de choisir <b>Adjust rope lengths</b>.
+**À venir après RC15.** Dans Design, choisir un flotteur ou un instrument puis <b>Use as scientific target</b> pour utiliser la profondeur affichée comme objectif d’immersion, y compris dans un nouveau mouillage. Cette action conserve les longueurs des câbles et les positions des clamps. L’éditeur affiche ensuite <b>Keep scientific target</b> ; valider les modifications avant de choisir <b>Adjust rope lengths</b>.
 
-**À venir après RC15.** Glisser les onglets Conception, No current, Current et Preparation pour les réorganiser. Les résultats peuvent aussi être réorganisés dans la fenêtre détachée. Les nouveaux scénarios Current apparaissent avant Preparation. Seuls les scénarios Current supplémentaires ont un bouton de fermeture : Conception et No current sont des vues de base, et Preparation reste liée à la préparation enregistrée. L’ordre choisi est conservé lors du réancrage des résultats et de l’actualisation de Preparation ; il n’est pas enregistré pour la réouverture du projet.
+**À venir après RC15.** Glisser les onglets Design, No current, Current et Preparation pour les réorganiser. Les résultats peuvent aussi être réorganisés dans la fenêtre détachée. Les nouveaux scénarios Current apparaissent avant Preparation. Seuls les scénarios Current supplémentaires ont un bouton de fermeture : Design et No current sont des vues de base, et Preparation reste liée à la préparation enregistrée. L’ordre choisi est conservé lors du réancrage des résultats et de l’actualisation de Preparation ; il n’est pas enregistré pour la réouverture du projet.

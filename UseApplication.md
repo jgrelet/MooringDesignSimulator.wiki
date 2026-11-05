@@ -261,7 +261,7 @@ The dialog provides an immediate preview chart so the imported or edited profile
 
 ## Simulation
 
-**No current** shows the zero-current reference; **Current 1**, **Current 2**, etc. show compared profiles. Each tab selects its matching read-only simulated plan on the left, including when undocked. **Conception** returns to the editable design. **Set new environmental conditions** calculates a modified profile in a new tab; design changes invalidate comparisons. See the [comparison workflow](Interface#compare-no-current-and-several-current-profiles).
+**No current** shows the zero-current reference; **Current 1**, **Current 2**, etc. show compared profiles. Each tab selects its matching read-only simulated plan on the left, including when undocked. **Design** returns to the editable design. **Set new environmental conditions** calculates a modified profile in a new tab; design changes invalidate comparisons. See the [comparison workflow](Interface#compare-no-current-and-several-current-profiles).
 
 The summary currently includes:
 
@@ -299,7 +299,7 @@ Interactive chart hovers:
 - `Static Tension` and `Launch Tension` show component name, segment number, rope length when relevant, and the plotted values.
 - `Launch Speed` shows the component entering the water, segment number, immersed length, time, and speed; the corresponding segment is highlighted in the mooring design view until another chart point is hovered.
 - `Backup Profile` shows rupture metadata on hover and highlights the rupture segment in the mooring design view with the same persistence rule when the cursor leaves the curve.
-- Selecting a segment on the mooring canvas no longer forces a switch back to the Conception tab, so chart exploration stays on the Simulation tab.
+- Selecting a segment on the mooring canvas no longer forces a switch back to the Design tab, so chart exploration stays on the Simulation tab.
 
 ### Simulation results
 
@@ -309,7 +309,7 @@ In **Summary**, **Selected anchor dry** is the dry mass chosen for the design; *
 
 **Simulation max rope piece (m)** defaults to 50 m. Existing saved settings are preserved. Summary shows the actual value; hover over it for convergence guidance. Compare 50, 25 and 10 m until the depths and tensions of interest stabilize.
 
-**Segments** distinguishes nominal segment-start **Design depth** from **Simulated depth** after stretch and inclination, using the selected surface/bottom reference. For clamped instruments, these describe attachment positions. **Δz** gives immersion change at that same point (positive downward, negative upward), independently of the display reference. Click a cell or row number to focus the corresponding Conception segment.
+**Segments** distinguishes nominal segment-start **Design depth** from **Simulated depth** after stretch and inclination, using the selected surface/bottom reference. For clamped instruments, these describe attachment positions. **Δz** gives immersion change at that same point (positive downward, negative upward), independently of the display reference. Click a cell or row number to focus the corresponding Design segment.
 
 **Breaking strength** lists static and launch utilization for ropes and terminals: green below 100%, red at or above 100%, amber when not evaluable. These are percentages of breaking strength, not working load limits. Click a row to focus its segment; the PDF includes this table.
 
@@ -395,10 +395,10 @@ design length multiplied by the configured counter calibration factor, including
 No marking tail is added to this length. <b>Measured counter from top/bottom (m)</b> retain the calibrated marking positions;
 the configured tail still applies to marking positions.</p>
     <h3>Selection, locks and V1 export</h3>
-    <p>Click a segment in Conception or an active simulated plan to select and reveal its row in Segments.
+    <p>Click a segment in Design or an active simulated plan to select and reveal its row in Segments.
 Clicking a table row focuses the same component in the active plan, including clamped instruments and split cables,
 without changing tabs. The entire selected table row is bold; the previous row returns to normal text. Results remain read-only.</p>
-    <p>In Conception, right-click an instrument or an eligible fixed cable and choose <b>Lock 🔒</b> or <b>Unlock 🔓</b>.
+    <p>In Design, right-click an instrument or an eligible fixed cable and choose <b>Lock 🔒</b> or <b>Unlock 🔓</b>.
 These actions use the same depth/length rules as the component editor and support Undo/Redo.
 Automatic and adjustable cable lengths cannot be locked. Locked cables retain the padlock using the normal text colour.</p>
     <p>V1 export prefers exact library names, then unique matches ignoring case, whitespace, hyphens and underscores.
@@ -433,7 +433,7 @@ After validating the design and its static simulation, choose **Simulate > Adjus
 
 Trials and staged locks do not alter the project. **Cancel**, including calculation cancellation, changes nothing. In RC15, Apply adopts validated preparation as the editable working base, as described below.
 
-**RC15** — Apply adopts the validated cable lengths, clamp positions and staged rope locks in Conception as the new editable working base, preserving scientific targets and instrument depth constraints. The read-only Preparation tab retains the prepared lengths and calculated immersions under tension in its saved scenario. Double-click that tab to rename it. The comparison tables retain scientific targets, achieved immersions and residuals for the saved scenario. SQLite and JSON preserve the working design and preparation evidence. Undo/Redo restores the complete previous/next geometry, preparation and name in one step. Editing Conception retains the saved preparation but marks it as needing recalculation. Reopen Adjust rope lengths to replace it with a newly validated preparation.
+**RC15** — Apply adopts the validated cable lengths, clamp positions and staged rope locks in Design as the new editable working base, preserving scientific targets and instrument depth constraints. The read-only Preparation tab retains the prepared lengths and calculated immersions under tension in its saved scenario. Double-click that tab to rename it. The comparison tables retain scientific targets, achieved immersions and residuals for the saved scenario. SQLite and JSON preserve the working design and preparation evidence. Undo/Redo restores the complete previous/next geometry, preparation and name in one step. Editing Design retains the saved preparation but marks it as needing recalculation. Reopen Adjust rope lengths to replace it with a newly validated preparation.
 
 **RC15** — Editing a scientific immersion target keeps it valid and shows its new value beside a blue lock in the designer. Apply changes, then choose Adjust rope lengths to review a new preparation. Calculated positions remain separate from targets; cable lengths and clamp positions remain unchanged until a proposal is validated.
 
@@ -441,7 +441,7 @@ All instruments appear in the immersion table, including instruments without an 
 
 ![Preparation instrument table - five instruments plus the head reference; synthetic example, development after RC13](images/preparation-instruments-unreleased.png)
 
-Before Generate report or Deployment Sheet, choose Conception or a valid saved Preparation as the diagram source, then include or exclude rope elongation in the calculation. The static equilibrium is recalculated for this choice without changing either saved state. Conception uses the project current profile; Preparation uses its saved scenario. A valid saved Preparation is selected by default for export, with its current scenario shown in the source list; select Conception explicitly to export the current working design with the project current profile. Reopening Adjust rope lengths retains the saved current profile. During calculation, the correction counter appears only while adjusting lengths; validation displays the current solver operation. The PDF cover alone identifies the source, elongation choice and scenario; the A3 sheet repeats this information in its footer. A stale preparation remains visible but cannot be selected for export until recalculated. Report generation is available before running a separate simulation.
+Before Generate report or Deployment Sheet, choose Design or a valid saved Preparation as the diagram source, then include or exclude rope elongation in the calculation. The static equilibrium is recalculated for this choice without changing either saved state. Design uses the project current profile; Preparation uses its saved scenario. A valid saved Preparation is selected by default for export, with its current scenario shown in the source list; select Design explicitly to export the current working design with the project current profile. Reopening Adjust rope lengths retains the saved current profile. During calculation, the correction counter appears only while adjusting lengths; validation displays the current solver operation. The PDF cover alone identifies the source, elongation choice and scenario; the A3 sheet repeats this information in its footer. A stale preparation remains visible but cannot be selected for export until recalculated. Report generation is available before running a separate simulation.
 
 ![PDF source and elongation options - development after RC13](images/report-source-unreleased.png)
 
@@ -487,4 +487,4 @@ FC4 examples, development capture after RC12: simulated immersions in the report
 
 ![Deployment Sheet continuation page](images/deployment-continuation-unreleased.png)
 
-**RC15** — Validating a preparation recalculates **No current** and all open **Current** scenarios using the prepared cable lengths and clamp positions. Each Current tab retains its own current profile. Tables, charts and simulated plans use that same saved geometry; **Source** identifies it above the results. Conception adopts those prepared lengths and clamp positions as the new editable working base. Scientific targets and initial-length comparisons are retained. Adopted lengths are unstretched; elastic elongation is calculated only in simulation. Subsequent simulations use the valid Preparation; without one they use Conception. Design depth and Δz refer to the nominal geometry of the displayed source. Current-induced inclination can move instruments away from their scientific targets. If recalculation fails, outdated results are cleared while the saved preparation is retained.
+**RC15** — Validating a preparation recalculates **No current** and all open **Current** scenarios using the prepared cable lengths and clamp positions. Each Current tab retains its own current profile. Tables, charts and simulated plans use that same saved geometry; **Source** identifies it above the results. Design adopts those prepared lengths and clamp positions as the new editable working base. Scientific targets and initial-length comparisons are retained. Adopted lengths are unstretched; elastic elongation is calculated only in simulation. Subsequent simulations use the valid Preparation; without one they use Design. Design depth and Δz refer to the nominal geometry of the displayed source. Current-induced inclination can move instruments away from their scientific targets. If recalculation fails, outdated results are cleared while the saved preparation is retained.

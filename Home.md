@@ -1,12 +1,14 @@
 # Mooring Design Simulator v2 Wiki
 
+> **Upcoming after RC15:** The editable **Conception** tab is renamed **Design**, including return-to-editing commands and report source choices. **Design depth** in Segments remains the nominal start depth (or clamped attachment depth) captured from the selected geometry when simulation runs; **Simulated depth** includes stretch and current-induced inclination. A validated Preparation adopts its geometry into Design. Existing versioned screenshots may still show the former tab name.
+
 ## v2.1.0-RC15 documentation
 
 This wiki covers changes through **v2.1.0-RC15**. Start with the [interface guide](Interface), then see [Usage](UseApplication) and [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC15 is a test candidate; available archives are listed on [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
 
 ### A user interface for simultaneously designing and simulating one or more subsurface oceanographic moorings
 
-- **Rope preparation**: adopt validated cable lengths and clamp positions as the editable working Conception, preserve scientific immersion targets and initial-length comparisons, and recalculate every open current scenario with its own profile. Results identify their geometry source; Undo restores the full previous design.
+- **Rope preparation**: adopt validated cable lengths and clamp positions as the editable working Design, preserve scientific immersion targets and initial-length comparisons, and recalculate every open current scenario with its own profile. Results identify their geometry source; Undo restores the full previous design.
 - **Excel libraries**: load XLS or XLSX sources with the same V2 validation and separate caches.
 - **Explicit constraints**: impose or free each position, protect prepared lengths and apply proposed corrections. Padlocks identify constraints; a dedicated colour still distinguishes the `ajustable` cable.
 - **Several open moorings**: independent tabs, reordering, renaming and session restoration; each mooring keeps its own settings and history.

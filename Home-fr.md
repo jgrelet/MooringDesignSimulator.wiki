@@ -1,12 +1,14 @@
 # Mooring Design Simulator v2 — Wiki
 
+> **À venir après RC15 :** L’onglet modifiable **Conception** devient **Design**, ainsi que les commandes de retour à l’édition et les choix de source des rapports. **Design depth** dans Segments reste la profondeur nominale de début de segment (ou de fixation d’un instrument clampé), capturée dans la géométrie choisie au lancement du calcul ; **Simulated depth** inclut l’allongement et l’inclinaison sous courant. Une Preparation validée est adoptée dans Design. Les captures de versions antérieures peuvent encore montrer l’ancien nom.
+
 ## Documentation v2.1.0-RC15
 
 Le wiki couvre les évolutions jusqu'à **v2.1.0-RC15**. Commencer par le [guide de l'interface](Interface-fr), puis consulter [Utilisation](UseApplication-fr) et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC15 est une préversion de test ; les archives disponibles sont listées sur [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
 
 ### Une interface utilisateur pour concevoir et simuler simultanément un ou plusieurs mouillages océanographiques de subsurface
 
-- **Préparation des câbles** : adopter les longueurs de câbles et positions de clamps validées comme Conception de travail modifiable, conserver les objectifs scientifiques et les comparaisons aux longueurs initiales, puis recalculer chaque scénario ouvert avec son profil de courant. Les résultats indiquent leur origine ; Annuler restaure toute la conception précédente.
+- **Préparation des câbles** : adopter les longueurs de câbles et positions de clamps validées comme nouvel état modifiable dans Design, conserver les objectifs scientifiques et les comparaisons aux longueurs initiales, puis recalculer chaque scénario ouvert avec son profil de courant. Les résultats indiquent leur origine ; Annuler restaure toute la conception précédente.
 - **Librairies Excel** : ouvrir une source XLS ou XLSX avec les mêmes validations V2 et des caches distincts.
 - **Contraintes explicites** : imposer ou libérer chaque position, protéger les longueurs préparées, appliquer une correction proposée. Les cadenas indiquent les contraintes ; la couleur spécifique reste réservée au câble `ajustable`.
 - **Plusieurs mouillages ouverts** : onglets indépendants, réorganisation, renommage et restauration de la session ; chaque mouillage conserve ses paramètres et son historique.
