@@ -1,5 +1,7 @@
 # Interface guide
 
+> **Upcoming after RC15:** In **Adjust rope lengths**, a selected cable reaching the numerical minimum while targets remain outside tolerance is highlighted as **Minimum reached**, scrolled into view and selected in Design. The diagnostic names the limiting cable and the next cable that would be selected after checking **Locked** for it. Change the staged locks and recalculate; no changes reach the project before **Apply**. A numerical lower bound is not a validated chain or sling length. The target table retains individual residuals; the message summarizes them.
+
 > **Upcoming after RC15:** The editable **Conception** tab is renamed **Design**, including return-to-editing commands and report source choices. **Design depth** in Segments remains the nominal start depth (or clamped attachment depth) captured from the selected geometry when simulation runs; **Simulated depth** includes stretch and current-induced inclination. A validated Preparation adopts its geometry into Design. Existing versioned screenshots may still show the former tab name.
 
 > **Upcoming after RC15:** Component tooltips omit dry mass except for anchors, whose dry mass is used to derive submerged weight. Submerged masses remain available for simulation.

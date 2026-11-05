@@ -1,5 +1,7 @@
 # Guide de l'interface
 
+> **À venir après RC15 :** Dans **Adjust rope lengths**, un câble sélectionné arrivé à la borne numérique minimale sans respecter les cibles est signalé par **Minimum reached**, révélé par défilement et sélectionné dans Design. Le diagnostic nomme le câble bloquant et le suivant qui serait sélectionné en cochant **Locked** pour celui-ci. Modifier les verrous proposés et recalculer ; le projet ne change qu’après **Apply**. Une borne numérique n’est pas une longueur de chaîne ou d’élingue validée. Les écarts individuels restent dans la table et le message les résume.
+
 > **À venir après RC15 :** L’onglet modifiable **Conception** devient **Design**, ainsi que les commandes de retour à l’édition et les choix de source des rapports. **Design depth** dans Segments reste la profondeur nominale de début de segment (ou de fixation d’un instrument clampé), capturée dans la géométrie choisie au lancement du calcul ; **Simulated depth** inclut l’allongement et l’inclinaison sous courant. Une Preparation validée est adoptée dans Design. Les captures de versions antérieures peuvent encore montrer l’ancien nom.
 
 > **À venir après RC15 :** Les info-bulles des composants n’affichent pas de masse sèche, sauf pour les lests dont la masse sèche sert à calculer le poids immergé. Les masses immergées restent disponibles pour la simulation.
