@@ -1,5 +1,7 @@
 # Interface guide
 
+> **Upcoming after RC15:** Instrument tooltips omit dry mass. Explicit submerged masses remain available to the solver; dry mass is not estimated from approximate instrument dimensions.
+
 > **Upcoming after RC15:** Clamped instruments always show their numbered names, including free attachments. After a structural edit, attached instruments are numbered immediately after their support, preserving main-line order. Attachment positions and cable lengths are unchanged.
 
 > **RC14:** The simulation toolbar icon shows a mooring with a green launch arrow. The cable-and-ruler **Adjust rope lengths** shortcut sits immediately after it, before **Deployment Sheet** and **Generate report**. It opens the same assistant as **Simulate > Adjust rope lengths…**.

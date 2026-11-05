@@ -1,5 +1,7 @@
 # Guide de l'interface
 
+> **À venir après RC15 :** Les info-bulles des instruments n’affichent pas de masse sèche. Les masses immergées restent disponibles pour le solveur ; aucune masse sèche n’est estimée à partir des dimensions approximatives des instruments.
+
 > **À venir après RC15 :** Les instruments clampés affichent toujours leur libellé numéroté, même sans profondeur imposée. Après une modification de structure, ils sont numérotés juste après leur support, sans changer l’ordre de la ligne principale, les positions de clampage ni les longueurs des câbles.
 
 > **RC14 :** L’icône de simulation représente un mouillage avec une flèche verte de lancement. Le raccourci câble et règle **Adjust rope lengths** se trouve juste après, avant **Deployment Sheet** et **Generate report**. Il ouvre le même assistant que **Simulate > Adjust rope lengths…**.
