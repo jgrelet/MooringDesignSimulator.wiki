@@ -129,6 +129,8 @@ La traction de mise à l’eau et **Max structural anchor wet** tiennent compte 
 
 ## Affichage, rapports et préparation
 
+**À venir (Unreleased) :** Passer entre Design, No current, Current et Preparation rétablit le segment courant dans le dessin et la ligne correspondante du tableau, y compris pour les instruments clampés et les résultats détachés. Revenir à Design fait défiler la vue jusqu’au segment sélectionné sans supprimer une sélection multiple.
+
 - **Display columns** : choisir **1 column** ou **2 columns** dans Design ; le choix est conservé au redémarrage.
 
 **À venir (Unreleased) :** Le dernier choix Display est partagé entre les vues Design, No current, Current et Preparation du mouillage en cours, y compris les résultats détachés, et reste conservé après recalcul. Les autres mouillages ouverts gardent leur propre mode d’affichage.
