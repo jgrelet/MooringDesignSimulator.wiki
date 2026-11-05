@@ -118,7 +118,7 @@ The recommended anchor calculation uses the vertical load and the **magnitude** 
 
 ## RC14: counter calibration by cable type
 
-**Upcoming (Unreleased):** Changing Default applies its correction to every profile. Editing an individual profile resets Default to 0% and clears the other named corrections: enter each one explicitly, including 0%, before OK becomes available. New profiles inherit Default in global mode, or require a value in individual mode. Enter commits the field without closing the dialog. After Add profile, name it and choose it beside the exact cable reference in Cable assignments; the Excel library is unchanged.
+**RC16:** Changing Default applies its correction to every profile. Editing an individual profile resets Default to 0% and clears the other named corrections: enter each one explicitly, including 0%, before OK becomes available. New profiles inherit Default in global mode, or require a value in individual mode. Enter commits the field without closing the dialog. After Add profile, name it and choose it beside the exact cable reference in Cable assignments; the Excel library is unchanged.
 
 Open **Configuration > Rope counter calibration…**, or **Edit measurement profiles…** in global configuration. The **Measurement profiles** tab provides **Parafil Kevlar**, **Rilsan-coated steel**, **Nylon** and **Dyneema**, plus **Default (unassigned)**. Add and rename profiles to accommodate other materials or measurement conditions; measure the coefficient with the actual cable and counter wheel. These are measurement profiles, not mechanical material properties.
 

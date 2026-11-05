@@ -111,7 +111,7 @@ Le calcul du lest recommandé utilise la charge verticale et l’**amplitude** d
 
 ## RC14 : étalonnage du compteur par type de câble
 
-**À venir (Unreleased) :** Modifier Default applique sa correction à tous les profils. Modifier un profil particulier remet Default à 0 % et efface les autres corrections : renseigner chacune explicitement, y compris 0 %, pour activer OK. Un nouveau profil reprend Default en mode global, ou attend une valeur en mode individuel. Entrée valide le champ sans fermer la boîte. Après Add profile, nommer le profil et le sélectionner en face de la référence exacte du câble dans Cable assignments ; le fichier Excel de la librairie reste inchangé.
+**RC16 :** Modifier Default applique sa correction à tous les profils. Modifier un profil particulier remet Default à 0 % et efface les autres corrections : renseigner chacune explicitement, y compris 0 %, pour activer OK. Un nouveau profil reprend Default en mode global, ou attend une valeur en mode individuel. Entrée valide le champ sans fermer la boîte. Après Add profile, nommer le profil et le sélectionner en face de la référence exacte du câble dans Cable assignments ; le fichier Excel de la librairie reste inchangé.
 
 Ouvrir **Configuration > Rope counter calibration…**, ou **Edit measurement profiles…** dans la configuration globale. L'onglet **Measurement profiles** propose **Parafil Kevlar**, **Rilsan-coated steel** (acier enduit de Rilsan), **Nylon** et **Dyneema**, ainsi que **Default (unassigned)**. Ajouter et renommer les profils pour d'autres matériaux ou conditions de mesure ; mesurer le coefficient avec le câble et la poulie compteuse utilisés. Ce sont des profils de mesure, pas des propriétés mécaniques.
 

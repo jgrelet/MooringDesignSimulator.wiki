@@ -2,11 +2,11 @@
 
 Mooring Design Simulator originated from the work of Arnaud Le Fur, then an engineering student, during a 2014 internship at Ifremer’s LOPS laboratory entitled “Développement et validation d’un logiciel de simulation de ligne de mouillage” (“Development and validation of software for simulating mooring lines”). The aim was to replace two MATLAB programs used by the oceanographic community: Runmoor and Mooring Design and Dynamics (MDD). With the original Python 2 and Qt4 version no longer maintainable and subject to certain limitations, we have resumed its development using Python 3.14 and PySide6.
 
-> **Upcoming after RC15:** The editable **Conception** tab is renamed **Design**, including return-to-editing commands and report source choices. **Design depth** in Segments remains the nominal start depth (or clamped attachment depth) captured from the selected geometry when simulation runs; **Simulated depth** includes stretch and current-induced inclination. A validated Preparation adopts its geometry into Design. Existing versioned screenshots may still show the former tab name.
+> **RC16:** The editable **Conception** tab is renamed **Design**, including return-to-editing commands and report source choices. **Design depth** in Segments remains the nominal start depth (or clamped attachment depth) captured from the selected geometry when simulation runs; **Simulated depth** includes stretch and current-induced inclination. A validated Preparation adopts its geometry into Design. Existing versioned screenshots may still show the former tab name.
 
-## v2.1.0-RC15 documentation
+## v2.1.0-RC16 documentation
 
-This wiki covers changes through **v2.1.0-RC15**. Start with the [interface guide](Interface), then see [Usage](UseApplication) and [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC15 is a test candidate; available archives are listed on [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
+This wiki covers changes through **v2.1.0-RC16**. Start with the [interface guide](Interface), then see [Usage](UseApplication) and [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). RC16 is a test candidate; available archives are listed on [GitHub Releases](https://github.com/jgrelet/MooringDesignSimulator/releases).
 
 ### A user interface for simultaneously designing and simulating one or more subsurface oceanographic moorings
 
