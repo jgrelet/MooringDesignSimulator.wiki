@@ -131,6 +131,8 @@ Launch traction and **Max structural anchor wet** account for buoyancy adding to
 
 **Upcoming (Unreleased):** Switching between Design, No current, Current and Preparation restores the current segment in the diagram and the matching table row, including clamped instruments and detached results. Returning to Design scrolls the selected segment into view without discarding a multiple selection.
 
+**Upcoming (Unreleased):** The last zoom chosen with the slider or numeric field is shared by Design, No current, Current and Preparation views of the current mooring. Recalculated plans and detached results retain that zoom; other open moorings keep their own zoom.
+
 - **Display columns**: choose **1 column** or **2 columns** in Design; the choice persists across restarts.
 
 **Upcoming (Unreleased):** The last Display choice is shared by Design, No current, Current and Preparation views of the current mooring, including detached results, and survives recalculation. Other open moorings keep their own displayed mode.
