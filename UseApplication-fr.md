@@ -74,6 +74,8 @@ La coupe et le collage peuvent être annulés séparément dans leurs onglets re
 
 Dans le tableau **Segments** de simulation, **Static length**, **Design depth** et **Simulated depth** affichent deux décimales en mètres pour distinguer les petits éléments de liaison, comme les manilles.
 
+**À venir (Unreleased) :** Static length affiche uniquement la longueur nominale actuelle. Les comparaisons avec les longueurs initiales restent dans les tableaux dédiés à Preparation.
+
 Les onglets des mouillages enregistrés affichent le nom du fichier sans son extension de projet. L’infobulle indique le chemin complet et le nom interne du projet, qui peut différer après duplication ou Save As. Les onglets non enregistrés affichent le nom du projet. **Open mooring** et Save partagent le dernier répertoire de projet choisi entre les onglets et les redémarrages ; annuler la boîte de dialogue conserve le répertoire précédent. La copie d’un mouillage enregistré reprend le nom de son onglet, même si son nom interne diffère. La sauvegarde respecte la confirmation de remplacement d’un fichier existant. Si la correction de l’extension désigne un autre fichier existant, une confirmation indique cette destination finale avant son remplacement. Les fichiers ouverts dans un autre onglet restent protégés.
 
 La sauvegarde ajoute une seule extension `.mooring.sqlite3` ; saisir le nom du mouillage suffit. Les extensions répétées sont corrigées. À sa première sauvegarde, une copie prend le nom du fichier choisi comme nom de projet, sauf si elle a été explicitement renommée avec **Define project**. Son onglet est renommé immédiatement. Les chemins de session et de fichiers récents retrouvent les fichiers dont l’extension répétée a été corrigée.

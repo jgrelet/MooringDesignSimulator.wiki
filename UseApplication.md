@@ -76,6 +76,8 @@ Cut and paste can be undone separately in their respective mooring tabs. Closing
 
 In the simulation **Segments** table, **Static length**, **Design depth** and **Simulated depth** display two decimal places in metres to distinguish short connectors such as shackles.
 
+**Upcoming (Unreleased):** Static length shows only the current nominal length. Initial-length comparisons remain in the dedicated Preparation tables.
+
 Saved mooring tabs display the filename without its project extension. The tooltip shows the full path and internal project name, which can differ after duplication or Save As. Unsaved tabs display the project name. **Open mooring** and Save share the last selected project directory across tabs and application restarts; cancelling the dialog keeps the previous directory. Duplicating a saved mooring uses its tab name for the copy, even if its internal project name differs. Saving over an existing file honors the overwrite confirmation. If correcting the extension selects a different existing file, a confirmation names that final destination before replacing it. Files open in another tab remain protected.
 
 Save adds a single `.mooring.sqlite3` extension; entering just the mooring name is sufficient. Repeated extensions are corrected. On its first save, a duplicate takes the chosen filename as its project name unless explicitly renamed using **Define project**. Its tab is renamed immediately. Session and recent-file paths still find files whose repeated extensions have been corrected.
