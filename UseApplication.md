@@ -74,6 +74,8 @@ Copied groups preserve fixed lengths, locks, adjustment roles, constraint choice
 
 Cut and paste can be undone separately in their respective mooring tabs. Closing a tab, or the application, asks to save each unsaved mooring; cancelling keeps it open. Save each mooring in its own file. Drag the tabs to reorganize their order. On the next launch, all open moorings are restored in that order and the previously active tab is selected. Discarded edits are not restored; saved projects reopen from their last explicit save. Missing or unreadable files are reported without preventing the other moorings from reopening. Simulations must be run again after reopening.
 
+**Upcoming (Unreleased):** The close confirmation identifies the mooring using its tab name (for example FC1). A saved filename is shown without its project extension; a new mooring uses its project name or Untitled.
+
 In the simulation **Segments** table, **Static length**, **Design depth** and **Simulated depth** display two decimal places in metres to distinguish short connectors such as shackles.
 
 **Upcoming (Unreleased):** Static length shows only the current nominal length. Initial-length comparisons remain in the dedicated Preparation tables.

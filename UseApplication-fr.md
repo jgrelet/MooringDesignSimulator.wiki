@@ -72,6 +72,8 @@ Les groupes copiés conservent les longueurs fixes, les verrouillages, les rôle
 
 La coupe et le collage peuvent être annulés séparément dans leurs onglets respectifs. Fermer un onglet ou l’application propose de sauvegarder chaque mouillage non enregistré ; annuler le garde ouvert. Enregistrer chaque mouillage dans son propre fichier. Faire glisser les onglets pour réorganiser leur ordre. Au prochain lancement, tous les mouillages ouverts sont restaurés dans cet ordre et l’onglet précédemment actif est sélectionné. Les modifications abandonnées ne sont pas restaurées ; les projets enregistrés sont rouverts depuis leur dernière sauvegarde explicite. Les fichiers introuvables ou illisibles sont signalés sans empêcher la réouverture des autres mouillages. Les simulations doivent être relancées après réouverture.
 
+**À venir (Unreleased) :** La confirmation de fermeture identifie le mouillage avec le nom de son onglet (par exemple FC1). Un fichier enregistré est nommé sans son extension de projet ; un nouveau mouillage utilise son nom ou Untitled.
+
 Dans le tableau **Segments** de simulation, **Static length**, **Design depth** et **Simulated depth** affichent deux décimales en mètres pour distinguer les petits éléments de liaison, comme les manilles.
 
 **À venir (Unreleased) :** Static length affiche uniquement la longueur nominale actuelle. Les comparaisons avec les longueurs initiales restent dans les tableaux dédiés à Preparation.
