@@ -1,6 +1,6 @@
 # Guide de l'interface
 
-> **À venir après RC15 :** Les info-bulles des instruments n’affichent pas de masse sèche. Les masses immergées restent disponibles pour le solveur ; aucune masse sèche n’est estimée à partir des dimensions approximatives des instruments.
+> **À venir après RC15 :** Les info-bulles des composants n’affichent pas de masse sèche, sauf pour les lests dont la masse sèche sert à calculer le poids immergé. Les masses immergées restent disponibles pour la simulation.
 
 > **À venir après RC15 :** Les instruments clampés affichent toujours leur libellé numéroté, même sans profondeur imposée. Après une modification de structure, ils sont numérotés juste après leur support, sans changer l’ordre de la ligne principale, les positions de clampage ni les longueurs des câbles.
 
