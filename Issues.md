@@ -25,7 +25,7 @@
 ## Physical limitations
 
 - The model is static and planar, with elastic elongation and signed horizontal current on a fixed axis. Profiles reversing with depth are supported; under symmetric conditions, reversing current mirrors horizontal geometry while preserving depths and tensions.
-- Independent geographical $u(z)$ and $v(z)$ components, 3D geometry and full time-domain dynamics are not supported. Imported speed magnitudes alone do not define a geographical bearing.
+- Independent geographical $`u(z)`$ and $`v(z)`$ components, 3D geometry and full time-domain dynamics are not supported. Imported speed magnitudes alone do not define a geographical bearing.
 - Launch/recovery estimates and anchor recommendations do not replace a dynamic or seabed-holding study: sliding, overturning and sediment holding capacity are not calculated.
 
 ## Imports and component library

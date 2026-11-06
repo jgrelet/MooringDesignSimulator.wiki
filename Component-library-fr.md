@@ -79,10 +79,10 @@ ou service fournisseur (LPO, LOPS, IRD, …).
 
 | Grandeur | Symbole | Valeur dans l'application |
 |---|---|---|
-| Densité eau de mer | $\rho_e$ | 1025 kg/m³ |
-| Gravité | $g$ | 9,81 m/s² |
-| Acier | $\rho_a$ | 7850 kg/m³ |
-| Béton | $\rho_b$ | 2400 kg/m³ |
+| Densité eau de mer | $`\rho_e`$ | 1025 kg/m³ |
+| Gravité | $`g`$ | 9,81 m/s² |
+| Acier | $`\rho_a`$ | 7850 kg/m³ |
+| Béton | $`\rho_b`$ | 2400 kg/m³ |
 
 Définies dans `physical_constants.py`.
 
@@ -117,34 +117,34 @@ est la suivante :
 
 | Géométrie | Formule recommandée | Exemple Ø 1 m × L 1 m |
 |---|---|---|
-| **Cylindre vertical** (lests, flotteurs compacts, instruments cylindriques) | Section circulaire $A = \dfrac{\pi D^2}{4}$ | **0,785 m²** (≈ $\pi/4$) |
-| **Câble cylindrique** (par mètre linéaire) | $A \approx D \times 1\,\text{m}$ (aire latérale par mètre) | Ø 8,5 mm → **0,0085 m²** |
+| **Cylindre vertical** (lests, flotteurs compacts, instruments cylindriques) | Section circulaire $`A = \dfrac{\pi D^2}{4}`$ | **0,785 m²** (≈ $`\pi/4`$) |
+| **Câble cylindrique** (par mètre linéaire) | $`A \approx D \times 1\,\text{m}`$ (aire latérale par mètre) | Ø 8,5 mm → **0,0085 m²** |
 | **Corps compact** (instrument boîtier, terminal) | Surface frontale réelle ou section équivalente | mesure ou estimation |
 
-**Ne pas confondre** avec l'aire latérale $D \times L$ d'un cylindre vertical
+**Ne pas confondre** avec l'aire latérale $`D \times L`$ d'un cylindre vertical
 soumis à un courant horizontal (ex. 1,0 m² pour Ø 1 m × L 1 m). Utiliser 1,0 m²
 à la place de 0,785 m² **fausserait le volume déduit** pour les lests, car
 l'application calcule :
 
-$$
+```math
 V = L \times A_{\text{proj}}
-$$
+```
 
 (voir `mass_conversion.py`).
 
 ### 1.6 Traînée hydrodynamique
 
-Le repère utilise un axe horizontal $x$ et un axe $y$ positif vers le bas. L’angle $\alpha$ est mesuré depuis la verticale descendante ; la tangente est $(\sin\alpha,\cos\alpha)$ et la normale $(\cos\alpha,-\sin\alpha)$. Les composantes de traînée sont des forces en N ; $A$ est la surface projetée du tronçon et $\rho$ la masse volumique de l’eau.
+Le repère utilise un axe horizontal $`x`$ et un axe $`y`$ positif vers le bas. L’angle $`\alpha`$ est mesuré depuis la verticale descendante ; la tangente est $`(\sin\alpha,\cos\alpha)`$ et la normale $`(\cos\alpha,-\sin\alpha)`$. Les composantes de traînée sont des forces en N ; $`A`$ est la surface projetée du tronçon et $`\rho`$ la masse volumique de l’eau.
 
-$$
+```math
 \begin{aligned}
 u_n &= u\cos\alpha, & u_t &= u\sin\alpha, \\
 D_n &= \frac{1}{2}\rho C_n A\,u_n\lvert u_n\rvert, &
 D_t &= \frac{1}{2}\rho C_t A\,u_t\lvert u_t\rvert.
 \end{aligned}
-$$
+```
 
-Les coefficients $C_n$ et $C_t$ sont ceux de la librairie. Le courant $u$ est signé, en m/s, et $\alpha$ est l’inclinaison depuis la verticale descendante. Le facteur vitesse × valeur absolue conserve le sens de chaque projection. Voir le repère et les récurrences dans [Évolutions V1→V2](Evolutions-fr#équilibre-statique-sous-courant).
+Les coefficients $`C_n`$ et $`C_t`$ sont ceux de la librairie. Le courant $`u`$ est signé, en m/s, et $`\alpha`$ est l’inclinaison depuis la verticale descendante. Le facteur vitesse × valeur absolue conserve le sens de chaque projection. Voir le repère et les récurrences dans [Évolutions V1→V2](Evolutions-fr#équilibre-statique-sous-courant).
 
 ### 1.7 Colonnes d'interface
 
@@ -169,8 +169,8 @@ Eléments de liaison entre les câbles, cordages, élingues, instruments (manill
 | `Mass (kg, Wet)` | kg | masse immergée (**valeur positive**, mesurée au bassin ou au peson) |
 | `Length (m)` | m | longueur du composant le long de la ligne |
 | `Projected area (m²)` | m² | section frontale ou aire équivalente pour la traînée |
-| `Normal drag coeff` | — | $C_n$ (typ. 1,0–1,3) |
-| `Tangential drag coeff` | — | $C_t$ (typ. 0,1–1,0) |
+| `Normal drag coeff` | — | $`C_n`$ (typ. 1,0–1,3) |
+| `Tangential drag coeff` | — | $`C_t`$ (typ. 0,1–1,0) |
 | `Breaking strength (kg)` | kg | résistance mécanique si pertinente |
 
 ---
@@ -183,7 +183,7 @@ Flotteurs et éléments à flottabilité positive.
 |---|---|---|
 | `Buoyancy (kg)` | kg | flottabilité nette (**valeur positive**) |
 | `Length (m)` | m | dimension axiale |
-| `Projected area (m²)` | m² | section $\pi D^2/4$ si cylindrique, sinon mesure |
+| `Projected area (m²)` | m² | section $`\pi D^2/4`$ si cylindrique, sinon mesure |
 | `Diameter (m)` | m | diamètre externe (utilisé à l'affichage et comme secours géométrique) |
 | Coefficients de traînée | — | idem §1.6 |
 
@@ -197,15 +197,15 @@ Cordages, câbles, chaînes, élingues modélisées comme segments extensibles.
 |---|---|---|
 | `Mass (Wet, kg per meter)` | kg/m | masse immergée **par mètre linéaire** (**valeur positive**, mesure ou fiche fournisseur) |
 | `Diameter (m)` | m | diamètre nominal |
-| `Projected area (m²)` | m² | **par mètre** : $A \approx D \times 1\,\text{m}$ pour une ame cylindrique |
-| `Normal drag coeff` | — | $C_n$ |
-| `Tangential drag coeff` | — | $C_t$ |
+| `Projected area (m²)` | m² | **par mètre** : $`A \approx D \times 1\,\text{m}`$ pour une ame cylindrique |
+| `Normal drag coeff` | — | $`C_n`$ |
+| `Tangential drag coeff` | — | $`C_t`$ |
 | `Polynomial coeff for stretch` (3 colonnes) | — | coefficients du polynôme d'allongement (voir §4.1) |
 | `Breaking strength (kg)` | kg | charge de rupture pour le calcul d'allongement |
 
 ### 4.1 Allongement des cordages
 
-$$
+```math
 \begin{aligned}
 r &= \frac{100\,T}{g\,F_r}, \\
 \varepsilon &= \frac{a_1r^2+a_2r+a_3}{100}, \\
@@ -213,9 +213,9 @@ r &= \frac{100\,T}{g\,F_r}, \\
 L_{\mathrm{s}} &= L\,(1+\varepsilon)
                = L\left(1+\frac{\varepsilon_{\%}}{100}\right).
 \end{aligned}
-$$
+```
 
-Ici, $T$ est la tension en N, $F_r$ la valeur **Breaking strength (kg)** de la librairie et $g=9.81\,\mathrm{m\,s^{-2}}$. Le produit $gF_r$ convertit cette charge de rupture en N ; $r$ est son taux de sollicitation en pourcentage. Les coefficients $a_1$, $a_2$, $a_3$ correspondent à `poly_1`, `poly_2`, `poly_3`. $\varepsilon$ est la fraction d’allongement, $\varepsilon_{\%}$ sa valeur en pourcentage et $L_{\mathrm{s}}$ la longueur étirée en m.
+Ici, $`T`$ est la tension en N, $`F_r`$ la valeur **Breaking strength (kg)** de la librairie et $`g=9.81\,\mathrm{m\,s^{-2}}`$. Le produit $`gF_r`$ convertit cette charge de rupture en N ; $`r`$ est son taux de sollicitation en pourcentage. Les coefficients $`a_1`$, $`a_2`$, $`a_3`$ correspondent à `poly_1`, `poly_2`, `poly_3`. $`\varepsilon`$ est la fraction d’allongement, $`\varepsilon_{\%}`$ sa valeur en pourcentage et $`L_{\mathrm{s}}`$ la longueur étirée en m.
 
 ---
 
@@ -265,32 +265,32 @@ Lests, roues de train, acier moulé, chaînes, béton.
 | `Density (kg/m³)` | kg/m³ | densité du matériau pour la conversion immergée (7850 acier, 2400 béton) |
 | `Length (m)` | m | hauteur / longueur axiale du lest |
 | `Diameter (m)` | m | diamètre externe |
-| `Projected area (m²)` | m² | **section circulaire** $A = \pi D^2 / 4$ (pas $D \times L$) |
+| `Projected area (m²)` | m² | **section circulaire** $`A = \pi D^2 / 4`$ (pas $`D \times L`$) |
 | Coefficients de traînée | — | idem §1.6 |
 
 ### 7.1 Conversion masse sèche → masse immergée
 
-**Avec volume explicite ou déduit** ($V = L \times A_{\text{proj}}$ ou
-$V = \pi D^2 L / 4$) :
+**Avec volume explicite ou déduit** ($`V = L \times A_{\text{proj}}`$ ou
+$`V = \pi D^2 L / 4`$) :
 
-$$
+```math
 W_{\text{apparent}} = m_{\text{sec}} - \rho_e \, V
-$$
+```
 
-**Avec densité matériau** $\rho_m$ (si le volume n'est pas fiable) :
+**Avec densité matériau** $`\rho_m`$ (si le volume n'est pas fiable) :
 
-$$
+```math
 W_{\text{apparent}} = m_{\text{sec}} \left(1 - \frac{\rho_e}{\rho_m}\right)
-$$
+```
 
 ### 7.2 Exemple : cylindre béton Ø 1 m × 1 m
 
 | Grandeur | Calcul | Valeur |
 |---|---|---|
-| Volume | $V = \pi D^2 L / 4$ | 0,785 m³ |
-| Masse sèche | $m = \rho_b \times V$ | **1885 kg** |
-| Masse immergée | $1885 \times (1 - 1025/2400)$ | **≈ 1080 kg** |
-| Projected area | $\pi D^2 / 4$ | **0,785 m²** (0,786 acceptable) |
+| Volume | $`V = \pi D^2 L / 4`$ | 0,785 m³ |
+| Masse sèche | $`m = \rho_b \times V`$ | **1885 kg** |
+| Masse immergée | $`1885 \times (1 - 1025/2400)`$ | **≈ 1080 kg** |
+| Projected area | $`\pi D^2 / 4`$ | **0,785 m²** (0,786 acceptable) |
 
 ### 7.3 Exemple : roues de train en acier (Rain train)
 
@@ -305,9 +305,9 @@ $$
 1. **Nom unique** par feuille, cohérent avec les projets existants.
 2. **Projected area** : vérifier la convention (§1.5) — ne pas mélanger section
    circulaire et aire latérale.
-3. **Ancres** : contrôler $m_{\text{sec}}$, $\rho_m$ et $A_{\text{proj}}$ avec
+3. **Ancres** : contrôler $`m_{\text{sec}}`$, $`\rho_m`$ et $`A_{\text{proj}}`$ avec
    la formule de masse immergée.
-4. **Câbles** : $A \approx D$ par mètre ; masse linéaire cohérente avec le
+4. **Câbles** : $`A \approx D`$ par mètre ; masse linéaire cohérente avec le
    diamètre et le matériau.
 5. **Images** : fichier BMP présent sous `library/Pictures/…`.
 6. **Rechargement** : `Reload current library`, puis contrôler infobulles et une

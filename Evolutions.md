@@ -43,34 +43,48 @@ The solver in `simulation_solver.py` combines static equilibrium, rope discretis
 
 ### Static equilibrium under current
 
-Each segment carries an inclination angle $\alpha$, resolved iteratively from the head of the line toward the anchor.
+Each segment carries an inclination angle $`\alpha`$, resolved iteratively from the head of the line toward the anchor.
 
-The signed horizontal current $u$ is projected onto the segment normal and tangent:
+The signed horizontal current $`u`$ is projected onto the segment normal and tangent:
 
-The frame uses horizontal $x$ and downward-positive $y$. Inclination $\alpha$ is measured from the downward vertical; the tangent is $(\sin\alpha,\cos\alpha)$ and the normal is $(\cos\alpha,-\sin\alpha)$. Drag components are forces in N; $A$ is the calculation piece’s projected area and $\rho$ is seawater density.
+The frame uses horizontal $`x`$ and downward-positive $`y`$. Inclination $`\alpha`$ is measured from the downward vertical; the tangent is $`(\sin\alpha,\cos\alpha)`$ and the normal is $`(\cos\alpha,-\sin\alpha)`$. Drag components are forces in N; $`A`$ is the calculation piece’s projected area and $`\rho`$ is seawater density.
 
-$$
+```math
 \begin{aligned}
 u_n &= u\cos\alpha, & u_t &= u\sin\alpha, \\
 D_n &= \frac{1}{2}\rho C_n A\,u_n\lvert u_n\rvert, &
 D_t &= \frac{1}{2}\rho C_t A\,u_t\lvert u_t\rvert.
 \end{aligned}
-$$
+```
 
 Forces accumulate along the line:
 
-$$
+```math
 \begin{aligned}
 F_{x,i} &= D_{n,i}\cos\alpha_i + D_{t,i}\sin\alpha_i + F_{x,i-1}, \\
 F_{y,i} &= D_{t,i}\cos\alpha_i - D_{n,i}\sin\alpha_i + P_i + F_{y,i-1}.
 \end{aligned}
-$$
+```
 
-$P_i$ is the piece’s signed submerged weight in N: positive downward, negative for net buoyancy.
+$`P_i`$ is the piece’s signed submerged weight in N: positive downward, negative for net buoyancy.
 
-V2 uses `atan2` for angle resolution, then folds the result back to the historical $\arctan(F_x/F_y)$ convention. Water density in static mode is `1025 kg/m³`; depth is positive downward.
+V2 uses `atan2` for angle resolution, then folds the result back to the historical $`\arctan(F_x/F_y)`$ convention. Water density in static mode is `1025 kg/m³`; depth is positive downward.
 
-V2 retains the force accumulation recurrence, but uses the signed projections $u_n\lvert u_n\rvert$ and $u_t\lvert u_t\rvert$ instead of historical velocity squares alone. Both contributions retain their direction, including profiles that reverse with depth. Under symmetric conditions, reversing the complete profile mirrors angles and horizontal displacements while preserving depths, tensions and ballast guidance. Before calculation, V2 prepares the data in a **preprocessing** module (`simulation_preprocessor`): resolving `auto` lengths, determining missing attachment positions, and recalculating rope and cable masses and areas from the resulting lengths. This module then produces **calculation pieces** (`solver_segments`), distinct from the segments defined in the project. Their subdivision is controlled by **Simulation max rope piece (m)**, explained below.
+V2 retains the force accumulation recurrence, but uses the signed projections $`u_n\lvert u_n\rvert`$ and $`u_t\lvert u_t\rvert`$ instead of historical velocity squares alone. Both contributions retain their direction, including profiles that reverse with depth. Under symmetric conditions, reversing the complete profile mirrors angles and horizontal displacements while preserving depths, tensions and ballast guidance. Before calculation, V2 prepares the data in a **preprocessing** module (`simulation_preprocessor`): resolving `auto` lengths, determining missing attachment positions, and recalculating rope and cable masses and areas from the resulting lengths. This module then produces **calculation pieces** (`solver_segments`), distinct from the segments defined in the project. Their subdivision is controlled by **Simulation max rope piece (m)**, explained below.
+
+#### Tangential-force sign correction
+
+The correction applies to the projected component itself: tangential drag uses $`u_t\lvert u_t\rvert`$ rather than $`u_t^2`$. Replacing the square with the absolute value alone would also be incorrect: the signed component must be multiplied by its absolute value.
+
+```math
+D_t^{\mathrm{old}}=\frac{1}{2}\rho C_t A\,u_t^2,
+\qquad
+D_t^{\mathrm{corrected}}=\frac{1}{2}\rho C_t A\,u_t\lvert u_t\rvert.
+```
+
+For example, with $`u_t=-0.2\,\mathrm{m\,s^{-1}}`$, squaring gives $`+0.04`$, whereas $`u_t\lvert u_t\rvert=-0.04`$. This retains the force direction. Even with positive global current $`u`$, a negative $`\sin\alpha`$ produces a negative tangential projection: using only the sign of $`u`$ is insufficient.
+
+The same rule applies to the normal component $`u_n=u\cos\alpha`$. Each projection retains its own sign, including profiles that reverse direction with depth. The correction changes solver forces, not merely displayed coordinates.
 
 ### Seawater density: difference from V1
 
@@ -97,7 +111,7 @@ This makes discretisation visible in the pipeline and easier to test independent
 
 Stretch follows the legacy polynomial on breaking-load ratio:
 
-$$
+```math
 \begin{aligned}
 r &= \frac{100\,T}{g\,F_r}, \\
 \varepsilon &= \frac{a_1r^2+a_2r+a_3}{100}, \\
@@ -105,9 +119,9 @@ r &= \frac{100\,T}{g\,F_r}, \\
 L_{\mathrm{s}} &= L\,(1+\varepsilon)
                = L\left(1+\frac{\varepsilon_{\%}}{100}\right).
 \end{aligned}
-$$
+```
 
-Here $T$ is tension in N, $F_r$ is the library **Breaking strength (kg)** value and $g=9.81\,\mathrm{m\,s^{-2}}$. The product $gF_r$ converts that breaking load to N; $r$ is the percentage of breaking load. Coefficients $a_1$, $a_2$, $a_3$ are `poly_1`, `poly_2`, `poly_3`. $\varepsilon$ is fractional elongation, $\varepsilon_{\%}$ its percentage value and $L_{\mathrm{s}}$ the stretched length in m.
+Here $`T`$ is tension in N, $`F_r`$ is the library **Breaking strength (kg)** value and $`g=9.81\,\mathrm{m\,s^{-2}}`$. The product $`gF_r`$ converts that breaking load to N; $`r`$ is the percentage of breaking load. Coefficients $`a_1`$, $`a_2`$, $`a_3`$ are `poly_1`, `poly_2`, `poly_3`. $`\varepsilon`$ is fractional elongation, $`\varepsilon_{\%}`$ its percentage value and $`L_{\mathrm{s}}`$ the stretched length in m.
 
 V1 applied stretch once after static convergence and updated geometry without re-solving equilibrium.
 
@@ -124,12 +138,12 @@ This improves consistency between tension, stretch, and final geometry. If the c
 
 Launch uses a dedicated 1D model with quadratic drag:
 
-$$
+```math
 \begin{aligned}
 \frac{\mathrm{d}V}{\mathrm{d}t} &= b-aV^2, \\
 T_{\max,i} &= k_iV^2+T_i.
 \end{aligned}
-$$
+```
 
 V1 estimated launch tensions from terminal fall speed. V2 integrates the deployment step by step with progressive immersion (`_run_launch_model`), which better reflects how drag builds as more of the line enters the water. Launch and recovery use the same seawater density as static equilibrium: **1025 kg/m³**.
 
@@ -145,7 +159,7 @@ V2 exposes structured deployment guidance in the simulation summary and PDF:
 | Max structural anchor | Theoretical upper bound from breaking strength during launch |
 | Selected anchor | Ballast entered in the project |
 
-The recommended anchor calculation uses the vertical load and the **magnitude** of the horizontal load immediately above the anchor, with the existing safety factor of 1.5: $M_{\mathrm{wet}} = 1.5\left(V+0.6\lvert H\rvert\right)$, where V and H are loads in kg-force. A negative inclination describes the line geometry; it must not subtract the horizontal load. The result is converted to dry mass using the anchor material density. This remains sizing guidance, not a seabed holding, sliding or overturning simulation.
+The recommended anchor calculation uses the vertical load and the **magnitude** of the horizontal load immediately above the anchor, with the existing safety factor of 1.5: $`M_{\mathrm{wet}} = 1.5\left(V+0.6\lvert H\rvert\right)`$, where V and H are loads in kg-force. A negative inclination describes the line geometry; it must not subtract the horizontal load. The result is converted to dry mass using the anchor material density. This remains sizing guidance, not a seabed holding, sliding or overturning simulation.
 
 The UI warns when the selected anchor is below the deployment or recommended value, or above the structural limit. The internal field `safe_anchor_weight_kg` is retained for compatibility and matches the recommended value.
 
@@ -171,11 +185,11 @@ After the release is triggered, the calculation considers the recoverable part o
 
 Horizontal head drift is estimated by integrating signed current at the depths traversed during ascent, using a trapezoidal average between successive times:
 
-$$
+```math
 \Delta x \approx \sum_k \frac{u(z_k)+u(z_{k+1})}{2}\,\Delta t_k.
-$$
+```
 
-Reversing current reverses drift. This displacement is measured along the model’s horizontal axis; it does not provide a geographical trajectory or arrival position. The calculation does not model separate geographical $u(z)$ and $v(z)$ components or solve horizontal motion of the whole mooring.
+Reversing current reverses drift. This displacement is measured along the model’s horizontal axis; it does not provide a geographical trajectory or arrival position. The calculation does not model separate geographical $`u(z)`$ and $`v(z)`$ components or solve horizontal motion of the whole mooring.
 
 ### Clamped instruments
 
@@ -218,7 +232,7 @@ Reports also include inventory, primary charts (mooring profile, backup, launch 
 
 - All calculations use a standard seawater density of **1025 kg/m³ (1.025 g/cm³)**: static equilibrium with or without current, launch, recovery and dry/submerged mass conversions.
 - **Max structural anchor** is a theoretical upper bound based on breaking strength during launch, not an operational ballast recommendation.
-- Recovery drift uses a signed scalar current profile along a fixed axis; separate geographical $u(z)$ and $v(z)$ components are not modelled.
+- Recovery drift uses a signed scalar current profile along a fixed axis; separate geographical $`u(z)`$ and $`v(z)`$ components are not modelled.
 
 ## Model verification
 

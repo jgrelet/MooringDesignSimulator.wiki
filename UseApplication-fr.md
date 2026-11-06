@@ -118,7 +118,7 @@ Depuis la librairie v2, **toutes les masses dans Excel sont saisies en valeurs p
 - **Floats** — `Buoyancy (kg)` : flottabilité nette (**valeur positive**).
 - **Ropes, Terminals, Instruments, Releases** — **masse immergée** (**valeur positive**, mesure atelier ou fiche technique).
 - **Anchors** — `Mass (kg, dry)` : masse mesurée dans l'air ; si la valeur est laissée vide pour un lest, elle est calculée automatiquement par la simulation (solveur). `Density (kg/m³)` sert à la conversion vers la masse immergée.
-- **Aire projetée** — pour un cylindre vertical (ancre, flotteur compact), utiliser la section circulaire $\pi D^2/4$, pas l'aire latérale $D\times L$. Pour un câble d'acier ou un cordage, environ $D\times 1\,\mathrm{m}$ par mètre.
+- **Aire projetée** — pour un cylindre vertical (ancre, flotteur compact), utiliser la section circulaire $`\pi D^2/4`$, pas l'aire latérale $`D\times L`$. Pour un câble d'acier ou un cordage, environ $`D\times 1\,\mathrm{m}`$ par mètre.
 
 Guide détaillé : [`docs/component-library-excel.md`](Component-library-fr) (non accessible depuis l'aide intégrée de l'application packagée).
 
@@ -253,7 +253,7 @@ Ouvrir **Configuration > Rope counter calibration…**, ou **Edit measurement pr
 - **Add profile** ajoute un profil de mesure. Le nommer puis l’associer aux références exactes de câbles dans **Cable assignments** ; aucun matériau n’est déduit du nom et la librairie Excel reste inchangée.
 - **Load saved calibration** remplace le brouillon par l’étalonnage réutilisable enregistré. **OK** enregistre la copie du projet et les modèles pour les nouveaux projets ; les autres projets gardent leur propre copie. **Cancel** abandonne le brouillon.
 
-$L_{\mathrm{compteur}}=L_{\mathrm{Design}}\,k$, où $k$ est le ratio d’étalonnage du compteur. Par exemple, −2,5 % correspond à 0,9750 : un câble de 100 m donne une lecture de 97,5 m. Les distances de marquage depuis le haut et le bas utilisent le même ratio ; la marge de queue reste distincte.
+$`L_{\mathrm{compteur}}=L_{\mathrm{Design}}\,k`$, où $`k`$ est le ratio d’étalonnage du compteur. Par exemple, −2,5 % correspond à 0,9750 : un câble de 100 m donne une lecture de 97,5 m. Les distances de marquage depuis le haut et le bas utilisent le même ratio ; la marge de queue reste distincte.
 
 ![Profils de mesure du compteur](images/rope-counter-profiles.png)
 

@@ -120,7 +120,7 @@ From library v2 onward, **all numeric magnitudes in Excel are positive**; the so
 - **Floats** — `Buoyancy (kg)`: net buoyancy magnitude.
 - **Ropes, Terminals, Instruments, Releases** — wet submerged mass as a positive magnitude (workshop measurement or datasheet).
 - **Anchors** — `Mass (kg, dry)`: mass measured in air; if left empty for ballast, the value is calculated automatically by simulation (solver). `Density (kg/m³)` converts to submerged mass.
-- **Projected area** — for a vertical cylinder (anchor, compact float), use circular section $\pi D^2/4$, not lateral area $D\times L$. For rope, about $D\times 1\,\mathrm{m}$ per metre.
+- **Projected area** — for a vertical cylinder (anchor, compact float), use circular section $`\pi D^2/4`$, not lateral area $`D\times L`$. For rope, about $`D\times 1\,\mathrm{m}`$ per metre.
 
 Detailed guide: [`docs/component-library-excel.en.md`](Component-library) (not available from the packaged in-app help).
 
@@ -257,7 +257,7 @@ Open **Configuration > Rope counter calibration…**, or **Edit measurement prof
 - **Add profile** adds a measurement profile. Name it, then associate it with exact cable references in **Cable assignments**; no material is guessed from its name and the Excel library is unchanged.
 - **Load saved calibration** replaces the draft with the saved reusable calibration. **OK** saves this project's copy and templates for new projects; other projects retain their own copy. **Cancel** discards the draft.
 
-$L_{\mathrm{counter}}=L_{\mathrm{Design}}\,k$, where $k$ is the counter-calibration ratio. For example, −2.5% is 0.9750: a 100 m cable gives a 97.5 m counter reading. Marking distances from the top and bottom use the same ratio; the marking tail remains separate.
+$`L_{\mathrm{counter}}=L_{\mathrm{Design}}\,k`$, where $`k`$ is the counter-calibration ratio. For example, −2.5% is 0.9750: a 100 m cable gives a 97.5 m counter reading. Marking distances from the top and bottom use the same ratio; the marking tail remains separate.
 
 ![Counter measurement profiles](images/rope-counter-profiles.png)
 

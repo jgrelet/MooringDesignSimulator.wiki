@@ -76,10 +76,10 @@ The **`Laboratory`** column replaces **`Category`** without changing meaning.
 
 | Quantity | Symbol | Application value |
 |---|---|---|
-| Seawater density | $\rho_e$ | 1025 kg/m³ |
-| Gravity | $g$ | 9.81 m/s² |
-| Steel (library) | $\rho_a$ | 7850 kg/m³ |
-| Concrete (library) | $\rho_b$ | 2400 kg/m³ |
+| Seawater density | $`\rho_e`$ | 1025 kg/m³ |
+| Gravity | $`g`$ | 9.81 m/s² |
+| Steel (library) | $`\rho_a`$ | 7850 kg/m³ |
+| Concrete (library) | $`\rho_b`$ | 2400 kg/m³ |
 
 Defined in `physical_constants.py`.
 
@@ -106,33 +106,33 @@ by horizontal flow**. The historical Excel convention is:
 
 | Geometry | Recommended formula | Example Ø 1 m × L 1 m |
 |---|---|---|
-| **Vertical cylinder** (anchors, compact floats) | Circular section $A = \dfrac{\pi D^2}{4}$ | **0.785 m²** (≈ $\pi/4$) |
-| **Rope / cable** (per linear metre) | $A \approx D \times 1\,\text{m}$ | Ø 8.5 mm → **0.0085 m²** |
+| **Vertical cylinder** (anchors, compact floats) | Circular section $`A = \dfrac{\pi D^2}{4}`$ | **0.785 m²** (≈ $`\pi/4`$) |
+| **Rope / cable** (per linear metre) | $`A \approx D \times 1\,\text{m}`$ | Ø 8.5 mm → **0.0085 m²** |
 | **Compact body** (instrument, terminal) | Actual frontal area | measured or estimated |
 
-Do **not** use the lateral area $D \times L$ (1.0 m² for Ø 1 m × L 1 m) for
+Do **not** use the lateral area $`D \times L`$ (1.0 m² for Ø 1 m × L 1 m) for
 vertical cylinders: the application derives volume as
 
-$$
+```math
 V = L \times A_{\text{proj}}
-$$
+```
 
 which would overestimate anchor volume and buoyancy
 (`mass_conversion.py`).
 
 ### 1.6 Hydrodynamic drag
 
-The frame uses horizontal $x$ and downward-positive $y$. Inclination $\alpha$ is measured from the downward vertical; the tangent is $(\sin\alpha,\cos\alpha)$ and the normal is $(\cos\alpha,-\sin\alpha)$. Drag components are forces in N; $A$ is the calculation piece’s projected area and $\rho$ is seawater density.
+The frame uses horizontal $`x`$ and downward-positive $`y`$. Inclination $`\alpha`$ is measured from the downward vertical; the tangent is $`(\sin\alpha,\cos\alpha)`$ and the normal is $`(\cos\alpha,-\sin\alpha)`$. Drag components are forces in N; $`A`$ is the calculation piece’s projected area and $`\rho`$ is seawater density.
 
-$$
+```math
 \begin{aligned}
 u_n &= u\cos\alpha, & u_t &= u\sin\alpha, \\
 D_n &= \frac{1}{2}\rho C_n A\,u_n\lvert u_n\rvert, &
 D_t &= \frac{1}{2}\rho C_t A\,u_t\lvert u_t\rvert.
 \end{aligned}
-$$
+```
 
-Coefficients $C_n$ and $C_t$ come from the library. Current $u$ is signed, in m/s, and $\alpha$ is inclination from the downward vertical. Velocity times its absolute value retains the direction of each projection. See the frame and force recurrence in [V1 to V2 evolution](Evolutions#static-equilibrium-under-current).
+Coefficients $`C_n`$ and $`C_t`$ come from the library. Current $`u`$ is signed, in m/s, and $`\alpha`$ is inclination from the downward vertical. Velocity times its absolute value retains the direction of each projection. See the frame and force recurrence in [V1 to V2 evolution](Evolutions#static-equilibrium-under-current).
 
 ### 1.7 UI columns
 
@@ -164,7 +164,7 @@ Coefficients $C_n$ and $C_t$ come from the library. Current $u$ is signed, in m/
 |---|---|---|
 | `Buoyancy (kg)` | kg | net buoyancy (**positive**) |
 | `Length (m)`, `Diameter (m)` | m | geometry |
-| `Projected area (m²)` | m² | $\pi D^2/4$ if cylindrical |
+| `Projected area (m²)` | m² | $`\pi D^2/4`$ if cylindrical |
 
 ---
 
@@ -174,13 +174,13 @@ Coefficients $C_n$ and $C_t$ come from the library. Current $u$ is signed, in m/
 |---|---|---|
 | `Mass (Wet, kg per meter)` | kg/m | submerged linear mass (**positive magnitude**) |
 | `Diameter (m)` | m | nominal diameter |
-| `Projected area (m²)` | m² | **per metre**: $A \approx D \times 1\,\text{m}$ |
+| `Projected area (m²)` | m² | **per metre**: $`A \approx D \times 1\,\text{m}`$ |
 | Stretch polynomial (3 columns) | — | see §4.1 |
 | `Breaking strength (kg)` | kg | breaking load for stretch model |
 
 ### 4.1 Rope stretch
 
-$$
+```math
 \begin{aligned}
 r &= \frac{100\,T}{g\,F_r}, \\
 \varepsilon &= \frac{a_1r^2+a_2r+a_3}{100}, \\
@@ -188,9 +188,9 @@ r &= \frac{100\,T}{g\,F_r}, \\
 L_{\mathrm{s}} &= L\,(1+\varepsilon)
                = L\left(1+\frac{\varepsilon_{\%}}{100}\right).
 \end{aligned}
-$$
+```
 
-Here $T$ is tension in N, $F_r$ is the library **Breaking strength (kg)** value and $g=9.81\,\mathrm{m\,s^{-2}}$. The product $gF_r$ converts that breaking load to N; $r$ is the percentage of breaking load. Coefficients $a_1$, $a_2$, $a_3$ are `poly_1`, `poly_2`, `poly_3`. $\varepsilon$ is fractional elongation, $\varepsilon_{\%}$ its percentage value and $L_{\mathrm{s}}$ the stretched length in m.
+Here $`T`$ is tension in N, $`F_r`$ is the library **Breaking strength (kg)** value and $`g=9.81\,\mathrm{m\,s^{-2}}`$. The product $`gF_r`$ converts that breaking load to N; $`r`$ is the percentage of breaking load. Coefficients $`a_1`$, $`a_2`$, $`a_3`$ are `poly_1`, `poly_2`, `poly_3`. $`\varepsilon`$ is fractional elongation, $`\varepsilon_{\%}`$ its percentage value and $`L_{\mathrm{s}}`$ the stretched length in m.
 
 ---
 
@@ -210,15 +210,15 @@ unreliable. Instruments usually have `Is clampable = 1`.
 | `Mass (kg, dry)` | kg | mass **measured in air**; leave **empty** if ballast should be calculated by simulation (the solver then recommends dry mass) |
 | `Density (kg/m³)` | kg/m³ | material density (7850 steel, 2400 concrete) |
 | `Length (m)`, `Diameter (m)` | m | geometry |
-| `Projected area (m²)` | m² | **circular section** $A = \pi D^2 / 4$ |
+| `Projected area (m²)` | m² | **circular section** $`A = \pi D^2 / 4`$ |
 
 ### 6.1 Dry → apparent mass
 
-$$
+```math
 W_{\text{apparent}} = m_{\text{dry}} - \rho_e V
 \quad\text{or}\quad
 W_{\text{apparent}} = m_{\text{dry}} \left(1 - \frac{\rho_e}{\rho_m}\right)
-$$
+```
 
 ### 6.2 Example: concrete cylinder Ø 1 m × 1 m
 
@@ -241,7 +241,7 @@ $$
 1. Unique names per worksheet.
 2. Projected area convention (§1.5).
 3. Anchor dry mass, density, and volume consistency.
-4. Rope linear mass and $A \approx D$ per metre.
+4. Rope linear mass and $`A \approx D`$ per metre.
 5. BMP images under `library/Pictures/…`.
 6. Reload library and run a reference simulation.
 

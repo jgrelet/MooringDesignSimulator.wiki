@@ -25,7 +25,7 @@
 ## Limites physiques
 
 - Le modèle est statique et plan, avec allongement élastique et courant horizontal signé selon un axe fixe. Les profils qui changent de sens avec la profondeur sont pris en compte ; en conditions symétriques, inverser le courant inverse la géométrie horizontale sans changer profondeurs ou tensions.
-- Des composantes géographiques indépendantes $u(z)$ et $v(z)$, une géométrie 3D et une simulation dynamique complète ne sont pas prises en charge. Un profil d’amplitude importé seul ne donne pas de cap géographique.
+- Des composantes géographiques indépendantes $`u(z)`$ et $`v(z)`$, une géométrie 3D et une simulation dynamique complète ne sont pas prises en charge. Un profil d’amplitude importé seul ne donne pas de cap géographique.
 - Les estimations de lancement et de remontée ainsi que les recommandations de lest ne remplacent pas une étude dynamique ou de tenue du fond : glissement, renversement et capacité d’ancrage du sédiment ne sont pas calculés.
 
 ## Imports et librairie
