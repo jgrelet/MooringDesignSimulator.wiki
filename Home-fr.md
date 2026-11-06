@@ -2,6 +2,10 @@
 
 Mooring Design Simulator est issu du travail d’Arnaud Le Fur, alors élève ingénieur, réalisé en 2014 au LOPS de l’Ifremer dans le cadre du stage « Développement et validation d’un logiciel de simulation de ligne de mouillage ». Ce travail avait pour objectif de remplacer deux logiciels utilisés par la communauté océanographique, tous deux développés en MATLAB : Runmoor et Mooring Design and Dynamics (MDD). Cette première version, écrite en Python 2 avec Qt4, n’étant plus maintenable et présentant certaines limitations, nous avons entrepris de reprendre son développement sous Python 3.14 et PySide6.
 
+<a href="images/Pirata_10w.jpg"><img src="images/Pirata_10w.jpg" alt="Exemple historique de plan de mouillage PIRATA." width="420"></a>
+
+*Exemple historique de plan de mouillage PIRATA.*
+
 ## Documentation
 
 Ce wiki décrit le fonctionnement de la version **v2.1.0-RC16**.
