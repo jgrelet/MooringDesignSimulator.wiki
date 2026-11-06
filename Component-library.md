@@ -122,16 +122,17 @@ which would overestimate anchor volume and buoyancy
 
 ### 1.6 Hydrodynamic drag
 
-Static solver (per segment):
+The frame uses horizontal $x$ and downward-positive $y$. Inclination $\alpha$ is measured from the downward vertical; the tangent is $(\sin\alpha,\cos\alpha)$ and the normal is $(\cos\alpha,-\sin\alpha)$. Drag components are forces in N; $A$ is the calculation piece’s projected area and $\rho$ is seawater density.
 
 $$
-F_n = \tfrac{1}{2}\,\rho_e\,C_n\,A\,V^2\cos^2\alpha, \qquad
-F_t = \tfrac{1}{2}\,\rho_e\,C_t\,A\,V^2\sin^2\alpha
+\begin{aligned}
+u_n &= u\cos\alpha, & u_t &= u\sin\alpha, \\
+D_n &= \frac{1}{2}\rho C_n A\,u_n\lvert u_n\rvert, &
+D_t &= \frac{1}{2}\rho C_t A\,u_t\lvert u_t\rvert.
+\end{aligned}
 $$
 
-
-
-These expressions give drag contribution magnitudes. The solver also retains the signs of projected velocities to orient normal and tangential forces; reversing current is not handled by merely changing displayed coordinates. See [Modelisation](Modelisation) and [physical limitations](Issues#physical-limitations).
+Coefficients $C_n$ and $C_t$ come from the library. Current $u$ is signed, in m/s, and $\alpha$ is inclination from the downward vertical. Velocity times its absolute value retains the direction of each projection. See the frame and force recurrence in [V1 to V2 evolution](Evolutions#static-equilibrium-under-current).
 
 ### 1.7 UI columns
 
@@ -179,12 +180,17 @@ These expressions give drag contribution magnitudes. The solver also retains the
 
 ### 4.1 Rope stretch
 
-With tension $T$ and breaking strength $F_r$:
+$$
+\begin{aligned}
+r &= \frac{100\,T}{g\,F_r}, \\
+\varepsilon &= \frac{a_1r^2+a_2r+a_3}{100}, \\
+\varepsilon_{\%} &= 100\,\varepsilon, \\
+L_{\mathrm{s}} &= L\,(1+\varepsilon)
+               = L\left(1+\frac{\varepsilon_{\%}}{100}\right).
+\end{aligned}
+$$
 
-$$
-\text{ratio} = \frac{T}{F_r}, \qquad
-\varepsilon(\%) = \frac{\text{poly}_1 \cdot \text{ratio}^2 + \text{poly}_2 \cdot \text{ratio} + \text{poly}_3}{100}
-$$
+Here $T$ is tension in N, $F_r$ is the library **Breaking strength (kg)** value and $g=9.81\,\mathrm{m\,s^{-2}}$. The product $gF_r$ converts that breaking load to N; $r$ is the percentage of breaking load. Coefficients $a_1$, $a_2$, $a_3$ are `poly_1`, `poly_2`, `poly_3`. $\varepsilon$ is fractional elongation, $\varepsilon_{\%}$ its percentage value and $L_{\mathrm{s}}$ the stretched length in m.
 
 ---
 

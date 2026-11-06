@@ -134,19 +134,17 @@ $$
 
 ### 1.6 Traînée hydrodynamique
 
-Le solveur statique utilise, pour chaque segment :
+Le repère utilise un axe horizontal $x$ et un axe $y$ positif vers le bas. L’angle $\alpha$ est mesuré depuis la verticale descendante ; la tangente est $(\sin\alpha,\cos\alpha)$ et la normale $(\cos\alpha,-\sin\alpha)$. Les composantes de traînée sont des forces en N ; $A$ est la surface projetée du tronçon et $\rho$ la masse volumique de l’eau.
 
 $$
-F_n = \tfrac{1}{2}\,\rho_e\,C_n\,A\,V^2\cos^2\alpha, \qquad
-F_t = \tfrac{1}{2}\,\rho_e\,C_t\,A\,V^2\sin^2\alpha
+\begin{aligned}
+u_n &= u\cos\alpha, & u_t &= u\sin\alpha, \\
+D_n &= \frac{1}{2}\rho C_n A\,u_n\lvert u_n\rvert, &
+D_t &= \frac{1}{2}\rho C_t A\,u_t\lvert u_t\rvert.
+\end{aligned}
 $$
 
-où $A$ est `projected_area`, $C_n$ / $C_t$ les coefficients normal et
-tangentiel, $V$ la vitesse du courant et $\alpha$ l'angle du segment.
-
-
-
-Ces expressions donnent les modules des contributions de traînée. Le solveur conserve aussi le signe des vitesses projetées pour orienter les forces normale et tangentielle ; les courants inverses ne se traitent pas par un simple changement de coordonnées. Voir [Modélisation](Modelisation-fr) et [les limites physiques](Issues-fr#limites-physiques).
+Les coefficients $C_n$ et $C_t$ sont ceux de la librairie. Le courant $u$ est signé, en m/s, et $\alpha$ est l’inclinaison depuis la verticale descendante. Le facteur vitesse × valeur absolue conserve le sens de chaque projection. Voir le repère et les récurrences dans [Évolutions V1→V2](Evolutions-fr#équilibre-statique-sous-courant).
 
 ### 1.7 Colonnes d'interface
 
@@ -207,14 +205,17 @@ Cordages, câbles, chaînes, élingues modélisées comme segments extensibles.
 
 ### 4.1 Allongement des cordages
 
-Pour une tension $T$ et une charge de rupture $F_r$ :
-
 $$
-\text{ratio} = \frac{T}{F_r}, \qquad
-\varepsilon(\%) = \frac{\text{poly}_1 \cdot \text{ratio}^2 + \text{poly}_2 \cdot \text{ratio} + \text{poly}_3}{100}
+\begin{aligned}
+r &= \frac{100\,T}{g\,F_r}, \\
+\varepsilon &= \frac{a_1r^2+a_2r+a_3}{100}, \\
+\varepsilon_{\%} &= 100\,\varepsilon, \\
+L_{\mathrm{s}} &= L\,(1+\varepsilon)
+               = L\left(1+\frac{\varepsilon_{\%}}{100}\right).
+\end{aligned}
 $$
 
-La longueur étirée est $L_{\text{étirée}} = L\,(1 + \varepsilon/100)$.
+Ici, $T$ est la tension en N, $F_r$ la valeur **Breaking strength (kg)** de la librairie et $g=9.81\,\mathrm{m\,s^{-2}}$. Le produit $gF_r$ convertit cette charge de rupture en N ; $r$ est son taux de sollicitation en pourcentage. Les coefficients $a_1$, $a_2$, $a_3$ correspondent à `poly_1`, `poly_2`, `poly_3`. $\varepsilon$ est la fraction d’allongement, $\varepsilon_{\%}$ sa valeur en pourcentage et $L_{\mathrm{s}}$ la longueur étirée en m.
 
 ---
 

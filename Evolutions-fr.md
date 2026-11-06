@@ -43,25 +43,34 @@ Le solveur (`simulation_solver.py`) combine équilibre statique, discrétisation
 
 ### Équilibre statique sous courant
 
-Chaque segment porte un angle d'inclinaison `α`, résolu itérativement de la tête de ligne vers l'ancre.
+Chaque segment porte un angle d'inclinaison $\alpha$, résolu itérativement de la tête de ligne vers l'ancre.
 
-La traînée normale et tangentielle suit la formulation originale de la V1 :
+Le courant horizontal signé $u$ est projeté sur la normale et la tangente au segment :
 
-```text
-Tn = 0.5 * rho * Cn * S * (V * cos(alpha))^2
-Tt = 0.5 * rho * Ct * S * (V * sin(alpha))^2
-```
+Le repère utilise un axe horizontal $x$ et un axe $y$ positif vers le bas. L’angle $\alpha$ est mesuré depuis la verticale descendante ; la tangente est $(\sin\alpha,\cos\alpha)$ et la normale $(\cos\alpha,-\sin\alpha)$. Les composantes de traînée sont des forces en N ; $A$ est la surface projetée du tronçon et $\rho$ la masse volumique de l’eau.
+
+$$
+\begin{aligned}
+u_n &= u\cos\alpha, & u_t &= u\sin\alpha, \\
+D_n &= \frac{1}{2}\rho C_n A\,u_n\lvert u_n\rvert, &
+D_t &= \frac{1}{2}\rho C_t A\,u_t\lvert u_t\rvert.
+\end{aligned}
+$$
 
 Les efforts se cumulent le long de la ligne :
 
-```text
-Fx = Tn * cos(alpha) + Tt * sin(alpha) + Fx[i-1]
-Fy = Tt * cos(alpha) - Tn * sin(alpha) + P[i] + Fy[i-1]
-```
+$$
+\begin{aligned}
+F_{x,i} &= D_{n,i}\cos\alpha_i + D_{t,i}\sin\alpha_i + F_{x,i-1}, \\
+F_{y,i} &= D_{t,i}\cos\alpha_i - D_{n,i}\sin\alpha_i + P_i + F_{y,i-1}.
+\end{aligned}
+$$
 
-La V2 calcule l'angle avec `atan2`, puis replie le résultat vers la convention historique `atan(Fx/Fy)`. La masse volumique en statique est `1025 kg/m³` ; les profondeurs sont positives vers le bas.
+$P_i$ est le poids immergé signé du tronçon en N : positif vers le bas, négatif pour une flottabilité nette.
 
-Par rapport à la V1, la récurrence des efforts et la formulation de la traînée sont conservées. Avant le calcul, la V2 prépare les données dans un module de **prétraitement** (`simulation_preprocessor`) : résolution des longueurs `auto`, détermination des positions de fixation manquantes et recalcul des masses et surfaces des câbles et cordages à partir des longueurs obtenues. Ce module produit ensuite les **tronçons de calcul** (`solver_segments`), distincts des segments définis dans le projet. Leur découpage est piloté par le réglage **Simulation max rope piece (m)**, détaillé ci-dessous.
+La V2 calcule l'angle avec `atan2`, puis replie le résultat vers la convention historique $\arctan(F_x/F_y)$. La masse volumique en statique est `1025 kg/m³` ; les profondeurs sont positives vers le bas.
+
+La V2 conserve la récurrence d’accumulation des forces, mais utilise les vitesses projetées signées $u_n\lvert u_n\rvert$ et $u_t\lvert u_t\rvert$, à la place des seuls carrés de vitesse historiques. Les deux contributions conservent ainsi leur sens, y compris dans un profil qui change de signe avec la profondeur. En conditions symétriques, inverser tout le profil inverse angles et déplacements horizontaux, en conservant profondeurs, tensions et recommandations de lest. Avant le calcul, la V2 prépare les données dans un module de **prétraitement** (`simulation_preprocessor`) : résolution des longueurs `auto`, détermination des positions de fixation manquantes et recalcul des masses et surfaces des câbles et cordages à partir des longueurs obtenues. Ce module produit ensuite les **tronçons de calcul** (`solver_segments`), distincts des segments définis dans le projet. Leur découpage est piloté par le réglage **Simulation max rope piece (m)**, détaillé ci-dessous.
 
 ### Masse volumique de l’eau de mer : différence avec la V1
 
@@ -88,11 +97,17 @@ La discrétisation devient ainsi visible dans la chaîne de traitement et testab
 
 L'allongement suit le polynôme original sur le pourcentage de charge de rupture :
 
-```text
-ratio = (100 / g) * (F / F_rupture)
-epsilon = (a1 * ratio^2 + a2 * ratio + a3) / 100
-L_etiree = L * (1 + epsilon)
-```
+$$
+\begin{aligned}
+r &= \frac{100\,T}{g\,F_r}, \\
+\varepsilon &= \frac{a_1r^2+a_2r+a_3}{100}, \\
+\varepsilon_{\%} &= 100\,\varepsilon, \\
+L_{\mathrm{s}} &= L\,(1+\varepsilon)
+               = L\left(1+\frac{\varepsilon_{\%}}{100}\right).
+\end{aligned}
+$$
+
+Ici, $T$ est la tension en N, $F_r$ la valeur **Breaking strength (kg)** de la librairie et $g=9.81\,\mathrm{m\,s^{-2}}$. Le produit $gF_r$ convertit cette charge de rupture en N ; $r$ est son taux de sollicitation en pourcentage. Les coefficients $a_1$, $a_2$, $a_3$ correspondent à `poly_1`, `poly_2`, `poly_3`. $\varepsilon$ est la fraction d’allongement, $\varepsilon_{\%}$ sa valeur en pourcentage et $L_{\mathrm{s}}$ la longueur étirée en m.
 
 La V1 appliquait l'allongement une seule fois après convergence statique, sans relancer l'équilibre.
 
@@ -109,10 +124,12 @@ Cela renforce la cohérence entre tension, allongement et géométrie finale. Un
 
 Le lancement repose sur un modèle 1D à traînée quadratique :
 
-```text
-dV/dt = b - a * V^2
-T_max(i) = k_i * V^2 + T_i
-```
+$$
+\begin{aligned}
+\frac{\mathrm{d}V}{\mathrm{d}t} &= b-aV^2, \\
+T_{\max,i} &= k_iV^2+T_i.
+\end{aligned}
+$$
 
 La V1 estimait les tensions de lancement à partir de la vitesse terminale. La V2 intègre le déploiement pas à pas avec immersion progressive (`_run_launch_model`). Le lancement et la remontée utilisent la même masse volumique de l’eau de mer que l’équilibre statique : **1025 kg/m³**.
 
@@ -128,7 +145,7 @@ La V2 expose un guidage structuré dans le résumé de simulation et le PDF :
 | Max structural anchor | Borne théorique liée aux charges de rupture au lancement |
 | Selected anchor | Lest saisi dans le projet |
 
-Le calcul du lest recommandé utilise la charge verticale et l’**amplitude** de la charge horizontale juste au-dessus du lest, avec le coefficient de sécurité existant de 1,5 : `Mimmergé = 1,5 × (V + 0,6 × |H|)`, où V et H sont les charges en kg-force. Un angle négatif décrit la géométrie de la ligne ; il ne doit pas soustraire la charge horizontale. Le résultat est converti en masse sèche selon la masse volumique du matériau du lest. Cette indication de dimensionnement ne simule ni la tenue au fond, ni le glissement, ni le basculement du lest.
+Le calcul du lest recommandé utilise la charge verticale et l’**amplitude** de la charge horizontale juste au-dessus du lest, avec le coefficient de sécurité existant de 1,5 : $M_{\mathrm{wet}} = 1.5\left(V+0.6\lvert H\rvert\right)$, où V et H sont les charges en kg-force. Un angle négatif décrit la géométrie de la ligne ; il ne doit pas soustraire la charge horizontale. Le résultat est converti en masse sèche selon la masse volumique du matériau du lest. Cette indication de dimensionnement ne simule ni la tenue au fond, ni le glissement, ni le basculement du lest.
 
 L'interface avertit si le lest choisi est trop léger ou au-dessus de la borne structurelle. Le champ interne `safe_anchor_weight_kg` est conservé et correspond au poids recommandé.
 
@@ -152,7 +169,13 @@ La V2 ajoute des indicateurs absents du jeu de sorties historique V1 :
 
 Après déclenchement du largueur, le calcul porte sur la partie récupérable du mouillage, de la tête de ligne jusqu’au largueur inclus. Le poids, la contribution à la masse inertielle et la traînée du largueur sont donc pris en compte dans le calcul de remontée. Sa remontée est calculée avec la même méthode d’intégration du mouvement vertical que pour la mise à l’eau, mais avec une force résultante dirigée vers le haut lorsque la flottabilité est suffisante.
 
-La dérive horizontale de la tête de ligne est estimée en cumulant, pendant sa remontée, la vitesse du courant aux profondeurs traversées. Le profil utilisé fournit une vitesse en fonction de la profondeur, sans direction : le calcul estime donc une distance de dérive, pas une trajectoire ni une position géographique d’arrivée. Il ne représente pas séparément les deux composantes horizontales du courant, `u(z)` et `v(z)`, et ne résout pas le mouvement horizontal de l’ensemble du mouillage.
+La dérive horizontale de la tête est estimée par intégration du courant signé aux profondeurs traversées, avec une moyenne trapézoïdale entre deux instants :
+
+$$
+\Delta x \approx \sum_k \frac{u(z_k)+u(z_{k+1})}{2}\,\Delta t_k.
+$$
+
+Un courant inversé donne une dérive de signe opposé. Ce déplacement est exprimé selon l’axe horizontal du modèle ; il ne fournit pas une trajectoire ni une position géographique d’arrivée. Le calcul ne représente pas séparément les composantes géographiques $u(z)$ et $v(z)$ et ne résout pas le mouvement horizontal de tout le mouillage.
 
 ### Instruments clampés
 
@@ -195,7 +218,7 @@ Le **marquage des câbles et cordages** liste, pour chaque tronçon, les distanc
 
 - Tous les calculs utilisent une masse volumique standard de l’eau de mer de **1025 kg/m³ (1,025 g/cm³)** : équilibre statique avec ou sans courant, lancement, remontée et conversions de masse sèche/immergée.
 - **Max structural anchor** est une borne supérieure théorique fondée sur la résistance à la rupture au lancement, pas une recommandation opérationnelle de lest.
-- La dérive de récupération est estimée à partir d’un profil scalaire de vitesse du courant pendant la remontée ; le calcul ne modélise pas séparément les composantes horizontales `u(z)` et `v(z)` ni leur direction.
+- La dérive de récupération utilise un profil scalaire signé selon un axe fixe ; les deux composantes géographiques $u(z)$ et $v(z)$ ne sont pas modélisées séparément.
 
 ## Vérification du modèle
 
