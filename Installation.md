@@ -21,11 +21,11 @@ See the [detailed instructions](https://github.com/jgrelet/MooringDesignSimulato
 
 ## Preserve a V1 library during migration
 
-Keep a copy of custom V1 libraries. V2 ships `library/Library-v2.xls` and `Library-v2.sqlite3`. For a recognized legacy library, use the offered conversion to a separate file; preserve its original. Incompatible formats are rejected. See [Usage](UseApplication).
+Keep a copy of custom V1 libraries. V2 uses `library/Library-v2.xls` and generates its `Library-v2.xls.sqlite3` cache on loading. Explicit XLSX sources use a separate `.xlsx.sqlite3` cache. For a recognized legacy library, use the offered conversion to a separate file; preserve its original. Incompatible formats are rejected. See [Usage](UseApplication).
 
 ## Verify the download (SHA-256)
 
-For upcoming releases, download the single `SHA256SUMS-<version>.txt` manifest
+Download the single `SHA256SUMS-<version>.txt` manifest
 beside the archives. No individual `.sha256` file is required. In PowerShell,
 compare the archive digest with the line for its exact filename in the manifest,
 ignoring letter case:

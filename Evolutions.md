@@ -1,6 +1,6 @@
 # V1 to V2 evolution
 
-> **RC12 test candidate**: the default tail margin becomes 1 m for new configurations. Saved tail lengths, including former 2.6 m settings, are preserved.
+> the default tail margin becomes 1 m for new configurations. Saved tail lengths, including former 2.6 m settings, are preserved.
 
 
 This page describes how **Mooring Design Simulator v2** extends the legacy V1 application: architecture, simulation model, reporting, and operational outputs. It is written for contributors and advanced users who need to understand what changed in the physics pipeline and in the user-facing results.

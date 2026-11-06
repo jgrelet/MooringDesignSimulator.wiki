@@ -1,7 +1,5 @@
 # Modelisation
 
-> **Since RC12**: the default tail margin is 1 m for new configurations. Saved values are preserved; the 2.6 m descriptions below concern RC11.
-
 
 French version: [Modélisation](Modelisation-fr).
 
@@ -78,7 +76,7 @@ For each instrument clamped on a rope or cable segment, the design view and the 
 
 Marking **restarts on every new rope segment**: distances are local to the support piece, not accumulated along the main line.
 
-When the **first** instrument on a segment sits near its upper end, the software does not use the exact mechanical end (splice, shackle, termination hardware) as the measurement origin. It applies a **configurable tail margin, 2.6 m by default**, inherited from V1 and common workshop practice: the reference is shifted from this length below the rope top, leaving an operational tail length before the first attachment point. Clamps lower on the same segment still use a geometric distance from the actual segment top.
+When the **first** instrument on a segment sits near its upper end, the software does not use the exact mechanical end (splice, shackle, termination hardware) as the measurement origin. It applies a **configurable tail margin, 1 m by default**, inherited from V1 and common workshop practice: the reference is shifted from this length below the rope top, leaving an operational tail length before the first attachment point. Clamps lower on the same segment still use a geometric distance from the actual segment top.
 
 ## Discretisation and calculation accuracy
 
@@ -116,9 +114,9 @@ For a detailed comparison with the V1 stage report, the solver equations, stretc
 
 The recommended anchor calculation uses the vertical load and the **magnitude** of the horizontal load immediately above the anchor, with the existing safety factor of 1.5: `Mwet = 1.5 × (V + 0.6 × |H|)`, where V and H are loads in kg-force. A negative inclination describes the line geometry; it must not subtract the horizontal load. The result is converted to dry mass using the anchor material density. This remains sizing guidance, not a seabed holding, sliding or overturning simulation.
 
-## RC14: counter calibration by cable type
+## Counter calibration by cable type
 
-**RC16:** Changing Default applies its correction to every profile. Editing an individual profile resets Default to 0% and clears the other named corrections: enter each one explicitly, including 0%, before OK becomes available. New profiles inherit Default in global mode, or require a value in individual mode. Enter commits the field without closing the dialog. After Add profile, name it and choose it beside the exact cable reference in Cable assignments; the Excel library is unchanged.
+Changing Default applies its correction to every profile. Editing an individual profile resets Default to 0% and clears the other named corrections: enter each one explicitly, including 0%, before OK becomes available. New profiles inherit Default in global mode, or require a value in individual mode. Enter commits the field without closing the dialog. After Add profile, name it and choose it beside the exact cable reference in Cable assignments; the Excel library is unchanged.
 
 Open **Configuration > Rope counter calibration…**, or **Edit measurement profiles…** in global configuration. The **Measurement profiles** tab provides **Parafil Kevlar**, **Rilsan-coated steel**, **Nylon** and **Dyneema**, plus **Default (unassigned)**. Add and rename profiles to accommodate other materials or measurement conditions; measure the coefficient with the actual cable and counter wheel. These are measurement profiles, not mechanical material properties.
 
@@ -128,10 +126,6 @@ Percentage and ratio stay synchronized: **-2.5% = 0.9750**. In global mode, new 
 
 In report **Rope Markings**, each cable shows its profile and ratio. **Measured counter length = design length × profile ratio**, including cables without instruments. Counter marking distances from top/bottom use the same ratio; the tail rules remain unchanged. Calibration changes neither the simulation nor the scientific immersion targets.
 
-![Counter measurement profiles — development after RC13](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-profiles-unreleased.png)
+![Counter measurement profiles](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-profiles.png)
 
-*Development after RC13 — editable profile list, with neutral example coefficients.*
-
-![Cable assignments — development after RC13](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-assignments-unreleased.png)
-
-*Development after RC13 — explicit cable-reference assignments; names shown are illustrative.*
+![Cable assignments](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-assignments.png)

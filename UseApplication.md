@@ -1,27 +1,8 @@
-# How to Use the Application
+# Use the Application
 
-> **RC16:** Component labels in designer views start with their segment number, for example #11 Aquamicro. The number follows the project order and matches the segment tables. Report figures use the same labels with exactly one segment-number prefix.
+[Version française](UseApplication-fr).
 
-> **RC16:** The current is a signed horizontal component in m/s along one fixed axis: positive and negative values flow in opposite directions. The static solver preserves the signs of both normal and tangential drag, including profiles that reverse direction with depth. In symmetric conditions, reversing the whole profile mirrors angles and horizontal positions, while depths, tensions and ballast guidance remain identical. Recalculate existing simulations and rope preparations: the tangential correction can also change positive-current results. This planar model does not assign a geographic bearing; imported speed magnitudes alone do not provide one. Ascent drift is signed along the same axis, rather than a geographical trajectory.
-
-> **RC16:** with **surface** reference, the imposed anchor depth is also stored as `project.water_depth` in SQLite projects and JSON snapshots. Editing the anchor constraint updates this value automatically. Reopen and save an older project before reading it with an external tool. Cable lengths and scientific targets are preserved, as are valid rope preparations. With **bottom** reference, water depth remains an explicit project setting.
-
-**RC14** — Help > About and the startup splash show the same UTC packaging date after the version, retained across subsequent launches. Source runs show “source checkout (not compiled)”.
-
-![Startup identification when running from source - development after RC13](images/build-identification-source-unreleased.png)
-
-**RC13:** creating a new mooring opens **Global configuration** automatically. **Water depth** starts empty, independently of other projects. With **surface** reference, the disabled field shows the existing mooring’s imposed anchor depth. With **bottom** reference, enter this project’s water depth; reference conversion preserves its decimal precision.
-
-> **RC13:** **Deployment Sheet** replaces the preparation-sheet menu label and has a buoy toolbar shortcut. In the report, **Inventory** always starts on a new page, and **Environmental current profiles** omits the no-current reference table. The report cover also has a printable **Comments** frame from below the fieldwork header to the bottom margin. The **Deployment Sheet** buoy shortcut sits immediately left of **Generate report** in the Print toolbar and remains available before simulation. Chapter bookmarks use explicit destinations for reliable Qt preview navigation.
-
-![Report cover with Comments frame — development capture after RC12; FC4 demonstration](images/report-comments-unreleased.png)
-
-
-> **RC12 test candidate**: Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved. Older screenshots retain their version labels.
-
-French version: [Utilisation de l'application](UseApplication-fr).
-
-This guide describes the version listed on [Home](Home). See [Interface guide](Interface) for constraints, the two levels of tabs, duplication and simulation comparisons.
+This guide describes the workflows for the version stated on [Home](Home). For changes by version, see [History](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md).
 
 ## Quick start
 
@@ -35,23 +16,27 @@ This guide describes the version listed on [Home](Home). See [Interface guide](I
 
 ## Shipped examples
 
-In the `examples/` folder of the binary archive:
+Open the projects in the supplied `examples/demo/` directory:
 
 | File | Usage |
 | --- | --- |
-| `test-1.mooring.sqlite3` | Ready-to-use V2 project — **File → Open mooring** |
-| `mouillage_luckyscale_2021/luckyscale_2021_dyneema.py` | V1 import — luckyscale Dyneema case |
-| `mouillage_microrio_2021_ATALANTE/MICROMOORING2021_atalante.py` | V1 import — MicroRio ATALANTE case |
+| `FC1.mooring.sqlite3` | Native project for exploring Design and simulation. |
+| `FC4.mooring.sqlite3` | More complete line for studying cables, instruments and clamps. |
+| `FC4-current-profile.csv` | Current profile to import into FC4 environmental settings. |
+| `Luckyscale.mooring.sqlite3`, `Microrio.mooring.sqlite3` | Additional ready-to-open native projects. |
+| `FC1.py`, `FC4.py`, `Luckyscale.py`, `Microrio.py` | Examples for V1 import. |
 
-After upgrading from v2.0.12, reload the library (**Library → Reload current library**) to pick up new terminal entries (shackles, ring, Dyneema thimble link).
-
+Use **File > Save As** to retain a variant without replacing the example.
 ## Window size
 
 The application remembers the main window size, position and maximized state when it closes. Restored windows are adjusted to the available screen, including after changing monitors. On first launch, the window opens maximized. Resize it directly with the window borders; global configuration no longer has screen width or height fields. Accepting global configuration does not resize the main window.
 
 ## Project format
 
-The native working format is now an SQLite project file:
+With **surface** reference, the imposed anchor depth is stored in SQLite `project.water_depth` and JSON snapshots. Reopen and save an older project in the application before reading it externally. With **bottom** reference, water depth is an explicit project setting.
+
+
+The native working format is an SQLite project file:
 
 - `*.mooring.sqlite3`
 
@@ -59,6 +44,14 @@ The application also supports:
 
 - JSON export/import for readable project snapshots
 - import/export in the legacy V1 format (`.py` files), with compatibility checks; see the dedicated sections below
+
+
+PDF outputs are working documents, separate from the SQLite project:
+
+- **Report > Generate report** creates a PDF with selectable chapters: figure, charts, summary, segments, inventory, rope markings and recovery/breakage analyses.
+- **Deployment Sheet** creates the A3 preparation sheet with the diagram and field-work forms.
+- In the preview, **Save PDF…** saves the document. Fill field-work forms in a compatible PDF reader; PDFs cannot be reopened as editable mooring projects.
+- The selected **Design** or **Preparation** source determines the exported geometry; see the report instructions below.
 
 ## Several moorings for a cruise
 
@@ -74,11 +67,11 @@ Copied groups preserve fixed lengths, locks, adjustment roles, constraint choice
 
 Cut and paste can be undone separately in their respective mooring tabs. Closing a tab, or the application, asks to save each unsaved mooring; cancelling keeps it open. Save each mooring in its own file. Drag the tabs to reorganize their order. On the next launch, all open moorings are restored in that order and the previously active tab is selected. Discarded edits are not restored; saved projects reopen from their last explicit save. Missing or unreadable files are reported without preventing the other moorings from reopening. Simulations must be run again after reopening.
 
-**RC16:** The close confirmation identifies the mooring using its tab name (for example FC1). A saved filename is shown without its project extension; a new mooring uses its project name or Untitled.
+The close confirmation identifies the mooring using its tab name (for example FC1). A saved filename is shown without its project extension; a new mooring uses its project name or Untitled.
 
 In the simulation **Segments** table, **Static length**, **Design depth** and **Simulated depth** display two decimal places in metres to distinguish short connectors such as shackles.
 
-**RC16:** Static length shows only the current nominal length. Initial-length comparisons remain in the dedicated Preparation tables.
+Static length shows only the current nominal length. Initial-length comparisons remain in the dedicated Preparation tables.
 
 Saved mooring tabs display the filename without its project extension. The tooltip shows the full path and internal project name, which can differ after duplication or Save As. Unsaved tabs display the project name. **Open mooring** and Save share the last selected project directory across tabs and application restarts; cancelling the dialog keeps the previous directory. Duplicating a saved mooring uses its tab name for the copy, even if its internal project name differs. Saving over an existing file honors the overwrite confirmation. If correcting the extension selects a different existing file, a confirmation names that final destination before replacing it. Files open in another tab remain protected.
 
@@ -99,7 +92,7 @@ Current behavior:
 - the `Show library` action opens the spreadsheet-style dock when needed
 - the design workspace also exposes a visual component palette
 
-**RC12 test candidate:** **Library > Show library** uses the same category-tab
+**Library > Show library** uses the same category-tab
 style as the application. Select a complete row, or double-click it to add the
 component. The compact **Filter** field searches names and properties across all
 categories while keeping the current tab open; use its clear button to restore
@@ -108,9 +101,7 @@ use the scrollbars for additional properties. The library stays anchored in the
 main window. Its compact close button turns red on hover; reopen the panel with
 **Library > Show library**. Drag the separator below the panel to adjust its height.
 
-![RC12 library browser (development preview) with category tabs and a compact filter](images/library-browser-unreleased.png)
-
-*RC12 library browser (development preview), with an instrument selected and a compact close button.*
+![component library browser with category tabs and a compact filter](images/component-library-browser.png)
 
 You can add components from the selected library row using:
 
@@ -199,18 +190,32 @@ New library ropes start in `auto`, including drag and drop. Multiple auto ropes 
 
 Length mode changes save immediately. Press **Enter** in any editable text field to apply its values. **Apply changes** is enabled only while text edits are pending. The ajustable role remains available for later seabed-depth revisions after a simulation or project save.
 
+### Scientific targets and cable adjustment
+
+1. Select a float or instrument in **Design**, enter its depth and commit with **Enter** or **Apply changes**.
+2. **Use as scientific target** adopts that depth as an immersion objective; the editor then shows **Keep scientific target** and **Scientific target (m)**. Leave it checked to retain the preparation objective; uncheck to release it.
+3. Editing a target does not automatically resize cables or reposition clamps. The displayed nominal depth can therefore differ from the target.
+4. **Adjust rope lengths…**, in the editor or **Simulate** menu, finds cable lengths that meet the targets after elongation in the selected current. Clamped instruments remain on their original support.
+5. Review adjustable cables, staged locks, residuals and tolerance. **Calculate / Recalculate** does not change the project. **Apply** adopts a valid proposal in Design, updates Preparation and recalculates open scenarios; **Undo** restores the previous state.
+
+**Impose this depth** constrains nominal geometry while building the line. **Keep scientific target** retains an objective for preparation; it does not guarantee the same depth in every simulation with a different current.
+
+![Editor retaining a scientific target](images/design-scientific-target.png)
+
+![Cable selection and preparation settings before calculation](images/adjust-rope-lengths.png)
+
 ### Position constraints and prepared sling lengths
 
 - **Impose this depth** keeps the entered depth (surface reference) or height above seabed (bottom reference) during conception. Uncheck it to let the component follow the line; the field then shows its calculated position in read-only mode. Check it again to impose that position. Existing saved targets remain imposed until released. A free head follows bathymetry changes without resizing fixed ropes. Simulation can still change immersion through elongation and current.
 - A padlock after the component name in the right-hand column identifies an imposed depth, including for clamped instruments; it disappears when the position is released. A padlock beside a rope length identifies a locked length instead. Hover over a segment name, depth or image: below the segment number and length, its tooltip shows the available depth (or height above seabed) and Locked/Free status. Locked rope lengths are identified separately. Tooltips use normal text weight.
 - **Lock this length** protects a prepared fixed rope or sling. Its length appears in the normal text colour between parentheses with a lock marker. Explicitly unlock it before editing its length or changing its mode. Locked ropes cannot be `auto` or `ajustable` and are excluded from automatic adjustments and correction proposals.
 
-**RC12 validation:** locking requires a finite, strictly positive length. NaN and infinite values are rejected before project data is written.
+locking requires a finite, strictly positive length. NaN and infinite values are rejected before project data is written.
 
 - **Apply correction** applies the editor's exact proposed length, with an undo snapshot. **Choose another rope** lets you click an eligible unlocked rope in the affected interval; another interval, a locked rope or an insufficient length is refused. Press **Esc** to cancel selection. Imposed clamped positions must stay within the corrected rope and are preserved by updating their ratios. Discrepancies greater than 1 mm are reported.
 - Adding terminals before or after simulation recalculates an `ajustable` rope in its constrained interval when possible. Otherwise apply a proposed correction; prepared locked slings retain their lengths.
 - Simulation validates the entire design, independently of selection. Incompatible imposed positions, unresolved auto ropes, invalid rope lengths, out-of-support clamps and components outside the water column block calculation with an explanatory dialog. Informational review reminders are separate from blocking errors.
-- **RC12 test candidate:** the main line must end with an **Anchors** component (seabed ballast). Simulation is blocked otherwise: add the anchor or move it to the end of the main line. Clamped instruments do not change this order. An initially zero ballast mass remains allowed so the simulation can recommend a mass.
+- the main line must end with an **Anchors** component (seabed ballast). Simulation is blocked otherwise: add the anchor or move it to the end of the main line. Clamped instruments do not change this order. An initially zero ballast mass remains allowed so the simulation can recommend a mass.
 
 Position constraints and length locks persist through project save/reopen, simulation and library refresh.
 
@@ -243,7 +248,27 @@ For clamped instruments:
   - **Orange** (text + border in the diagram, highlighted field in the inspector) : target is still in-span but may be **stale** after a layout change (rope length, move, absorber) — review **Target depth** and press **Enter** in that field, even when its value is unchanged.
   - Stored target depths are **no longer silently resynced** after layout changes.
 
+## Rope counter calibration
+
+Open **Configuration > Rope counter calibration…**, or **Edit measurement profiles…** in global configuration. Calibration affects workshop measurements and PDF markings; it changes neither physical cable lengths, elongation calculations nor scientific targets.
+
+- For one common correction, edit **Default (unassigned)**: its value is applied to every profile.
+- For individual corrections, edit a named profile: Default returns to 0% and every other correction must be entered explicitly, including 0%, before **OK**. **Enter** commits a field without closing the dialog.
+- **Add profile** adds a measurement profile. Name it, then associate it with exact cable references in **Cable assignments**; no material is guessed from its name and the Excel library is unchanged.
+- **Load saved calibration** replaces the draft with the saved reusable calibration. **OK** saves this project's copy and templates for new projects; other projects retain their own copy. **Cancel** discards the draft.
+
+**Counter length = Design length × ratio**. For example, −2.5% is 0.9750: a 100 m cable gives a 97.5 m counter reading. Marking distances from the top and bottom use the same ratio; the marking tail remains separate.
+
+![Counter measurement profiles](images/rope-counter-profiles.png)
+
+![Explicit cable-to-profile assignments](images/rope-counter-assignments.png)
+
+See also [Modelisation: counter calibration](Modelisation#counter-calibration-by-cable-type).
+
 ## Environmental current profile
+
+Current is a **signed** horizontal component in m/s along a fixed axis. Positive and negative values indicate opposite directions; profiles may reverse with depth. The planar model does not define a geographical bearing. Check imported units and flow direction.
+
 
 Open:
 
@@ -373,39 +398,39 @@ The export prefers exact component names, then unique matches ignoring case, whi
 A custom V1 library may differ from the reference: this check is an aid, not a guarantee. Keep `Library-v1.xls` for V1 compatibility checks; do not load it as a V2 library.
 
 Export requires positive water depth and an anchor last on the main line. V1 accepts at most one clamped instrument per support: split the support before exporting if necessary. Unresolved auto lengths, out-of-water positions or invalid anchor density produce an explained refusal. The exported current profile is limited to the water column, interpolating at the seabed or extending the nearest speed.
-## RC12 test candidate: cache and session recovery
+## Cache and session recovery
 
 **Configuration > Clean cache…** shows the number and size of unused temporary files and asks for confirmation. Open moorings, their undo/redo history, saved files, configuration, logs and referenced session-recovery copies are kept. Unreferenced older recovery copies may contain unsaved work and will be permanently removed if you confirm. Close other instances, including older versions. Locked or inaccessible files are reported.
 
-Normal shutdown removes temporary histories and saved-mooring working copies; files needed for unsaved session recovery are retained. On Windows, configuration lives in `AppData/Local/mooringDesignSimulator`, working databases in `cache`, and logs in `Log`. Settings and sessions from the previous directory remain readable. Logs retain rotation at 5 MB per file with five backups. Recovery warnings distinguish missing files from load failures; use **Help > View Logs** and reopen the original project file. These changes are included in the RC12 test candidate; RC11 retains the previous behavior.
+Normal shutdown removes temporary histories and saved-mooring working copies; files needed for unsaved session recovery are retained. On Windows, configuration lives in `AppData/Local/mooringDesignSimulator`, working databases in `cache`, and logs in `Log`. Settings and sessions from the previous directory remain readable. Logs retain rotation at 5 MB per file with five backups. Recovery warnings distinguish missing files from load failures; use **Help > View Logs** and reopen the original project file.
 
 New configurations leave the project author blank; enter it through **Configuration > Define project**.
 
-![Cache cleanup — RC12 development preview](images/cache-cleanup-unreleased.png)
+![Cache cleanup](images/cache-cleanup-unreleased.png)
 
 On shutdown, old settings and logs are archived under Log/legacy-storage; the duplicated old directory is removed only when empty. Unknown files and recovery databases are kept.
 
-## RC12 test candidate: report and designer improvements
+## Reports and selection
 
-    <h3>Report chapters and field-work forms</h3>
-    <p>Before <b>Report &gt; Generate report</b>, choose the chapters to include. All are selected initially;
+<h3>Report chapters and field-work forms</h3>
+<p>Before <b>Report &gt; Generate report</b>, choose the chapters to include. All are selected initially;
 accepted choices are remembered between projects and application restarts. Select at least one chapter.
 Cancel leaves the preferences unchanged. The Contents sidebar stays visible to the left while browsing. Click a chapter to navigate; the sidebar is not printed. Saved PDFs retain chapter bookmarks for compatible external readers.</p>
-    <p>The first page of both the report and the A3 preparation sheet contains nine blank, fillable PDF fields:
+<p>The first page of both the report and the A3 preparation sheet contains nine blank, fillable PDF fields:
 latitude and longitude for target, final and triangulated positions, plus date, time and operator.
 Use <b>Save PDF…</b>, then fill and save these fields in a compatible PDF reader. The application's preview does not edit them.</p>
-    <p>In <b>Rope Markings</b>, <b>Design length (m)</b> is followed by <b>Measured counter length (m)</b>:
+<p>In <b>Rope Markings</b>, <b>Design length (m)</b> is followed by <b>Measured counter length (m)</b>:
 design length multiplied by the configured counter calibration factor, including cables without instruments.
 No marking tail is added to this length. <b>Measured counter from top/bottom (m)</b> retain the calibrated marking positions;
 the configured tail still applies to marking positions.</p>
-    <h3>Selection, locks and V1 export</h3>
-    <p>Click a segment in Design or an active simulated plan to select and reveal its row in Segments.
+<h3>Selection, locks and V1 export</h3>
+<p>Click a segment in Design or an active simulated plan to select and reveal its row in Segments.
 Clicking a table row focuses the same component in the active plan, including clamped instruments and split cables,
 without changing tabs. The entire selected table row is bold; the previous row returns to normal text. Results remain read-only.</p>
-    <p>In Design, right-click an instrument or an eligible fixed cable and choose <b>Lock 🔒</b> or <b>Unlock 🔓</b>.
+<p>In Design, right-click an instrument or an eligible fixed cable and choose <b>Lock 🔒</b> or <b>Unlock 🔓</b>.
 These actions use the same depth/length rules as the component editor and support Undo/Redo.
 Automatic and adjustable cable lengths cannot be locked. Locked cables retain the padlock using the normal text colour.</p>
-    <p>V1 export prefers exact library names, then unique matches ignoring case, whitespace, hyphens and underscores.
+<p>V1 export prefers exact library names, then unique matches ignoring case, whitespace, hyphens and underscores.
 It writes the exact V1 library spelling without renaming V2 components. Missing or ambiguous names are reported;
 verify these components against the V1 library before importing.</p>
 
@@ -417,17 +442,9 @@ Other floats keep their normal background. Main-line depths are upper-end depths
 clamped instrument depths are attachment positions. The simulation values are unchanged.</li>
 </ul>
 
-### RC12 report preview
+### Report preview
 
-![RC12 chapter selection](images/report-chapters-rc12.png)
-
-*RC12 development preview: all report chapters are selected initially.*
-
-![RC12 persistent Contents sidebar and field-work forms](images/report-contents-rc12.png)
-
-*RC12 development preview with Summary and Segments selected: Contents stays on the left and is not printed. Fill the saved PDF fields in a compatible reader.*
-
-## RC13: prepare rope lengths
+## prepare rope lengths
 
 After validating the design and its static simulation, choose **Simulate > Adjust rope lengths…**. Select **No current** (default) or a current profile. Instrument immersion targets remain locked. Clamped instruments slide along their original cable support to reach their scientific immersion; neither their old ratio nor their distance from the upper end is fixed.
 
@@ -435,23 +452,17 @@ After validating the design and its static simulation, choose **Simulate > Adjus
 2. Red target rows show where the requested immersions cannot be reached. Stage a rope unlock and calculate again. Locking another cable lets the assistant select the next eligible one. Instruments are never unlocked. A clamp cannot leave its original support, and rope lengths must stay positive.
 3. Review the corrected lengths and immersion residuals. **Apply** requires every scientific target within the selected tolerance, after rounding rope lengths to the selected step. Each trial recalculates the whole static equilibrium (up to 50 iterations); changing one length can affect several immersions.
 
-Trials and staged locks do not alter the project. **Cancel**, including calculation cancellation, changes nothing. In RC15, Apply adopts validated preparation as the editable working base, as described below.
+Trials and staged locks do not alter the project. **Cancel**, including calculation cancellation, changes nothing. Apply adopts validated preparation as the editable working base, as described below.
 
-**RC15** — Apply adopts the validated cable lengths, clamp positions and staged rope locks in Design as the new editable working base, preserving scientific targets and instrument depth constraints. The read-only Preparation tab retains the prepared lengths and calculated immersions under tension in its saved scenario. Double-click that tab to rename it. The comparison tables retain scientific targets, achieved immersions and residuals for the saved scenario. SQLite and JSON preserve the working design and preparation evidence. Undo/Redo restores the complete previous/next geometry, preparation and name in one step. Editing Design retains the saved preparation but marks it as needing recalculation. Reopen Adjust rope lengths to replace it with a newly validated preparation.
+Apply adopts the validated cable lengths, clamp positions and staged rope locks in Design as the new editable working base, preserving scientific targets and instrument depth constraints. The read-only Preparation tab retains the prepared lengths and calculated immersions under tension in its saved scenario. Double-click that tab to rename it. The comparison tables retain scientific targets, achieved immersions and residuals for the saved scenario. SQLite and JSON preserve the working design and preparation evidence. Undo/Redo restores the complete previous/next geometry, preparation and name in one step. Editing Design retains the saved preparation but marks it as needing recalculation. Reopen Adjust rope lengths to replace it with a newly validated preparation.
 
-**RC15** — Editing a scientific immersion target keeps it valid and shows its new value beside a blue lock in the designer. Apply changes, then choose Adjust rope lengths to review a new preparation. Calculated positions remain separate from targets; cable lengths and clamp positions remain unchanged until a proposal is validated.
+Editing a scientific immersion target keeps it valid and shows its new value beside a blue lock in the designer. Apply changes, then choose Adjust rope lengths to review a new preparation. Calculated positions remain separate from targets; cable lengths and clamp positions remain unchanged until a proposal is validated.
 
 All instruments appear in the immersion table, including instruments without an imposed depth; Target and Residual are blank for these free instruments. The head reference is retained separately. The drawing and Achieved values use the same recalculated equilibrium in the saved scenario, including elongation. Selecting a cable or instrument in a table focuses its drawing; selecting it in the drawing selects and scrolls its table row. The segment status bar follows this selection, including with detached results.
 
-![Preparation instrument table - five instruments plus the head reference; synthetic example, development after RC13](images/preparation-instruments-unreleased.png)
+Before Generate report or Deployment Sheet, choose Design or a valid saved Preparation as the diagram source. The source determines the geometry automatically; there is no independent elongation checkbox. Design prints the nominal working geometry without elastic elongation. For a simulation report, its result chapters are calculated under the project current profile without elongation and may differ from the nominal diagram because of inclination. The Design Deployment Sheet needs no simulation. Preparation uses the prepared cable lengths and clamp positions and recalculates its saved current scenario including elastic elongation; this does not add elongation to lengths that are already stretched, because prepared lengths are unstretched. Export changes neither saved state. A valid saved Preparation is selected by default for export, with its current scenario shown in the source list; select Design explicitly to export the current working design with the project current profile. Reopening Adjust rope lengths retains the saved current profile. During calculation, the correction counter appears only while adjusting lengths; validation displays the current solver operation. The PDF cover alone identifies the source, geometry and scenario; the A3 sheet repeats this information in its footer. A stale preparation remains visible but cannot be selected for export until recalculated. Report generation is available before running a separate simulation.
 
-**RC16:** Before Generate report or Deployment Sheet, choose Design or a valid saved Preparation as the diagram source. The source determines the geometry automatically; there is no independent elongation checkbox. Design prints the nominal working geometry without elastic elongation. For a simulation report, its result chapters are calculated under the project current profile without elongation and may differ from the nominal diagram because of inclination. The Design Deployment Sheet needs no simulation. Preparation uses the prepared cable lengths and clamp positions and recalculates its saved current scenario including elastic elongation; this does not add elongation to lengths that are already stretched, because prepared lengths are unstretched. Export changes neither saved state. A valid saved Preparation is selected by default for export, with its current scenario shown in the source list; select Design explicitly to export the current working design with the project current profile. Reopening Adjust rope lengths retains the saved current profile. During calculation, the correction counter appears only while adjusting lengths; validation displays the current solver operation. The PDF cover alone identifies the source, geometry and scenario; the A3 sheet repeats this information in its footer. A stale preparation remains visible but cannot be selected for export until recalculated. Report generation is available before running a separate simulation.
-
-![RC16: report source determines the geometry; there is no separate elongation checkbox.](images/report-source-geometry-unreleased.png)
-
-![PDF source and elongation options - development after RC13](images/report-source-unreleased.png)
-
-![Rope preparation assistant - development capture after RC12; FC4 demonstration](images/rope-preparation-unreleased.png)
+![report source determines the geometry; there is no separate elongation checkbox.](images/report-source-and-chapters.png)
 
 ### Reading the preparation comparison
 
@@ -463,29 +474,27 @@ If **Apply** is unavailable, read the reason below the tables: a component outsi
 
 **Project current** means the environmental settings saved in the project. **Current N** means the profile stored with that open simulation. Identical profiles share one choice, labelled with both sources; **No current** remains the default.
 
-Leave **Start a new length reference from this design** unchecked to preserve the initial lengths in comparison tables. It is disabled before the first preparation. On a later cruise, checking it makes Apply replace that length reference with the current design lengths. Scientific immersion targets and the retained head reference do not change.
+Leave **Use current Design lengths for 'Initial reference'** unchecked to preserve the initial lengths in comparison tables. It is disabled before the first preparation. On a later cruise, checking it makes Apply replace that length reference with the current design lengths. Scientific immersion targets and the retained head reference do not change.
 
-![Overall preparation progress - development capture after RC12](images/rope-preparation-progress-unreleased.png)
+![Overall preparation progress](images/rope-preparation-progress-unreleased.png)
 
-The calculation window is painted at zero before processing (RC13).
+The calculation window appears at zero before processing.
 
 ![Preparation progress at zero](images/rope-preparation-progress-zero-unreleased.png)
 
 **Length step (m)** controls cable rounding and **Immersion tolerance (m)** controls the maximum absolute immersion error after rounding. Both default to **0.1 m (10 cm)**. Calculate saves these choices across projects and restarts; editing either field clears the previous proposal and requires recalculation. The cruise reference checkbox remains an explicit, unsaved choice. The PDF captions report the values actually used.
 
-After valid preparation, the **Deployment Sheet** displays the achieved immersions of the saved preparation scenario with the corrected cable lengths, rather than the nominal depths before stretch. This is independent of the active simulation tab. Before preparation, or when the preparation needs recalculation, the sheet uses nominal design geometry and shows the preparation status.
+After valid preparation, the **Deployment Sheet** displays the achieved immersions of the saved preparation scenario with the corrected cable lengths, rather than the nominal depths before stretch. This is independent of the active simulation tab. Choose Design for a nominal sheet. A stale Preparation cannot be selected for export until recalculated.
 
-Prepared FC4 example, development capture after RC12: the head is at 450 m, the first Microcat at 700 m, and the prepared cable at 86.6 m.
 
 ![Deployment Sheet with prepared immersions](images/deployment-prepared-unreleased.png)
 
-### RC13: report figures, profiles and pagination
+### report figures, profiles and pagination
 
-**Mooring Figure** now uses the reported simulation’s immersions: upper ends of main-line components and clamp attachment points. Component proportions and prepared cable lengths are preserved. **Charts** includes **Mooring Profile** for each distinct open scenario, plus **Current Profile** for each nonzero current. Captions identify No current and Current profile N; duplicate profiles are omitted. Backup Profile, Launch Tension and Launch Speed correspond to the primary reported simulation.
+**Mooring Figure** follows the selected source: nominal positions for Design, or the saved scenario’s simulated immersions for Preparation. Depths refer to upper ends of main-line components and clamp attachment points. Component proportions and prepared cable lengths are preserved. **Charts** includes **Mooring Profile** for each distinct open scenario, plus **Current Profile** for each nonzero current. Captions identify No current and Current profile N; duplicate profiles are omitted. Backup Profile, Launch Tension and Launch Speed correspond to the primary reported simulation.
 
 The preparation validation caption appears only on page 1 of the report and the **Deployment Sheet**. Later sheet pages reuse the space of the fieldwork header and preparation caption without changing the component scale or splitting support groups. In **Summary**, a page break separates rope preparation from **Deployment** and keeps **Deployment** and **Recovery** together when recovery information is available.
 
-FC4 examples, development capture after RC12: simulated immersions in the report, mooring/current profiles and a compact continuation sheet.
 
 ![Simulated report figure](images/report-prepared-immersions-unreleased.png)
 
@@ -493,4 +502,4 @@ FC4 examples, development capture after RC12: simulated immersions in the report
 
 ![Deployment Sheet continuation page](images/deployment-continuation-unreleased.png)
 
-**RC15** — Validating a preparation recalculates **No current** and all open **Current** scenarios using the prepared cable lengths and clamp positions. Each Current tab retains its own current profile. Tables, charts and simulated plans use that same saved geometry; **Source** identifies it above the results. Design adopts those prepared lengths and clamp positions as the new editable working base. Scientific targets and initial-length comparisons are retained. Adopted lengths are unstretched; elastic elongation is calculated only in simulation. Subsequent simulations use the valid Preparation; without one they use Design. Design depth and Δz refer to the nominal geometry of the displayed source. Current-induced inclination can move instruments away from their scientific targets. If recalculation fails, outdated results are cleared while the saved preparation is retained.
+Validating a preparation recalculates **No current** and all open **Current** scenarios using the prepared cable lengths and clamp positions. Each Current tab retains its own current profile. Tables, charts and simulated plans use that same saved geometry; **Source** identifies it above the results. Design adopts those prepared lengths and clamp positions as the new editable working base. Scientific targets and initial-length comparisons are retained. Adopted lengths are unstretched; elastic elongation is calculated only in simulation. Subsequent simulations use the valid Preparation; without one they use Design. Design depth and Δz refer to the nominal geometry of the displayed source. Current-induced inclination can move instruments away from their scientific targets. If recalculation fails, outdated results are cleared while the saved preparation is retained.

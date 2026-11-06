@@ -1,6 +1,20 @@
-# Guide du fichier Excel de bibliothèque (`Library-v2.xls`)
+# Guide du fichier Excel de librairie (`Library-v2.xls`)
 
-> **RC13 :** Ouvrir au choix un fichier **.xls** ou **.xlsx** avec **Library > Load new library**. Les deux utilisent les mêmes métadonnées V2, règles de composants et normalisations des valeurs physiques. Le fichier choisi n’est jamais réécrit. Les classeurs de même nom ont des caches distincts `.xls.sqlite3` et `.xlsx.sqlite3`. Les résultats des formules doivent être enregistrés par Excel ou LibreOffice ; les calculs non enregistrés et cellules en erreur sont refusés. Le fichier par défaut reste `Library-v2.xls`. La conversion explicite d’une ancienne librairie produit une copie V2 distincte en `.xls`. Les outils de maintenance qui réécrivent les fichiers XLS ne sont pas des éditeurs XLSX.
+## Ajouter un instrument et recharger la librairie
+
+1. Faire une copie de sauvegarde du classeur utilisé, puis l’ouvrir dans Excel ou LibreOffice. Dans **Instruments**, dupliquer une ligne comparable et donner au nouvel instrument un **Name** unique. Renseigner ses dimensions, sa masse immergée, ses coefficients de traînée et ses possibilités de clampage à partir de données vérifiées ; ne pas déduire une masse sèche d’un volume approximatif.
+2. Copier son image PNG dans le sous-dossier approprié, par exemple `library/Pictures/Instruments/`. Dans **Image file**, saisir le chemin relatif à la librairie, par exemple `\Pictures\Instruments\SBE56.png`. Le nom et l’extension doivent correspondre au fichier ; conserver l’image avec le classeur lorsque la librairie est déplacée.
+3. Enregistrer le classeur, y compris les résultats calculés des formules. Ne pas supprimer la feuille `_MooringMetadata` ni modifier ses identifiants de format.
+4. Dans l’application, choisir **Library > Reload current library** pour recharger le classeur courant, ou **Library > Load new library** pour sélectionner un autre `.xls` ou `.xlsx`.
+5. L’application valide les données et crée ou actualise son cache SQLite : `Library-v2.xls.sqlite3` ou `Library-v2.xlsx.sqlite3`. Ces fichiers sont générés pour l’application ; modifier le classeur source, jamais le cache. Les deux formats ont des caches distincts.
+6. Vérifier le nouvel instrument dans la palette ou **Library > Show library**, puis son image et ses propriétés. Le rechargement resynchronise aussi les composants des mouillages ouverts : vérifier leur géométrie et recalculer les simulations concernées.
+
+![Consultation de la librairie rechargée](images/component-library-browser.png)
+
+[Utilisation](UseApplication-fr) · [Historique](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md)
+
+
+> Ouvrir au choix un fichier **.xls** ou **.xlsx** avec **Library > Load new library**. Les deux utilisent les mêmes métadonnées V2, règles de composants et normalisations des valeurs physiques. Le fichier choisi n’est jamais réécrit. Les classeurs de même nom ont des caches distincts `.xls.sqlite3` et `.xlsx.sqlite3`. Les résultats des formules doivent être enregistrés par Excel ou LibreOffice ; les calculs non enregistrés et cellules en erreur sont refusés. Le fichier par défaut reste `Library-v2.xls`. La conversion explicite d’une ancienne librairie produit une copie V2 distincte en `.xls`. Les outils de maintenance qui réécrivent les fichiers XLS ne sont pas des éditeurs XLSX.
 
 Ce document décrit comment remplir correctement les colonnes du classeur Excel
 `library/Library-v2.xls`, feuille par feuille. Ces valeurs alimentent le cache
@@ -22,7 +36,7 @@ reconnu. La conversion exige une nouvelle destination et ne remplace jamais
 l’original. La conversion Excel exporte les valeurs (y compris les résultats de
 formules), sans conserver les formules ni la mise en forme ; vérifier la copie
 avant utilisation. Les identifiants inconnus et versions incompatibles sont
-refusés. Conserver la bibliothèque V1 originale pour V1.
+refusés. Conserver la librairie V1 originale pour V1.
 Les valeurs de masse et de flottabilité deviennent des magnitudes positives dans
 la copie Excel ; l’original V1 conserve ses valeurs. Les références aux images
 existantes sont adaptées si la copie est enregistrée dans un autre dossier.
@@ -34,12 +48,12 @@ existantes sont adaptées si la copie est enregistrée dans un autre dossier.
 
 - Chaque **onglet** correspond à une famille de composants : `Terminals`, `Floats`,
   `Ropes`, `Instruments`, `Releases`, `Anchors`.
-- Chaque **ligne** (à partir de la ligne 2) est un composant de la bibliothèque.
+- Chaque **ligne** (à partir de la ligne 2) est un composant de la librairie.
 - Le **nom** (`Name`) doit être unique et stable : l'import des projets V1 originaux résout les
   composants par nom, pas par numéro de ligne.
 - Après modification : enregistrer le fichier Excel, puis **Reload current library**
   dans l'application. Les segments déjà présents dans le projet ouvert sont alors
-  resynchronisés depuis la bibliothèque (sauf préférences projet comme le retournement
+  resynchronisés depuis la librairie (sauf préférences projet comme le retournement
   visuel).
 
 ### 1.2 En-têtes reconnus
@@ -74,7 +88,7 @@ Définies dans `physical_constants.py`.
 
 ### 1.4 Convention de signe sur la masse (`mass`)
 
-**Depuis la bibliothèque v2**, toutes les masses dans Excel sont saisies en **valeurs
+**Depuis la librairie v2**, toutes les masses dans Excel sont saisies en **valeurs
 positives**. Le libellé de colonne indique la nature physique :
 
 | Feuille | Colonne | Interprétation |
@@ -129,6 +143,10 @@ $$
 
 où $A$ est `projected_area`, $C_n$ / $C_t$ les coefficients normal et
 tangentiel, $V$ la vitesse du courant et $\alpha$ l'angle du segment.
+
+
+
+Ces expressions donnent les modules des contributions de traînée. Le solveur conserve aussi le signe des vitesses projetées pour orienter les forces normale et tangentielle ; les courants inverses ne se traitent pas par un simple changement de coordonnées. Voir [Modélisation](Modelisation-fr) et [les limites physiques](Issues-fr#limites-physiques).
 
 ### 1.7 Colonnes d'interface
 

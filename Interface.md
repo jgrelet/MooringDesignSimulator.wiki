@@ -1,22 +1,22 @@
 # Interface guide
 
-> **RC16:** **Use current Design lengths for 'Initial reference'** changes the comparison reference. Leave it unchecked for normal recalculations to retain the saved values. If the saved reference is 100 m and Design is 98 m, unchecked keeps 100 m; checked uses 98 m, before the new calculation. Both choices calculate the same prepared lengths and keep the same immersion targets. Only **Apply** saves the reference change; Cancel retains the saved values. The first preparation automatically uses Design lengths, so the option is disabled then.
+> **Use current Design lengths for 'Initial reference'** changes the comparison reference. Leave it unchecked for normal recalculations to retain the saved values. If the saved reference is 100 m and Design is 98 m, unchecked keeps 100 m; checked uses 98 m, before the new calculation. Both choices calculate the same prepared lengths and keep the same immersion targets. Only **Apply** saves the reference change; Cancel retains the saved values. The first preparation automatically uses Design lengths, so the option is disabled then.
 
-> **RC16:** A failed main-line target with no available cable before the next reference produces a **Locked interval** diagnosis. It names both interval endpoints and focuses the first locked eligible cable in the table and Design. Uncheck its staged **Locked** box if it may be adjusted, then recalculate. Changing a cable above that target does not provide an independent length adjustment below it; elastic elongation may require corrections in both intervals even with no current. Locks remain under user control. If the interval only contains cables reserved for seabed-depth adjustment, **Adjustment role** explains the disabled lock control and asks for a role review in Design or another eligible cable instead of suggesting an impossible unlock.
+> A failed main-line target with no available cable before the next reference produces a **Locked interval** diagnosis. It names both interval endpoints and focuses the first locked eligible cable in the table and Design. Uncheck its staged **Locked** box if it may be adjusted, then recalculate. Changing a cable above that target does not provide an independent length adjustment below it; elastic elongation may require corrections in both intervals even with no current. Locks remain under user control. If the interval only contains cables reserved for seabed-depth adjustment, **Adjustment role** explains the disabled lock control and asks for a role review in Design or another eligible cable instead of suggesting an impossible unlock.
 
-> **RC16:** In **Adjust rope lengths**, a selected cable reaching the numerical minimum while targets remain outside tolerance is highlighted as **Minimum reached**, scrolled into view and selected in Design. The diagnostic names the limiting cable and the next cable that would be selected after checking **Locked** for it. Change the staged locks and recalculate; no changes reach the project before **Apply**. A numerical lower bound is not a validated chain or sling length. The target table retains individual residuals; the message summarizes them.
+> In **Adjust rope lengths**, a selected cable reaching the numerical minimum while targets remain outside tolerance is highlighted as **Minimum reached**, scrolled into view and selected in Design. The diagnostic names the limiting cable and the next cable that would be selected after checking **Locked** for it. Change the staged locks and recalculate; no changes reach the project before **Apply**. A numerical lower bound is not a validated chain or sling length. The target table retains individual residuals; the message summarizes them.
 
-> **RC16:** The editable **Conception** tab is renamed **Design**, including return-to-editing commands and report source choices. **Design depth** in Segments remains the nominal start depth (or clamped attachment depth) captured from the selected geometry when simulation runs; **Simulated depth** includes stretch and current-induced inclination. A validated Preparation adopts its geometry into Design. Existing versioned screenshots may still show the former tab name.
+> **Design** is the editable working geometry. **Design depth** in Segments remains the nominal start depth (or clamped attachment depth) captured from the selected geometry when simulation runs; **Simulated depth** includes stretch and current-induced inclination. A validated Preparation adopts its geometry into Design.
 
-> **RC16:** Component tooltips omit dry mass except for anchors, whose dry mass is used to derive submerged weight. Submerged masses remain available for simulation.
+> Component tooltips omit dry mass except for anchors, whose dry mass is used to derive submerged weight. Submerged masses remain available for simulation.
 
-> **RC16:** Clamped instruments always show their numbered names, including free attachments. After a structural edit, attached instruments are numbered immediately after their support, preserving main-line order. Attachment positions and cable lengths are unchanged.
+> Clamped instruments always show their numbered names, including free attachments. After a structural edit, attached instruments are numbered immediately after their support, preserving main-line order. Attachment positions and cable lengths are unchanged.
 
-> **RC14:** The simulation toolbar icon shows a mooring with a green launch arrow. The cable-and-ruler **Adjust rope lengths** shortcut sits immediately after it, before **Deployment Sheet** and **Generate report**. It opens the same assistant as **Simulate > Adjust rope lengths…**.
+> The simulation toolbar icon shows a mooring with a green launch arrow. The cable-and-ruler **Adjust rope lengths** shortcut sits immediately after it, before **Deployment Sheet** and **Generate report**. It opens the same assistant as **Simulate > Adjust rope lengths…**.
 
-> **RC13:** The read-only notice offers **Cancel** or **Go to Design**. A buoy toolbar shortcut opens **Deployment Sheet**, also available under **File > Print**. Environmental current speeds display three decimals while retaining calculation precision.
+> The read-only notice offers **Cancel** or **Go to Design**. A buoy toolbar shortcut opens **Deployment Sheet**, also available under **File > Print**. Environmental current speeds display three decimals while retaining calculation precision.
 
-> **RC12 test candidate**: Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved. Older screenshots retain their version labels.
+> Edit aligns shortcuts on the right; File > Export groups JSON and Mooring Simulator V1; File > Print offers the preparation sheet and Generate report. Global configuration fits its fields and OK/Cancel buttons. New configurations use a 1 m rope marking tail; saved values are preserved.
 
 
 French version: [Guide de l'interface](Interface-fr).
@@ -44,7 +44,7 @@ When a span does not close between imposed positions, the editor proposes the re
 
 Incompatible constraints, invalid lengths, unresolved auto ropes, out-of-support clamps and components outside the water column block simulation.
 
-**RC13:** after a component geometry edit, instruments with imposed nominal depths slide along their original support cable to keep their immersion. An information dialog lists each instrument on its own line. **OK** keeps all changes without individual depth revalidation; **Cancel** restores the entire edit, like Undo. Only targets outside the original support produce a warning, with their target and the support depth limits; correct these attachments before simulation. Free attachments and ratios from validated rope preparation retain their separate rules.
+after a component geometry edit, instruments with imposed nominal depths slide along their original support cable to keep their immersion. An information dialog lists each instrument on its own line. **OK** keeps all changes without individual depth revalidation; **Cancel** restores the entire edit, like Undo. Only targets outside the original support produce a warning, with their target and the support depth limits; correct these attachments before simulation. Free attachments and ratios from validated rope preparation retain their separate rules.
 
 ## Two levels of tabs
 
@@ -108,7 +108,7 @@ Immediately right of **Display** in a read-only plan, choose **ΔZ (m)** **Lengt
 
 **Undock results** moves the reference and current tabs together into a separate window. Selecting a tab there still displays its matching plan. **Dock results** or closing the window restores the whole set. Switching moorings reintegrates the previous mooring's detached results.
 
-In the upcoming version, when results are outdated, click **Run simulation** below the warning on any result page to rerun the current mooring with its current environmental settings. This uses the same action as the toolbar and menu.
+When results are outdated, click **Run simulation** below the warning on any result page to rerun the current mooring with its current environmental settings. This uses the same action as the toolbar and menu.
 
 Switching between **No current** and **Current** tabs retains the selected result page and chart, including in the detached window, so you can compare the same information directly. A right-click or editing gesture on a simulated component reminds you to return to **Design**.
 
@@ -129,13 +129,13 @@ Launch traction and **Max structural anchor wet** account for buoyancy adding to
 
 ## Display, reports and preparation
 
-**RC16:** Switching between Design, No current, Current and Preparation restores the current segment in the diagram and the matching table row, including clamped instruments and detached results. Returning to Design scrolls the selected segment into view without discarding a multiple selection.
+Switching between Design, No current, Current and Preparation restores the current segment in the diagram and the matching table row, including clamped instruments and detached results. Returning to Design scrolls the selected segment into view without discarding a multiple selection.
 
-**RC16:** The last zoom chosen with the slider or numeric field is shared by Design, No current, Current and Preparation views of the current mooring. Recalculated plans and detached results retain that zoom; other open moorings keep their own zoom.
+The last zoom chosen with the slider or numeric field is shared by Design, No current, Current and Preparation views of the current mooring. Recalculated plans and detached results retain that zoom; other open moorings keep their own zoom.
 
 - **Display columns**: choose **1 column** or **2 columns** in Design; the choice persists across restarts.
 
-**RC16:** The last Display choice is shared by Design, No current, Current and Preparation views of the current mooring, including detached results, and survives recalculation. Other open moorings keep their own displayed mode.
+The last Display choice is shared by Design, No current, Current and Preparation views of the current mooring, including detached results, and survives recalculation. Other open moorings keep their own displayed mode.
 
 - Context menu: replace any component, including a clamped instrument, with a component from the same library family; compatible positions, constraints and attachments are preserved.
 - Validate text fields with **Enter**; **Apply changes** is enabled for pending edits. Tooltips explain units and references; a wait cursor accompanies processing.
@@ -145,24 +145,24 @@ Launch traction and **Max structural anchor wet** account for buoyancy adding to
 
 See [Usage](UseApplication) for detailed settings and [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) for the history.
 
-## RC12 test candidate: cache and session recovery
+## cache and session recovery
 
 **Configuration > Clean cache…** shows the number and size of unused temporary files and asks for confirmation. Open moorings, their undo/redo history, saved files, configuration, logs and referenced session-recovery copies are kept. Unreferenced older recovery copies may contain unsaved work and will be permanently removed if you confirm. Close other instances, including older versions. Locked or inaccessible files are reported.
 
-Normal shutdown removes temporary histories and saved-mooring working copies; files needed for unsaved session recovery are retained. On Windows, configuration lives in `AppData/Local/mooringDesignSimulator`, working databases in `cache`, and logs in `Log`. Settings and sessions from the previous directory remain readable. On shutdown, old settings and logs are archived under Log/legacy-storage; the duplicated old directory is removed only when empty. Unknown files and recovery databases are kept. Logs retain rotation at 5 MB per file with five backups. Recovery warnings distinguish missing files from load failures; use **Help > View Logs** and reopen the original project file. These changes are included in the RC12 test candidate; RC11 retains the previous behavior.
+Normal shutdown removes temporary histories and saved-mooring working copies; files needed for unsaved session recovery are retained. On Windows, configuration lives in `AppData/Local/mooringDesignSimulator`, working databases in `cache`, and logs in `Log`. Settings and sessions from the previous directory remain readable. On shutdown, old settings and logs are archived under Log/legacy-storage; the duplicated old directory is removed only when empty. Unknown files and recovery databases are kept. Logs retain rotation at 5 MB per file with five backups. Recovery warnings distinguish missing files from load failures; use **Help > View Logs** and reopen the original project file.
 
 New configurations leave the project author blank; enter it through **Configuration > Define project**.
 
-![Cache cleanup — RC12 development preview](images/cache-cleanup-unreleased.png)
+![Cache cleanup](images/cache-cleanup-unreleased.png)
 
-RC12 test candidate: segment selection is reciprocal between Segments and Design or the active simulated plan, without switching tabs; the entire selected table row is bold. Right-click eligible instruments/fixed cables in Design for Lock/Unlock with Undo/Redo; locked cable lengths retain a padlock with normal text colour.
+segment selection is reciprocal between Segments and Design or the active simulated plan, without switching tabs; the entire selected table row is bold. Right-click eligible instruments/fixed cables in Design for Lock/Unlock with Undo/Redo; locked cable lengths retain a padlock with normal text colour.
 
-## RC14: move a component directly
+## move a component directly
 
 In **Design**, drag a main-line component by its image or name and release it at the blue insertion line. The pointer position determines the move boundary, independently of **After | Before**, which still controls additions from the library. Hold near the top or bottom edge to scroll a long mooring; both diagram columns accept moves.
 
 A support travels with its clamped instruments. Their support relationships and requested immersions are retained; the usual attachment confirmation appears when geometry changes, and cancelling restores the previous design. A clamped instrument cannot be detached or reassigned by this gesture. The moved component stays selected. **Undo/Redo** handles the whole move in one step and results become outdated. Simulated plans remain read-only.
 
-**RC16.** In Design, select a float or instrument and choose <b>Use as scientific target</b> to adopt the displayed depth as an immersion objective, including in a new mooring. This explicit action preserves cable lengths and clamp positions. The editor then shows <b>Keep scientific target</b>; apply target edits before reviewing <b>Adjust rope lengths</b>.
+In Design, select a float or instrument and choose <b>Use as scientific target</b> to adopt the displayed depth as an immersion objective, including in a new mooring. This explicit action preserves cable lengths and clamp positions. The editor then shows <b>Keep scientific target</b>; apply target edits before reviewing <b>Adjust rope lengths</b>.
 
-**RC16.** Drag the Design, No current, Current and Preparation tabs to reorder them. Result tabs can also be reordered in the detached window. New Current scenarios appear before Preparation. Only additional Current scenarios have a close button: Design and No current are base views, and Preparation stays linked to the saved preparation. The chosen order is kept while docking results and refreshing Preparation; it is not saved when reopening the project.
+Drag the Design, No current, Current and Preparation tabs to reorder them. Result tabs can also be reordered in the detached window. New Current scenarios appear before Preparation. Only additional Current scenarios have a close button: Design and No current are base views, and Preparation stays linked to the saved preparation. The chosen order is kept while docking results and refreshing Preparation; it is not saved when reopening the project.

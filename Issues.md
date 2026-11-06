@@ -1,68 +1,42 @@
 # Known issues and limitations
 
-French version: [Problèmes connus et limites](Issues-fr).
+[Version française](Issues-fr). Fixes and changes by version are recorded in the public [CHANGELOG.md](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md). This page explains current limitations and useful checks before reporting a problem.
 
-This page helps distinguish **expected behaviour**, **known software limits**, and what is **not supported** in the current release. It complements [How to use the application](UseApplication) and [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md).
+## Behaviours to understand
 
-To report a problem not listed here: [GitHub issues](https://github.com/jgrelet/MooringDesignSimulator/issues).
-
----
-
-## Expected behaviour (not bugs)
-
-| Situation | Explanation |
+| Situation | Explanation and action |
 | --- | --- |
-| Simulation results marked stale | Any project edit (segments, depths, current, ballast, …) **invalidates** the last run. Start *Simulate → Start simulation* again. |
-| **Orange** target depth on a clamped instrument | After a layout change, the stored depth may still lie inside the support rope but **needs review**. This is intentional: the application no longer changes these values silently. Revalidate target depth in the inspector. |
-| One **auto** rope per depth interval | Several intervals may each contain one auto rope. A second auto rope in the same interval is rejected with a warning. |
-| **Auto** rope becomes **fixed** | Once two known depths bound one auto rope, its length is calculated and fixed. It cannot return to auto mode. |
-| **ajustable** rope after saving | The ajustable role persists through simulation, save, and reopen for later anchor-depth revisions. |
-| PDF export blocked | The embedded preview does not lock the exported file. If another application locks the chosen destination, close that file or save the preview under another name. |
+| Stale results or Preparation | Editing Design, current or physical settings invalidates affected calculations. Rerun simulation or **Adjust rope lengths**; an older preparation remains visible but cannot be exported as valid preparation. |
+| Depth differs from **Scientific target** | The target is an objective, not an imposed simulated depth. Commit the field, then calculate preparation in the intended scenario. A different current may produce a different immersion. |
+| A clamped instrument requires review | Check its original support's limits and length. The application does not silently transfer the instrument to a different cable. |
+| **Apply** disabled in preparation | Read residuals and the diagnostic below the tables. **Minimum reached** identifies a cable at its numerical bound; review its staged lock and the next cable. **Locked interval** identifies a span without an adjustable cable. Cables reserved for bathymetry adjustment remain excluded. A numerical bound is not a validated mechanical length. |
+| No “initial” suffix in Segments lengths | **Static length** shows the current nominal length. Initial-reference comparisons belong to the Preparation tables. |
+| Dry mass absent from a tooltip | Components use supplied submerged masses or buoyancies. Only anchors expose dry mass, converted to submerged mass using their density. |
+| `.xls.sqlite3` or `.xlsx.sqlite3` files | These are generated library caches. Edit the Excel source and reload it, rather than editing the cache. |
+| PDF destination locked | Close it in the external reader or save under another name. The embedded preview does not lock exported PDFs. |
 
----
+## Design and preparation limitations
 
-## Known limitations
+- Only one **auto** cable is allowed in each interval between depth references. Use a fixed length or add a reference to separate intervals. A resolved auto length becomes fixed.
+- Only one cable has the **ajustable** role. Locked lengths remain protected; preparation does not automatically unlock them.
+- Clamped instruments remain on their original support. Adjustment can require several cable intervals; a cable above an instrument does not provide an independent adjustment below it.
+- Accuracy depends on cable discretisation, rounding and convergence. Check the summary and immersion tolerance; compare several **Simulation max rope piece (m)** settings for a sensitive line.
 
-### Design view
+## Physical limitations
 
-- **Compared depths** : Design depth and Simulated depth describe the upper segment end or clamp attachment before and after simulation. See [Modelisation](Modelisation).
-- **Several auto ropes in one interval**: no distribution rule exists, so the editor rejects this choice. Add a fixed-depth reference between the ropes or use a fixed length.
+- The model is static and planar, with elastic elongation and signed horizontal current on a fixed axis. Profiles reversing with depth are supported; under symmetric conditions, reversing current mirrors horizontal geometry while preserving depths and tensions.
+- Independent geographical `u(z)` and `v(z)` components, 3D geometry and full time-domain dynamics are not supported. Imported speed magnitudes alone do not define a geographical bearing.
+- Launch/recovery estimates and anchor recommendations do not replace a dynamic or seabed-holding study: sliding, overturning and sediment holding capacity are not calculated.
 
-### Import and library
+## Imports and component library
 
-- **V1 projects**: an imported auto length becomes fixed only when its depth interval is bounded and unambiguous. Review geometry after import.
-- **Masses**: import auto-detects V1/V2 sign conventions; mixed or manually corrected projects can yield inconsistent results — check inventory and submerged masses.
-- **NetCDF current profiles**: import recognises common variable names; unusual files may need a prior CSV/TXT export.
-- **Version upgrade**: after upgrading from v2.0.12, new library terminals appear only after *Library → Reload current library* (and replacing the `library/` folder if needed).
+- Review names, dimensions, submerged masses and pictures after library edits or V1 import. An approximate instrument dry mass must not replace a known submerged mass.
+- V1 export supports at most one clamped instrument per support; review compatibility warnings and V1 library matches. V1 can skip components absent from its own library.
+- NetCDF import recognises common conventions. For an unrecognised file, prepare CSV/TXT depth and speed data with verified units.
+- Excel formulas require results saved by Excel or LibreOffice. Error cells and missing evaluated formula results are rejected.
 
-### Shipped examples
+## Report a problem
 
-Use the supplied examples to get started:
+Include the version shown by **Help > About**, exact steps, current scenario, a reproducible project and a screenshot of the affected window. Use **Help > View Logs** and remove sensitive information before sharing logs. Report through the [public repository issues](https://github.com/jgrelet/MooringDesignSimulator/issues).
 
-- `examples/demo/FC1.mooring.sqlite3` — open directly ;
-- `examples/demo/Luckyscale.py` and `examples/demo/Microrio.py` — open for **V1 import**.
-
-Legacy example `.mooring.sqlite3` files from older archives **without project metadata** will not open — use the files above.
-
----
-
-## Out of scope in the current release
-
-| Topic | Detail |
-| --- | --- |
-| Full time-domain dynamics | **Static** solver under current + simplified **launch** and **recovery** models — no full 3D hydrodynamic time simulation. |
-| Vector current vs depth | Current is treated as **scalar** along the line; separate `u(z)` / `v(z)` components are not supported. |
-| macOS | On first launch, the system may block a downloaded app: right-click → *Open*, then confirm (see [Installation](Installation)). |
-
----
-
-## Where to read more
-
-| Need | Page |
-| --- | --- |
-| Day-to-day usage | [How to use the application](UseApplication) |
-| Latest changes | [Revision history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) |
-| Physics and solver | [Modelisation](Modelisation), [V1 to V2 evolution](Evolutions) |
-| In-app help | *Help → Help Content* menu |
-
-For contributors: the source repository holds more detailed technical notes (`docs/`), maintained alongside the code.
+See [Use the Application](UseApplication), [Interface guide](Interface), [Modelisation](Modelisation) and [Component library guide](Component-library).

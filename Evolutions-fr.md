@@ -1,6 +1,6 @@
 # Évolutions V1 → V2
 
-> **Préversion de test RC12** : la marge de queue par défaut passe à 1 m pour les nouvelles configurations. Les longueurs de queue enregistrées, y compris les anciennes valeurs de 2,6 m, sont conservées.
+> la marge de queue par défaut passe à 1 m pour les nouvelles configurations. Les longueurs de queue enregistrées, y compris les anciennes valeurs de 2,6 m, sont conservées.
 
 
 Cette page décrit comment **Mooring Design Simulator v2** prolonge l'application V1 originale : architecture, modèle de simulation, restitution et sorties opérationnelles. Elle s'adresse aux contributeurs et aux utilisateurs avancés qui doivent comprendre ce qui a changé dans la chaîne de traitement physique et dans les résultats affichés.
@@ -19,7 +19,7 @@ La V2 s'organise en quatre couches :
 
 1. **IHM (PySide6)** — vue de conception, éditeur de segments, résultats, export PDF
 2. **Persistance projet** — projets SQLite (`*.mooring.sqlite3`), import/export JSON, import V1 `.py`
-3. **Bibliothèque** — source Excel avec cache SQLite
+3. **Librairie** — source Excel avec cache SQLite
 4. **Chaîne de traitement de simulation** — adaptateur → prétraitement → solveur → IHM et rapport
 
 ```text
@@ -67,7 +67,7 @@ Par rapport à la V1, la récurrence des efforts et la formulation de la traîn�
 
 La V1 originale utilisait **1028 kg/m³ en statique**. La V2 adopte une valeur standard unique de **1025 kg/m³ (1,025 g/cm³)** pour toute la chaîne de traitement, avec ou sans courant. Les premières versions de la V2 utilisaient encore 1028 kg/m³ en statique et 1025 kg/m³ pour le lancement et la remontée ; cette différence interne est supprimée.
 
-La nouvelle valeur intervient dans la traînée et les conversions de masse sèche/immergée. Elle peut donc modifier légèrement les tensions, la géométrie sous courant et les masses de lest calculées par rapport aux résultats antérieurs. Les masses immergées saisies directement dans la bibliothèque restent des données de la librairie. Relancer la simulation pour obtenir les résultats avec cette convention ; les anciens projets ne sont pas réécrits automatiquement.
+La nouvelle valeur intervient dans la traînée et les conversions de masse sèche/immergée. Elle peut donc modifier légèrement les tensions, la géométrie sous courant et les masses de lest calculées par rapport aux résultats antérieurs. Les masses immergées saisies directement dans la librairie restent des données de la librairie. Relancer la simulation pour obtenir les résultats avec cette convention ; les anciens projets ne sont pas réécrits automatiquement.
 
 ### Discrétisation des longs câbles et cordages
 
@@ -181,7 +181,7 @@ Le **marquage des câbles et cordages** liste, pour chaque tronçon, les distanc
 | Domaine | Apport V2 |
 | --- | --- |
 | Projets | Persistance SQLite, échange JSON, réouverture avec profil de courant |
-| Bibliothèque | Cache SQLite pour rechargement plus rapide |
+| Librairie | Cache SQLite pour rechargement plus rapide |
 | Courant | Saisie, import CSV/TXT/NetCDF, stockage dans le projet |
 | Chaîne de traitement | Modules explicites : adaptateur / prétraitement / solveur / restitution |
 | Câbles et cordages | `solver_segments` consommés par le solveur ; boucle de couplage d'allongement |
@@ -199,7 +199,7 @@ Le **marquage des câbles et cordages** liste, pour chaque tronçon, les distanc
 
 ## Vérification du modèle
 
-Les résultats dépendent du projet, de la bibliothèque et des réglages. Pour les conventions et l’interprétation, consulter [les conventions de modélisation](Modelisation-fr). Des valeurs obtenues avec une ancienne version ne certifient pas les résultats actuels.
+Les résultats dépendent du projet, de la librairie et des réglages. Pour les conventions et l’interprétation, consulter [les conventions de modélisation](Modelisation-fr). Des valeurs obtenues avec une ancienne version ne certifient pas les résultats actuels.
 
 ## Pages associées
 

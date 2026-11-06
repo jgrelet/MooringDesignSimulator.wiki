@@ -1,6 +1,6 @@
 # Prérequis
 
-Pour utiliser une archive packagée, Python, Conda et Git ne sont pas nécessaires. Extraire les fichiers et conserver la bibliothèque fournie ; voir [Installation](Installation-fr).
+Pour utiliser une archive packagée, Python, Conda et Git ne sont pas nécessaires. Extraire les fichiers et conserver la librairie fournie ; voir [Installation](Installation-fr).
 
 Un environnement de bureau capable d’exécuter une application Qt est nécessaire. Utiliser une archive correspondant au système et à l’architecture de la machine. Le code source reste privé.
 

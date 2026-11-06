@@ -1,6 +1,20 @@
 # Component library Excel guide (`Library-v2.xls`)
 
-> **RC13:** Open either **.xls** or **.xlsx** with **Library > Load new library**. Both use the same V2 metadata, component rules and physical-value normalization. The chosen source is never rewritten. Same-stem workbooks have separate `.xls.sqlite3` and `.xlsx.sqlite3` caches. Formula results must already be saved by Excel or LibreOffice; unresolved calculations and Excel error cells are rejected. The default stays `Library-v2.xls`. Explicit conversion of an older library creates a separate `.xls` V2 copy. Maintainer scripts that rewrite XLS sources are not XLSX editors.
+## Add an instrument and reload the library
+
+1. Back up the workbook you use, then open it in Excel or LibreOffice. In **Instruments**, duplicate a comparable row and assign a unique **Name**. Enter dimensions, submerged mass, drag coefficients and clamp capabilities from verified data; do not infer dry mass from an approximate volume.
+2. Copy the instrument's PNG into the appropriate subdirectory, for example `library/Pictures/Instruments/`. Set **Image file** to a library-relative path such as `\Pictures\Instruments\SBE56.png`. Match the filename and extension exactly; retain the images beside the workbook when moving the library.
+3. Save the workbook, including evaluated formula results. Preserve `_MooringMetadata` and its format identifiers.
+4. In the application, choose **Library > Reload current library** for the current workbook, or **Library > Load new library** to select another `.xls` or `.xlsx`.
+5. The application validates the data and creates or updates its SQLite cache: `Library-v2.xls.sqlite3` or `Library-v2.xlsx.sqlite3`. These are generated application files; edit the source workbook, never the cache. XLS and XLSX have separate caches.
+6. Check the new instrument in the palette or **Library > Show library**, including its picture and properties. Reload also resynchronizes components in open moorings: review their geometry and rerun affected simulations.
+
+![Browsing the reloaded component library](images/component-library-browser.png)
+
+[Use the Application](UseApplication) · [History](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md)
+
+
+> Open either **.xls** or **.xlsx** with **Library > Load new library**. Both use the same V2 metadata, component rules and physical-value normalization. The chosen source is never rewritten. Same-stem workbooks have separate `.xls.sqlite3` and `.xlsx.sqlite3` caches. Formula results must already be saved by Excel or LibreOffice; unresolved calculations and Excel error cells are rejected. The default stays `Library-v2.xls`. Explicit conversion of an older library creates a separate `.xls` V2 copy. Maintainer scripts that rewrite XLS sources are not XLSX editors.
 
 This document explains how to fill the columns in `library/Library-v2.xls`, worksheet
 by worksheet. These values feed the SQLite cache, tooltips, the static simulation,
@@ -114,6 +128,10 @@ $$
 F_n = \tfrac{1}{2}\,\rho_e\,C_n\,A\,V^2\cos^2\alpha, \qquad
 F_t = \tfrac{1}{2}\,\rho_e\,C_t\,A\,V^2\sin^2\alpha
 $$
+
+
+
+These expressions give drag contribution magnitudes. The solver also retains the signs of projected velocities to orient normal and tangential forces; reversing current is not handled by merely changing displayed coordinates. See [Modelisation](Modelisation) and [physical limitations](Issues#physical-limitations).
 
 ### 1.7 UI columns
 

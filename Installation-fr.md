@@ -19,9 +19,9 @@ Conservez ensemble l'exécutable, les dossiers `library/` et `examples/`.
 
 Consulter les [instructions détaillées](https://github.com/jgrelet/MooringDesignSimulator/blob/main/INSTALLATION-fr.md).
 
-## Conserver une bibliothèque V1 lors de la migration
+## Conserver une librairie V1 lors de la migration
 
-Conserver une copie des bibliothèques personnalisées V1. La distribution V2 utilise `library/Library-v2.xls` et `Library-v2.sqlite3`. Pour une ancienne bibliothèque reconnue, utiliser la conversion proposée dans un fichier distinct ; ne pas remplacer son original. Les formats incompatibles sont refusés. Voir [Utilisation](UseApplication-fr).
+Conserver une copie des librairies personnalisées V1. La distribution V2 utilise `library/Library-v2.xls` et génère son cache `Library-v2.xls.sqlite3` au chargement. Un fichier XLSX utilise un cache distinct `.xlsx.sqlite3`. Pour une ancienne librairie reconnue, utiliser la conversion proposée dans un fichier distinct ; ne pas remplacer son original. Les formats incompatibles sont refusés. Voir [Utilisation](UseApplication-fr).
 
 ## Vérifier le téléchargement (SHA-256)
 

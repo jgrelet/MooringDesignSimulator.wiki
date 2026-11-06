@@ -1,22 +1,22 @@
 # Guide de l'interface
 
-> **RC16 :** **Use current Design lengths for 'Initial reference'** choisit la référence de comparaison. Laisser la case décochée pour les recalculs habituels conserve les valeurs enregistrées. Avec une référence de 100 m et un Design de 98 m, décochée conserve 100 m ; cochée utilise 98 m, avant le nouveau calcul. Les deux choix calculent les mêmes longueurs préparées et conservent les mêmes objectifs d’immersion. Seul **Apply** enregistre ce changement ; Cancel conserve les valeurs enregistrées. La première préparation utilise automatiquement les longueurs de Design ; la case est donc grisée dans ce cas.
+> **Use current Design lengths for 'Initial reference'** choisit la référence de comparaison. Laisser la case décochée pour les recalculs habituels conserve les valeurs enregistrées. Avec une référence de 100 m et un Design de 98 m, décochée conserve 100 m ; cochée utilise 98 m, avant le nouveau calcul. Les deux choix calculent les mêmes longueurs préparées et conservent les mêmes objectifs d’immersion. Seul **Apply** enregistre ce changement ; Cancel conserve les valeurs enregistrées. La première préparation utilise automatiquement les longueurs de Design ; la case est donc grisée dans ce cas.
 
-> **RC16 :** Une cible de la ligne principale hors tolérance sans câble disponible avant la référence suivante produit un diagnostic **Locked interval**. Il nomme les deux bornes et sélectionne le premier câble éligible verrouillé dans la table et Design. Décocher son verrou proposé **Locked** si ce câble peut être ajusté, puis recalculer. Modifier un câble au-dessus de cette cible ne fournit pas de réglage indépendant en dessous ; l’allongement peut exiger des corrections dans les deux intervalles, même sans courant. Les verrous restent sous le contrôle de l’utilisateur. Si l’intervalle ne contient que des câbles réservés à l’ajustement de bathymétrie, **Adjustment role** explique le verrou grisé et demande de revoir le rôle dans Design ou de rendre un autre câble éligible disponible, sans proposer un déverrouillage impossible.
+> Une cible de la ligne principale hors tolérance sans câble disponible avant la référence suivante produit un diagnostic **Locked interval**. Il nomme les deux bornes et sélectionne le premier câble éligible verrouillé dans la table et Design. Décocher son verrou proposé **Locked** si ce câble peut être ajusté, puis recalculer. Modifier un câble au-dessus de cette cible ne fournit pas de réglage indépendant en dessous ; l’allongement peut exiger des corrections dans les deux intervalles, même sans courant. Les verrous restent sous le contrôle de l’utilisateur. Si l’intervalle ne contient que des câbles réservés à l’ajustement de bathymétrie, **Adjustment role** explique le verrou grisé et demande de revoir le rôle dans Design ou de rendre un autre câble éligible disponible, sans proposer un déverrouillage impossible.
 
-> **RC16 :** Dans **Adjust rope lengths**, un câble sélectionné arrivé à la borne numérique minimale sans respecter les cibles est signalé par **Minimum reached**, révélé par défilement et sélectionné dans Design. Le diagnostic nomme le câble bloquant et le suivant qui serait sélectionné en cochant **Locked** pour celui-ci. Modifier les verrous proposés et recalculer ; le projet ne change qu’après **Apply**. Une borne numérique n’est pas une longueur de chaîne ou d’élingue validée. Les écarts individuels restent dans la table et le message les résume.
+> Dans **Adjust rope lengths**, un câble sélectionné arrivé à la borne numérique minimale sans respecter les cibles est signalé par **Minimum reached**, révélé par défilement et sélectionné dans Design. Le diagnostic nomme le câble bloquant et le suivant qui serait sélectionné en cochant **Locked** pour celui-ci. Modifier les verrous proposés et recalculer ; le projet ne change qu’après **Apply**. Une borne numérique n’est pas une longueur de chaîne ou d’élingue validée. Les écarts individuels restent dans la table et le message les résume.
 
-> **RC16 :** L’onglet modifiable **Conception** devient **Design**, ainsi que les commandes de retour à l’édition et les choix de source des rapports. **Design depth** dans Segments reste la profondeur nominale de début de segment (ou de fixation d’un instrument clampé), capturée dans la géométrie choisie au lancement du calcul ; **Simulated depth** inclut l’allongement et l’inclinaison sous courant. Une Preparation validée est adoptée dans Design. Les captures de versions antérieures peuvent encore montrer l’ancien nom.
+> **Design** est la géométrie de travail modifiable. **Design depth** dans Segments reste la profondeur nominale de début de segment (ou de fixation d’un instrument clampé), capturée dans la géométrie choisie au lancement du calcul ; **Simulated depth** inclut l’allongement et l’inclinaison sous courant. Une Preparation validée est adoptée dans Design.
 
-> **RC16 :** Les info-bulles des composants n’affichent pas de masse sèche, sauf pour les lests dont la masse sèche sert à calculer le poids immergé. Les masses immergées restent disponibles pour la simulation.
+> Les info-bulles des composants n’affichent pas de masse sèche, sauf pour les lests dont la masse sèche sert à calculer le poids immergé. Les masses immergées restent disponibles pour la simulation.
 
-> **RC16 :** Les instruments clampés affichent toujours leur libellé numéroté, même sans profondeur imposée. Après une modification de structure, ils sont numérotés juste après leur support, sans changer l’ordre de la ligne principale, les positions de clampage ni les longueurs des câbles.
+> Les instruments clampés affichent toujours leur libellé numéroté, même sans profondeur imposée. Après une modification de structure, ils sont numérotés juste après leur support, sans changer l’ordre de la ligne principale, les positions de clampage ni les longueurs des câbles.
 
-> **RC14 :** L’icône de simulation représente un mouillage avec une flèche verte de lancement. Le raccourci câble et règle **Adjust rope lengths** se trouve juste après, avant **Deployment Sheet** et **Generate report**. Il ouvre le même assistant que **Simulate > Adjust rope lengths…**.
+> L’icône de simulation représente un mouillage avec une flèche verte de lancement. Le raccourci câble et règle **Adjust rope lengths** se trouve juste après, avant **Deployment Sheet** et **Generate report**. Il ouvre le même assistant que **Simulate > Adjust rope lengths…**.
 
-> **RC13 :** Le message de lecture seule propose **Cancel** ou **Go to Design**. Un raccourci avec une icône de flottabilité ouvre **Deployment Sheet**, également dans **File > Print**. Les vitesses du courant sont affichées avec trois décimales sans modifier la précision du calcul.
+> Le message de lecture seule propose **Cancel** ou **Go to Design**. Un raccourci avec une icône de flottabilité ouvre **Deployment Sheet**, également dans **File > Print**. Les vitesses du courant sont affichées avec trois décimales sans modifier la précision du calcul.
 
-> **Préversion de test RC12** : Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
+> Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
 
 
 English version: [Interface guide](Interface).
@@ -44,7 +44,7 @@ En cas d'écart entre deux positions imposées, l'éditeur propose la longueur f
 
 Les contraintes incompatibles, longueurs invalides, câbles auto non résolus, clamps hors support et composants hors de l’eau bloquent la simulation.
 
-**RC13 :** après une modification de géométrie d’un composant, les instruments à profondeur nominale imposée glissent sur leur câble support d’origine pour conserver leur immersion. Une confirmation informative présente un instrument par ligne. **OK** conserve les changements sans revalidation individuelle des profondeurs ; **Cancel** annule toute la modification, comme Annuler. Seules les cibles hors du support d’origine déclenchent un avertissement, avec leur profondeur et les limites du support ; corriger ces attaches avant simulation. Les attaches libres et les ratios issus d’une préparation de câbles validée conservent leurs règles distinctes.
+après une modification de géométrie d’un composant, les instruments à profondeur nominale imposée glissent sur leur câble support d’origine pour conserver leur immersion. Une confirmation informative présente un instrument par ligne. **OK** conserve les changements sans revalidation individuelle des profondeurs ; **Cancel** annule toute la modification, comme Annuler. Seules les cibles hors du support d’origine déclenchent un avertissement, avec leur profondeur et les limites du support ; corriger ces attaches avant simulation. Les attaches libres et les ratios issus d’une préparation de câbles validée conservent leurs règles distinctes.
 
 ## Deux niveaux d'onglets
 
@@ -61,7 +61,7 @@ La sauvegarde et le rapport concernent le mouillage actif. Fermer un onglet ou l
 
 ## Remplacer un composant
 
-Dans **Design**, faire un clic droit sur un composant, choisir **Replace component type...**, puis sélectionner son remplaçant dans la bibliothèque. Seule la même famille de composants est proposée. Toutes les familles sont concernées, ainsi que les instruments clampés. Le segment conserve sa position et ses contraintes ; les cordages conservent aussi leurs longueurs et leurs instruments clampés compatibles. Un instrument clampé conserve son support et sa position de fixation. Le nouveau composant fournit ses propriétés physiques et son image. Une fixation incompatible est refusée. Appuyer sur **Échap** pour annuler ; le remplacement peut être annulé par **Undo**.
+Dans **Design**, faire un clic droit sur un composant, choisir **Replace component type...**, puis sélectionner son remplaçant dans la librairie. Seule la même famille de composants est proposée. Toutes les familles sont concernées, ainsi que les instruments clampés. Le segment conserve sa position et ses contraintes ; les cordages conservent aussi leurs longueurs et leurs instruments clampés compatibles. Un instrument clampé conserve son support et sa position de fixation. Le nouveau composant fournit ses propriétés physiques et son image. Une fixation incompatible est refusée. Appuyer sur **Échap** pour annuler ; le remplacement peut être annulé par **Undo**.
 
 ## Dupliquer un mouillage ou réutiliser une portion de ligne
 
@@ -129,42 +129,42 @@ La traction de mise à l’eau et **Max structural anchor wet** tiennent compte 
 
 ## Affichage, rapports et préparation
 
-**RC16 :** Passer entre Design, No current, Current et Preparation rétablit le segment courant dans le dessin et la ligne correspondante du tableau, y compris pour les instruments clampés et les résultats détachés. Revenir à Design fait défiler la vue jusqu’au segment sélectionné sans supprimer une sélection multiple.
+Passer entre Design, No current, Current et Preparation rétablit le segment courant dans le dessin et la ligne correspondante du tableau, y compris pour les instruments clampés et les résultats détachés. Revenir à Design fait défiler la vue jusqu’au segment sélectionné sans supprimer une sélection multiple.
 
-**RC16 :** Le dernier zoom choisi avec le curseur ou le champ numérique est partagé entre les vues Design, No current, Current et Preparation du mouillage en cours. Les plans recalculés et les résultats détachés conservent ce zoom ; les autres mouillages ouverts gardent leur propre zoom.
+Le dernier zoom choisi avec le curseur ou le champ numérique est partagé entre les vues Design, No current, Current et Preparation du mouillage en cours. Les plans recalculés et les résultats détachés conservent ce zoom ; les autres mouillages ouverts gardent leur propre zoom.
 
 - **Display columns** : choisir **1 column** ou **2 columns** dans Design ; le choix est conservé au redémarrage.
 
-**RC16 :** Le dernier choix Display est partagé entre les vues Design, No current, Current et Preparation du mouillage en cours, y compris les résultats détachés, et reste conservé après recalcul. Les autres mouillages ouverts gardent leur propre mode d’affichage.
+Le dernier choix Display est partagé entre les vues Design, No current, Current et Preparation du mouillage en cours, y compris les résultats détachés, et reste conservé après recalcul. Les autres mouillages ouverts gardent leur propre mode d’affichage.
 
 - Menu contextuel : remplacer tout composant, y compris un instrument clampé, par un composant de la même famille de la librairie ; les positions, contraintes et fixations compatibles sont conservées.
 - Valider les champs texte avec **Entrée** ; **Apply changes** est actif quand des modifications restent à valider. Les infobulles expliquent les unités et les références ; le curseur d'attente accompagne les traitements.
 - **Report > Generate report** ouvre l'aperçu intégré, avec **Save PDF…** et **Print…**. Le rapport liste les profils de courant ouverts sous forme de tableaux profondeur/vitesse.
-- **File > Print > Deployment Sheet…** prépare une fiche A3 avant simulation, avec noms d'instruments et champs S/N définis par la bibliothèque.
-- L'import/export V1 dispose de contrôles de compatibilité ; vérifier les noms dans la bibliothèque V1 pour éviter des composants omis lors de l'import dans V1.
+- **File > Print > Deployment Sheet…** prépare une fiche A3 avant simulation, avec noms d'instruments et champs S/N définis par la librairie.
+- L'import/export V1 dispose de contrôles de compatibilité ; vérifier les noms dans la librairie V1 pour éviter des composants omis lors de l'import dans V1.
 
 Voir [Utilisation](UseApplication-fr) pour les réglages détaillés et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) pour l'historique.
 
-## Préversion de test RC12 : cache et reprise de session
+## cache et reprise de session
 
 **Configuration > Clean cache…** affiche le nombre et la taille des fichiers temporaires inutilisés et demande confirmation. Les mouillages ouverts, leur historique Annuler/Rétablir, les fichiers enregistrés, la configuration, les journaux et les copies référencées pour la reprise de session sont conservés. Les anciennes copies de récupération non référencées peuvent contenir du travail non enregistré et seront supprimées définitivement si vous confirmez. Fermer les autres instances, y compris les anciennes versions. Un fichier verrouillé ou inaccessible est signalé.
 
-À la fermeture normale, les historiques temporaires et les copies de travail des mouillages enregistrés sont supprimés ; les copies nécessaires à une reprise non enregistrée restent conservées. Sous Windows, la configuration se trouve dans `AppData/Local/mooringDesignSimulator`, les bases de travail dans `cache` et les journaux dans `Log`. Les paramètres et sessions de l’ancien dossier restent lisibles. Les journaux gardent une rotation de 5 Mo par fichier avec cinq sauvegardes. Une erreur de reprise distingue un fichier manquant d’un échec de lecture ; consulter **Help > View Logs** et rouvrir le fichier original. Ces changements sont inclus dans la préversion de test RC12 ; RC11 conserve le comportement précédent.
+À la fermeture normale, les historiques temporaires et les copies de travail des mouillages enregistrés sont supprimés ; les copies nécessaires à une reprise non enregistrée restent conservées. Sous Windows, la configuration se trouve dans `AppData/Local/mooringDesignSimulator`, les bases de travail dans `cache` et les journaux dans `Log`. Les paramètres et sessions de l’ancien dossier restent lisibles. Les journaux gardent une rotation de 5 Mo par fichier avec cinq sauvegardes. Une erreur de reprise distingue un fichier manquant d’un échec de lecture ; consulter **Help > View Logs** et rouvrir le fichier original.
 
 Les nouvelles configurations laissent l’auteur du projet vide ; le renseigner via **Configuration > Define project**.
 
-![Nettoyage du cache — aperçu de développement RC12](images/cache-cleanup-unreleased.png)
+![Nettoyage du cache](images/cache-cleanup-unreleased.png)
 
 À la fermeture, les anciens paramètres et journaux sont archivés dans Log/legacy-storage ; l’ancien dossier dupliqué est supprimé uniquement s’il est vide. Les fichiers inconnus et les bases de récupération sont conservés.
 
-Préversion de test RC12 : la sélection est réciproque entre Segments et Design ou le plan simulé actif, sans changement d'onglet ; toute la ligne sélectionnée est en gras. Un clic droit sur un instrument ou un câble fixe éligible dans Design donne accès à Lock/Unlock avec Undo/Redo ; les longueurs verrouillées conservent un cadenas avec une couleur de texte normale.
+la sélection est réciproque entre Segments et Design ou le plan simulé actif, sans changement d'onglet ; toute la ligne sélectionnée est en gras. Un clic droit sur un instrument ou un câble fixe éligible dans Design donne accès à Lock/Unlock avec Undo/Redo ; les longueurs verrouillées conservent un cadenas avec une couleur de texte normale.
 
-## RC14 : déplacer directement un composant
+## déplacer directement un composant
 
 Dans **Design**, faire glisser un composant de la ligne principale par son image ou son nom, puis le déposer sur la ligne bleue d'insertion. Le curseur détermine la position, indépendamment de **After | Before**, qui reste utilisé pour les ajouts depuis la librairie. Maintenir le curseur près du bord supérieur ou inférieur pour faire défiler un long mouillage ; les deux colonnes acceptent les déplacements.
 
 Un câble support se déplace avec ses instruments clampés. Leurs supports et immersions demandées sont conservés ; la confirmation habituelle apparaît si la géométrie change, et son annulation restaure la conception précédente. Ce geste ne détache pas un instrument clampé et ne change pas son support. Le composant déplacé reste sélectionné. **Undo/Redo** annule ou rétablit tout le déplacement en une opération ; les résultats deviennent périmés. Les plans simulés restent en lecture seule.
 
-**RC16.** Dans Design, choisir un flotteur ou un instrument puis <b>Use as scientific target</b> pour utiliser la profondeur affichée comme objectif d’immersion, y compris dans un nouveau mouillage. Cette action conserve les longueurs des câbles et les positions des clamps. L’éditeur affiche ensuite <b>Keep scientific target</b> ; valider les modifications avant de choisir <b>Adjust rope lengths</b>.
+Dans Design, choisir un flotteur ou un instrument puis <b>Use as scientific target</b> pour utiliser la profondeur affichée comme objectif d’immersion, y compris dans un nouveau mouillage. Cette action conserve les longueurs des câbles et les positions des clamps. L’éditeur affiche ensuite <b>Keep scientific target</b> ; valider les modifications avant de choisir <b>Adjust rope lengths</b>.
 
-**RC16.** Glisser les onglets Design, No current, Current et Preparation pour les réorganiser. Les résultats peuvent aussi être réorganisés dans la fenêtre détachée. Les nouveaux scénarios Current apparaissent avant Preparation. Seuls les scénarios Current supplémentaires ont un bouton de fermeture : Design et No current sont des vues de base, et Preparation reste liée à la préparation enregistrée. L’ordre choisi est conservé lors du réancrage des résultats et de l’actualisation de Preparation ; il n’est pas enregistré pour la réouverture du projet.
+Glisser les onglets Design, No current, Current et Preparation pour les réorganiser. Les résultats peuvent aussi être réorganisés dans la fenêtre détachée. Les nouveaux scénarios Current apparaissent avant Preparation. Seuls les scénarios Current supplémentaires ont un bouton de fermeture : Design et No current sont des vues de base, et Preparation reste liée à la préparation enregistrée. L’ordre choisi est conservé lors du réancrage des résultats et de l’actualisation de Preparation ; il n’est pas enregistré pour la réouverture du projet.
