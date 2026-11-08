@@ -1,6 +1,6 @@
 # Mooring Design Simulator — Wiki
 
-Mooring Design Simulator est issu du travail d’Arnaud Le Fur, alors élève ingénieur, réalisé en 2014 au LOPS de l’Ifremer dans le cadre du stage « Développement et validation d’un logiciel de simulation de ligne de mouillage ». Ce travail avait pour objectif de remplacer deux logiciels utilisés par la communauté océanographique, tous deux développés en MATLAB : Runmoor et Mooring Design and Dynamics (MDD). Cette première version, écrite en Python 2 avec Qt4, n’étant plus maintenable et présentant certaines limitations, nous avons entrepris de reprendre son développement sous Python 3.14 et PySide6.
+Mooring Design Simulator est issu du travail d’Arnaud Le Fur, alors élève ingénieur, réalisé en 2014 au [Laboratoire d’Océanographie Physique et Spatiale (LOPS)](https://www.umr-lops.fr/) de l’Ifremer dans le cadre du stage « Développement et validation d’un logiciel de simulation de ligne de mouillage ». Ce travail avait pour objectif de remplacer deux logiciels utilisés par la communauté océanographique, tous deux développés en MATLAB : Runmoor et Mooring Design and Dynamics (MDD). Cette première version, écrite en Python 2 avec Qt4, n’étant plus maintenable et présentant certaines limitations, nous avons entrepris de reprendre son développement sous Python 3.14 et PySide6.
 
 À la fin des années 1990, les calculs nécessaires à la conception d’un mouillage étaient généralement réalisés à l’aide de routines MATLAB. Le dessin du plan pouvait toutefois encore être réalisé à la main, comme l’illustre le document ci-dessous.
 
@@ -9,6 +9,14 @@ Mooring Design Simulator est issu du travail d’Arnaud Le Fur, alors élève in
 </p>
 
 <p align="center"><em>Exemple historique de plan de mouillage PIRATA.</em></p>
+
+### Actualités
+
+Une réécriture expérimentale en Rust, **mds-gui**, est disponible pour Windows et Linux. Elle vise à accélérer les calculs et à simplifier l’installation grâce à une application native qui fonctionne sans environnement Python.
+
+Cette version est encore en cours de validation ; son interface utilisateur (UI) reprend celle de Python V2, mais certaines fonctionnalités peuvent différer de celles de la version Python.
+
+Il suffit de copier le binaire dans le même dossier que Python v2 pour qu’il utilise les mêmes fichiers de librairie et d’exemples.
 
 ## Documentation
 
