@@ -1,6 +1,6 @@
 # Mooring Design Simulator — Wiki
 
-Mooring Design Simulator originated from the work of Arnaud Le Fur, then an engineering student, during a 2014 internship at Ifremer’s LOPS laboratory entitled “Développement et validation d’un logiciel de simulation de ligne de mouillage” (“Development and validation of software for simulating mooring lines”). The aim was to replace two MATLAB programs used by the oceanographic community: Runmoor and Mooring Design and Dynamics (MDD). With the original Python 2 and Qt4 version no longer maintainable and subject to certain limitations, we have resumed its development using Python 3.14 and PySide6.
+Mooring Design Simulator originated from the work of Arnaud Le Fur, then an engineering student, during a 2014 internship at Ifremer’s **Laboratoire d’Océanographie Physique et Spatiale** [(LOPS)](https://www.umr-lops.fr/) entitled “Développement et validation d’un logiciel de simulation de ligne de mouillage” (“Development and validation of software for simulating mooring lines”). The aim was to replace two MATLAB programs used by the oceanographic community: Runmoor and Mooring Design and Dynamics (MDD). With the original Python 2 and Qt4 version no longer maintainable and subject to certain limitations, we have resumed its development using Python 3.14 and PySide6.
 
 In the late 1990s, the calculations needed to design a mooring were generally performed using MATLAB routines. Mooring diagrams could still be drawn by hand, as illustrated by the historical document below.
 
@@ -9,6 +9,14 @@ In the late 1990s, the calculations needed to design a mooring were generally pe
 </p>
 
 <p align="center"><em>Historical example of a PIRATA mooring deployment plan.</em></p>
+
+### News
+
+An experimental rewrite in Rust, **mds-gui**, is available for Windows and Linux. It aims to speed up calculations and simplify installation through a native application that runs without a Python environment.
+
+This version is still undergoing validation; the user interface (UI) is modeled after the Python V2, but some features may differ from those of the Python version.
+
+Simply copy the binary to the same folder as Python v2, and it will use the same library and example files.
 
 ## Documentation
 
