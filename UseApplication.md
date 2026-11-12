@@ -177,7 +177,7 @@ Notes:
 
 ### Editing and rope markings
 
-**Visual scale...** in the segment context menu applies to all occurrences of that model in the current project, including PDF rendering, with undo/redo. It changes neither library data nor physical dimensions.
+**Visual scale...** in the segment context menu applies to all occurrences of that model in the current project, including PDF rendering, with undo/redo. It changes neither library data nor physical dimensions. New insertions keep the scale from the current library (empty means 1), even when older occurrences retain another saved scale. To harmonize them, select **Visual scale...** and enter the desired value for all occurrences already in the project.
 
 In the clamp dialog, Target depth and Clamp ratio update each other; the last field edited determines placement. The configured rope-marking tail initializes placement. Depth-review alerts depend on changes to the support’s top depth or length; unrelated settings do not rewrite depths or trigger review. Applying unchanged values acknowledges a reviewed position without moving the instrument.
 

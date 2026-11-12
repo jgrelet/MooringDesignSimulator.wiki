@@ -173,7 +173,7 @@ Notes :
 
 ### Édition et marquage
 
-**Visual scale...** dans le menu contextuel d’un segment modifie toutes les occurrences du même modèle dans le projet, y compris dans le PDF, avec annuler/rétablir. Les données de librairie et les dimensions physiques ne changent pas.
+**Visual scale...** dans le menu contextuel d’un segment modifie toutes les occurrences du même modèle dans le projet, y compris dans le PDF, avec annuler/rétablir. Les données de librairie et les dimensions physiques ne changent pas. Les nouvelles insertions conservent l’échelle de la librairie actuelle (vide signifie 1), même si les occurrences plus anciennes ont une autre échelle enregistrée. Pour les harmoniser, choisir **Visual scale...** et saisir la valeur souhaitée pour toutes les occurrences déjà présentes dans le projet.
 
 Dans la fenêtre de fixation, Target depth et Clamp ratio se mettent à jour mutuellement ; le dernier champ modifié détermine la position. La marge de marquage configurée initialise le placement. Les alertes de profondeur dépendent des changements de profondeur haute ou de longueur du support ; les réglages sans effet géométrique ne réécrivent pas les profondeurs et ne déclenchent pas de contrôle. Appliquer les valeurs inchangées confirme une position vérifiée sans déplacer l’instrument.
 

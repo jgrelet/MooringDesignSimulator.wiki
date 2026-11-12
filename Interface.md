@@ -85,6 +85,16 @@ When a span does not close between imposed positions, the editor proposes the re
 
 Upcoming for RC17: nominal Design corrections use a **0.1 m** length step. Residuals up to **0.05 m** are accepted; proposed final lengths are rounded to 0.1 m. A 3 cm discrepancy therefore requires no correction. The immersion tolerance in **Adjust rope lengths** remains independently configurable.
 
+Upcoming for RC17: Keep **Apply correction to segment …** for an individual change, or choose **Correct all rope lengths…** to review the complete batch. The preview lists current and corrected lengths at 0.1 m precision. **Apply** commits the whole batch in one Undo/Redo step; **Cancel** leaves the design unchanged. A blocked interval, an invalid attachment or an intervening design edit prevents the complete batch from being applied. Cable locks, imposed depths and the direction of compensation after a manual length edit remain respected. This nominal Design correction is separate from simulation-based **Adjust rope lengths**.
+
+![Individual and global correction buttons in the Component editor.](images/correction-buttons-rc17.png)
+
+Individual and global correction buttons in the Component editor.
+
+![Real offscreen preview on a synthetic design with ten cable intervals. No changes are made before Apply.](images/rope-correction-batch-rc17.png)
+
+Real offscreen preview on a synthetic design with ten cable intervals. No changes are made before Apply.
+
 Incompatible constraints, invalid lengths, unresolved auto ropes, out-of-support clamps and components outside the water column block simulation.
 
 after a component geometry edit, instruments with imposed nominal depths slide along their original support cable to keep their immersion. An information dialog lists each instrument on its own line. **OK** keeps all changes without individual depth revalidation; **Cancel** restores the entire edit, like Undo. Only targets outside the original support produce a warning, with their target and the support depth limits; correct these attachments before simulation. Free attachments and ratios from validated rope preparation retain their separate rules.
