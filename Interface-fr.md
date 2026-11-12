@@ -185,11 +185,11 @@ Le passage entre **No current** et les onglets **Current** conserve la page de r
 
 **Mooring Profile** suit la géométrie des tronçons du solveur. Les marqueurs des flotteurs et des instruments, y compris ceux clampés à l’intérieur d’un cordage, se trouvent sur ce tracé dans les graphiques et les rapports.
 
-Dans **Mooring Profile**, le marqueur d’un flotteur ou d’un instrument de la ligne principale utilise la profondeur du début du segment affichée dans **Simulated depth** ; un instrument clampé utilise la profondeur de sa fixation. Les informations de survol évitent les libellés des instruments en choisissant le côté disponible ou en se décalant verticalement, et affichent les coordonnées avec deux décimales. Les points intermédiaires d’un cordage indiquent la profondeur locale du tronçon du solveur sur la courbe, plutôt que celle du début du cordage entier.
+Dans **Mooring Profile**, le marqueur d’un flotteur ou d’un instrument de la ligne principale utilise la profondeur du début du segment affichée dans **Simulated depth** ; un instrument clampé utilise la profondeur de sa fixation. Les informations de survol évitent les libellés des instruments en choisissant le côté disponible ou en se décalant verticalement, et affichent les coordonnées avec une décimale (à venir pour RC17). Les points intermédiaires d’un cordage indiquent la profondeur locale du tronçon du solveur sur la courbe, plutôt que celle du début du cordage entier.
 
 ### Relier le diagramme, les tableaux et les graphes
 
-- **Segments** distingue **Design depth** et **Simulated depth** à l'extrémité haute du segment, ou à l'attache d'un instrument clampé. Les deux utilisent la référence du projet et affichent deux décimales.
+- **Segments** distingue **Design depth** et **Simulated depth** à l'extrémité haute du segment, ou à l'attache d'un instrument clampé. Les deux utilisent la référence du projet et affichent une décimale (à venir pour RC17).
 - **Δz** mesure la variation d'immersion au même point : positif vers le bas, négatif vers le haut, quelle que soit la référence d'affichage. Même sans courant, l'allongement peut modifier l'immersion.
 - **Vertical distance from top** est une projection verticale cumulée, distincte de Δz.
 - Cliquer dans **Segments** ou **Breaking strength** retrouve le composant correspondant dans Design. Survoler les courbes affiche les valeurs et met en évidence le segment associé ; **Current Profile** montre vitesse/profondeur sans sélectionner de segment.
@@ -241,3 +241,13 @@ Un câble support se déplace avec ses instruments clampés. Leurs supports et i
 **À venir pour RC17 :** choisir **Depth constraint > Scientific target** adopte immédiatement la profondeur affichée. Les valeurs numériques sont enregistrées avec Entrée ou en quittant le champ ; **Adjust rope lengths** enregistre aussi une cible en cours de saisie avant d’ouvrir la préparation.
 
 Glisser les onglets Design, No current, Current et Preparation pour les réorganiser. Les résultats peuvent aussi être réorganisés dans la fenêtre détachée. Les nouveaux scénarios Current apparaissent avant Preparation. Seuls les scénarios Current supplémentaires ont un bouton de fermeture : Design et No current sont des vues de base, et Preparation reste liée à la préparation enregistrée. L’ordre choisi est conservé lors du réancrage des résultats et de l’actualisation de Preparation ; il n’est pas enregistré pour la réouverture du projet.
+
+## Affichage des distances et verrou courant (à venir pour RC17)
+
+Les longueurs, profondeurs et distances de fixation du mouillage sont affichées avec **une décimale** dans l’éditeur, les messages, les résultats et les tables de préparation. Les calculs et les valeurs enregistrées conservent toute leur précision. Choisir **Impose this depth** sur une position calculée inchangée verrouille sa valeur exacte : cela ne déplace ni l’instrument ni les clamps en aval. Une valeur explicitement modifiée reste un véritable changement de géométrie et peut demander confirmation des déplacements d’attaches.
+
+![Design sans déplacement des clamps](images/current-depth-lock-rc17.png)
+
+La profondeur de l’ADCP est verrouillée sans déplacer les clamps à 600/900 m ; la position exacte de 774,842 m est affichée à 774,8 m. Les longueurs et profondeurs des résultats utilisent une décimale.
+
+![Segments](images/results-one-decimal-rc17.png)

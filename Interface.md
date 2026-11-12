@@ -187,11 +187,11 @@ Switching between **No current** and **Current** tabs retains the selected resul
 
 **Mooring Profile** follows the geometry of the solver pieces. Float and instrument markers, including instruments clamped inside a rope, lie on this line in the charts and reports.
 
-In **Mooring Profile**, a main-line float or instrument marker uses the segment-start depth shown in **Simulated depth**; a clamped instrument uses its attachment depth. Hover details avoid instrument labels by choosing the available side or moving vertically, and show coordinates to two decimal places. Intermediate rope points show the local solver-piece depth along the curve, rather than the start of the entire rope.
+In **Mooring Profile**, a main-line float or instrument marker uses the segment-start depth shown in **Simulated depth**; a clamped instrument uses its attachment depth. Hover details avoid instrument labels by choosing the available side or moving vertically, and show coordinates to one decimal place (upcoming for RC17). Intermediate rope points show the local solver-piece depth along the curve, rather than the start of the entire rope.
 
 ### Connect the diagram, tables and charts
 
-- **Segments** distinguishes **Design depth** and **Simulated depth** at the segment start or clamped attachment. Both use the project's reference and display two decimal places.
+- **Segments** distinguishes **Design depth** and **Simulated depth** at the segment start or clamped attachment. Both use the project's reference and display one decimal place (upcoming for RC17).
 - **Δz** is the immersion change at that same point: positive downward, negative upward, independently of the display reference. Stretch can change immersion even without current.
 - **Vertical distance from top** is a cumulative vertical projection, distinct from Δz.
 - Click **Segments** or **Breaking strength** to focus the matching component in Design. Chart hover shows values and highlights the corresponding segment; **Current Profile** shows speed/depth without selecting a segment.
@@ -239,3 +239,13 @@ A support travels with its clamped instruments. Their support relationships and 
 **Upcoming RC17:** Choose **Depth constraint > Scientific target** to adopt the displayed depth immediately. Numeric edits save with Enter or on leaving the field; **Adjust rope lengths** also commits any pending target before opening preparation.
 
 Drag the Design, No current, Current and Preparation tabs to reorder them. Result tabs can also be reordered in the detached window. New Current scenarios appear before Preparation. Only additional Current scenarios have a close button: Design and No current are base views, and Preparation stays linked to the saved preparation. The chosen order is kept while docking results and refreshing Preparation; it is not saved when reopening the project.
+
+## Distance display and locking the current position (upcoming for RC17)
+
+Mooring lengths, depths and attachment distances display **one decimal place** in the editor, messages, results and preparation tables. Calculations and saved values retain full precision. Choosing **Impose this depth** on an unchanged calculated position locks its exact value: it moves neither the instrument nor downstream clamps. An explicitly edited value remains a genuine geometry change and may require confirmation of attachment moves.
+
+![Design with unchanged clamps](images/current-depth-lock-rc17.png)
+
+The ADCP depth is locked without moving the 600/900 m clamps; the exact 774.842 m position is displayed as 774.8 m. Lengths and depths in results use one decimal place.
+
+![Segments](images/results-one-decimal-rc17.png)

@@ -82,7 +82,7 @@ La coupe et le collage peuvent être annulés séparément dans leurs onglets re
 
 La confirmation de fermeture identifie le mouillage avec le nom de son onglet (par exemple FC1). Un fichier enregistré est nommé sans son extension de projet ; un nouveau mouillage utilise son nom ou Untitled.
 
-Dans le tableau **Segments** de simulation, **Static length**, **Design depth** et **Simulated depth** affichent deux décimales en mètres pour distinguer les petits éléments de liaison, comme les manilles.
+Dans le tableau **Segments** de simulation, **Static length**, **Design depth** et **Simulated depth** affichent une décimale en mètres (à venir pour RC17), tout en conservant la précision complète des calculs.
 
 Static length affiche uniquement la longueur nominale actuelle. Les comparaisons avec les longueurs initiales restent dans les tableaux dédiés à Preparation.
 

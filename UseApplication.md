@@ -84,7 +84,7 @@ Cut and paste can be undone separately in their respective mooring tabs. Closing
 
 The close confirmation identifies the mooring using its tab name (for example FC1). A saved filename is shown without its project extension; a new mooring uses its project name or Untitled.
 
-In the simulation **Segments** table, **Static length**, **Design depth** and **Simulated depth** display two decimal places in metres to distinguish short connectors such as shackles.
+In the simulation **Segments** table, **Static length**, **Design depth** and **Simulated depth** display one decimal place in metres (upcoming for RC17), while calculations retain full precision.
 
 Static length shows only the current nominal length. Initial-length comparisons remain in the dedicated Preparation tables.
 
