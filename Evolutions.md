@@ -209,6 +209,8 @@ The Segments tab and the PDF segment table expose the same eleven columns as V1:
 
 Component, Static Length, Depth, Tension, Angle, Dx, Dz, Buoy, Weight, Launch Tension %, Length Stretched.
 
+Upcoming for RC17: the PDF replaces cumulative Dz with signed immersion change **Δz**, consistent with the results screen, and explains each column on a separate line. See [report columns](UseApplication#pdf-segment-columns-upcoming-for-rc17).
+
 Reports also include inventory, primary charts (mooring profile, backup, launch tension, launch speed), deployment/recovery summary rows, and rope marking tables.
 
 **Rope marking** lists, for each rope segment, the distances from the top and from the bottom to each clamped instrument. As in the design view, marking restarts on every rope segment. When the first clamp on a segment sits near its upper end, a **configured tail margin (1 m by default for new configurations)** is applied: measurement does not start at the exact mechanical end (splice, shackle, termination hardware), but from a reference point below the rope top by the configured tail length.

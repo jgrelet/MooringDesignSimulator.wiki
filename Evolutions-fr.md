@@ -209,6 +209,8 @@ L'onglet Segments et le tableau PDF reprennent les onze colonnes V1 :
 
 Component, Static Length, Depth, Tension, Angle, Dx, Dz, Buoy, Weight, Launch Tension %, Length Stretched.
 
+À venir pour RC17 : le PDF remplace Dz cumulé par la variation d’immersion signée **Δz**, cohérente avec les résultats à l’écran, et explique chaque colonne sur une ligne distincte. Voir les [colonnes du rapport](UseApplication-fr#colonnes-du-tableau-segments-dans-le-pdf-à-venir-pour-rc17).
+
 Le rapport inclut aussi l'inventaire, les graphes principaux, les lignes de synthèse déploiement / récupération et le marquage des câbles et cordages.
 
 Le **marquage des câbles et cordages** liste, pour chaque tronçon, les distances depuis le haut et depuis le bas vers chaque instrument fixé. Comme dans la conception, le marquage redémarre à chaque segment de câble ou de cordage. Si le premier instrument d'un tronçon est voisin de son extrémité supérieure, une **marge de queue configurée (1 m par défaut pour les nouvelles configurations)** est appliquée : on ne mesure pas depuis l'extrémité mécanique exacte (épissure, manille, terminaison), mais depuis un repère reculé de la longueur de queue configurée depuis l'extrémité du tronçon.

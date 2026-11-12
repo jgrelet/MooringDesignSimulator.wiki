@@ -499,3 +499,31 @@ La mention de validation de préparation reste uniquement sur la page 1 du rappo
 ![Page de suite de la Deployment Sheet](images/deployment-continuation-unreleased.png)
 
 Valider une préparation recalcule **No current** et tous les scénarios **Current** ouverts avec les longueurs de câbles et les positions de clamps préparées. Chaque onglet Current conserve son propre profil de courant. Les tableaux, graphiques et plans simulés utilisent cette même géométrie enregistrée ; **Source** l’identifie au-dessus des résultats. Design adopte ces longueurs préparées et positions de clamps comme nouvelle base de travail modifiable. Les objectifs scientifiques et les comparaisons aux longueurs initiales sont conservés. Les longueurs adoptées sont hors allongement ; l’allongement élastique est calculé uniquement en simulation. Les simulations suivantes utilisent la Preparation valide ; en son absence, elles utilisent Design. Design depth et Δz se rapportent à la géométrie nominale de la source affichée. L’inclinaison sous courant peut éloigner les instruments de leurs objectifs scientifiques. En cas d’échec du recalcul, les résultats périmés sont effacés et la préparation enregistrée est conservée.
+
+## Colonnes du tableau Segments dans le PDF (À venir pour RC17)
+
+| Colonne | Signification |
+| --- | --- |
+| Component | Nom du composant ; les lignes décalées identifient les instruments clampés et leur support. |
+| Static Length (m) | Longueur nominale avant allongement élastique ; les morceaux d’un câble scindé sont additionnés. |
+| Depth (m) | Profondeur simulée sous la surface au début du segment ou à la fixation clampée. |
+| Tension (Kp) | Tension statique sous le courant choisi ; maximum des morceaux scindés (1 Kp = 9,81 N). |
+| Angle (deg) | Inclinaison signée par rapport à la verticale, pondérée par la longueur des morceaux ; sans objet pour l’ancre au fond. |
+| Dx (m) | Distance horizontale depuis le bas du mouillage à l’extrémité inférieure du segment ; pour un clamp, valeur du morceau support. |
+| Δz (m) | Immersion simulée moins immersion nominale au début du segment ou à la fixation ; positif vers le bas, négatif vers le haut. |
+| Backup buoy (kg) | Flottabilité nette de ce composant entier au dernier largueur, clamps inclus ; voir Rupture recovery pour les ruptures. |
+| Weight (kg) | Masse immergée signée : positive vers le bas, négative flottante ; le total du support inclut les clamps ; une masse manquante empêche le total. |
+| Launch Tension (%) | Tension au lancement en pourcentage de la résistance à la rupture du composant. |
+| Length Stretched (m) | Longueur sous tension suivie de l’allongement élastique en pourcentage de la longueur nominale. |
+
+Un tiret indique une valeur indisponible ou sans objet.
+
+![Segments et légende](images/report-segment-legend-rc17.png)
+
+## Verrous et cibles après préparation (À venir pour RC17)
+
+Après **Apply**, tous les flotteurs et instruments dont la profondeur est verrouillée (dont le flotteur de tête et les instruments clampés) deviennent des objectifs **Scientific target** bleus. Les cibles scientifiques existantes restent des cibles. Les instruments libres restent libres ; une tête libre utilisée uniquement comme référence de calcul n’est pas convertie. L’ancre conserve sa profondeur imposée. Les verrous de longueur des câbles sont distincts et ne créent pas de cible scientifique.
+
+![Adjust rope lengths](images/adjust-target-conversion-rc17.png)
+
+Le rapport donne une ligne par colonne ; Δz compare les immersions simulée et nominale. L’assistant explique la conversion des verrous de profondeur avant Apply.

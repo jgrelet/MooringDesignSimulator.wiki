@@ -522,3 +522,31 @@ The preparation validation caption appears only on page 1 of the report and the 
 ![Deployment Sheet continuation page](images/deployment-continuation-unreleased.png)
 
 Validating a preparation recalculates **No current** and all open **Current** scenarios using the prepared cable lengths and clamp positions. Each Current tab retains its own current profile. Tables, charts and simulated plans use that same saved geometry; **Source** identifies it above the results. Design adopts those prepared lengths and clamp positions as the new editable working base. Scientific targets and initial-length comparisons are retained. Adopted lengths are unstretched; elastic elongation is calculated only in simulation. Subsequent simulations use the valid Preparation; without one they use Design. Design depth and Δz refer to the nominal geometry of the displayed source. Current-induced inclination can move instruments away from their scientific targets. If recalculation fails, outdated results are cleared while the saved preparation is retained.
+
+## PDF segment columns (Upcoming for RC17)
+
+| Column | Meaning |
+| --- | --- |
+| Component | Project component name; indented rows identify clamped instruments and their support. |
+| Static Length (m) | Nominal length before elastic stretch; split rope lengths are added. |
+| Depth (m) | Simulated depth below surface at the segment start, or the clamped attachment. |
+| Tension (Kp) | Static tension under the selected current; maximum across split pieces (1 Kp = 9.81 N). |
+| Angle (deg) | Signed inclination from vertical; length-weighted for split ropes; not applicable to the grounded anchor. |
+| Dx (m) | Horizontal distance from the mooring bottom at the segment lower end; clamps use their support piece. |
+| Δz (m) | Simulated minus nominal immersion at the segment start or attachment; positive downward, negative upward. |
+| Backup buoy (kg) | Net buoyancy from this whole component to the last release, including clamps; see Rupture recovery for breaks. |
+| Weight (kg) | Signed submerged mass: positive downward, negative buoyant; support group totals include clamps; missing masses prevent totals. |
+| Launch Tension (%) | Launch tension as a percentage of the component breaking strength. |
+| Length Stretched (m) | Length under tension, followed by elastic elongation as a percentage of static length. |
+
+A dash means unavailable or not applicable.
+
+![Segments and column legend](images/report-segment-legend-rc17.png)
+
+## Locks and targets after preparation (Upcoming for RC17)
+
+After **Apply**, all floats and instruments with a depth lock (including the head float and clamped instruments) become blue **Scientific target** objectives. Existing scientific targets remain targets. Free instruments remain free; a free head used only as a calculation reference is not converted. The anchor retains its imposed depth. Cable length locks are separate and do not create scientific targets.
+
+![Adjust rope lengths](images/adjust-target-conversion-rc17.png)
+
+The report gives one line per column; Δz compares simulated and nominal immersion. The assistant explains depth-lock conversion before Apply.
