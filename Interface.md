@@ -12,9 +12,15 @@ These features belong to the development version and have not been distributed y
 | F5 | Run simulation |
 | F6 | Adjust rope lengths |
 
+Open **Help > Keyboard shortcuts…** for the configured menu keys and contextual Design selection commands. Commands follow their menu activation conditions. In text fields, Ctrl+A/C/X/V retain their text-editing functions.
+
+![Keyboard shortcuts](images/keyboard-shortcuts-rc17.png)
+
+*Keyboard shortcuts: function keys, menu commands and Design selection.*
+
 Existing Ctrl shortcuts remain available. **Move up / Move down** are also available in the Design context menu, matching the existing buttons.
 
-To equip a sketch, select cables with **Ctrl+click**, select a terminal in the library, then press **F4** or use **Edit > Add rope terminals**. Selected components other than cables are ignored. Ends already equipped with terminals are not duplicated. Without a selected terminal, the last selected terminal is reused; without a previous choice, a dialog lists library terminals. At adjacent selected cables, choose **One shared terminal** or **Two terminals**. The terminal type and junction choice are remembered for the session, then forgotten at exit. Cancelling changes nothing; **Undo** reverses the entire group insertion. Clamped instruments stay on their original supports.
+To equip a sketch, select cables with **Ctrl+click**, select a terminal in the library, then press **F4** or use **Edit > Add rope terminals**. Selected components other than cables are ignored. Ends already equipped with terminals are not duplicated. A component from the Terminals category, including Chain + Ring, already equips the adjacent cable end. Without a selected terminal, the last selected terminal is reused; without a previous choice, a dialog lists library terminals. At adjacent selected cables, choose **One shared terminal** or **Two terminals**. The terminal type and junction choice are remembered for the session, then forgotten at exit. Cancelling changes nothing; **Undo** reverses the entire group insertion. Clamped instruments stay on their original supports.
 
 The **Depth constraint** selector replaces the depth checkbox: **Free** follows the line, **Impose this depth** constrains nominal Design geometry, and **Scientific target** retains an immersion objective under tension for a float or instrument. Select the mode, enter the depth or height in metres, then confirm with **Apply changes**. Selecting a mode alone changes nothing. A prepared scientific target can therefore become a nominal imposed depth again. Free mode shows the calculated position read-only.
 

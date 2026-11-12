@@ -12,9 +12,15 @@ Ces fonctions concernent la version en développement et ne sont pas encore dist
 | F5 | Lancer la simulation |
 | F6 | Adjust rope lengths |
 
+Ouvrir **Help > Keyboard shortcuts…** pour consulter les touches des menus et les commandes de sélection propres à Design. Les commandes suivent les conditions d’activation de leur menu. Dans les champs de texte, Ctrl+A/C/X/V conservent leur fonction d’édition du texte.
+
+![Keyboard shortcuts](images/keyboard-shortcuts-rc17.png)
+
+*Raccourcis clavier : touches de fonction, commandes des menus et sélection dans Design.*
+
 Les raccourcis Ctrl existants restent disponibles. **Move up / Move down** sont aussi proposés dans le menu contextuel Design, avec le comportement des boutons.
 
-Pour équiper une esquisse, sélectionner les câbles avec **Ctrl+clic**, choisir un terminal dans la librairie, puis appuyer sur **F4** ou utiliser **Edit > Add rope terminals**. Les composants sélectionnés autres que les câbles sont ignorés. Les extrémités déjà équipées ne sont pas doublonnées. Sans terminal sélectionné, le dernier sélectionné est repris ; sans choix antérieur, un dialogue propose les terminaux de la librairie. Entre deux câbles sélectionnés contigus, choisir **One shared terminal** ou **Two terminals**. Le type de terminal et le choix de jonction sont mémorisés pour la session, puis oubliés à la fermeture. Annuler ne modifie rien ; **Undo** annule tout l’ajout groupé. Les instruments clampés restent sur leurs supports.
+Pour équiper une esquisse, sélectionner les câbles avec **Ctrl+clic**, choisir un terminal dans la librairie, puis appuyer sur **F4** ou utiliser **Edit > Add rope terminals**. Les composants sélectionnés autres que les câbles sont ignorés. Les extrémités déjà équipées ne sont pas doublonnées. Un composant de la catégorie Terminals, notamment Chain + Ring, équipe déjà l’extrémité du câble adjacent. Sans terminal sélectionné, le dernier sélectionné est repris ; sans choix antérieur, un dialogue propose les terminaux de la librairie. Entre deux câbles sélectionnés contigus, choisir **One shared terminal** ou **Two terminals**. Le type de terminal et le choix de jonction sont mémorisés pour la session, puis oubliés à la fermeture. Annuler ne modifie rien ; **Undo** annule tout l’ajout groupé. Les instruments clampés restent sur leurs supports.
 
 Le sélecteur **Depth constraint** remplace la case de profondeur : **Free** suit la ligne, **Impose this depth** impose une position nominale dans Design et **Scientific target** conserve un objectif d’immersion sous tension pour un flotteur ou instrument. Choisir le mode, saisir la profondeur ou hauteur en mètres, puis valider avec **Apply changes**. Le choix seul ne modifie rien. On peut ainsi revenir d’une cible scientifique à une profondeur imposée après préparation. En mode Free, la position calculée reste en lecture seule.
 
