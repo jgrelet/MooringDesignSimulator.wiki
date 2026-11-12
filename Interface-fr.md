@@ -83,6 +83,8 @@ Une profondeur imposée est une **contrainte de conception** : sous courant, l'i
 
 En cas d'écart entre deux positions imposées, l'éditeur propose la longueur finale nécessaire. **Apply correction to segment …** l'applique directement ; **Choose another rope** permet de cliquer sur un autre cordage admissible du même intervalle. La correction est immédiate et annulable. Un cordage verrouillé, trop court ou situé dans un autre intervalle est refusé avec une explication ; **Échap** annule le choix.
 
+À venir pour RC17 : les corrections nominales dans Design utilisent un pas de **0,1 m**. Les écarts jusqu’à **0,05 m** sont acceptés ; les longueurs finales proposées sont arrondies à 0,1 m. Un écart de 3 cm ne demande donc aucune correction. La tolérance d’immersion dans **Adjust rope lengths** reste réglable séparément.
+
 Les contraintes incompatibles, longueurs invalides, câbles auto non résolus, clamps hors support et composants hors de l’eau bloquent la simulation.
 
 après une modification de géométrie d’un composant, les instruments à profondeur nominale imposée glissent sur leur câble support d’origine pour conserver leur immersion. Une confirmation informative présente un instrument par ligne. **OK** conserve les changements sans revalidation individuelle des profondeurs ; **Cancel** annule toute la modification, comme Annuler. Seules les cibles hors du support d’origine déclenchent un avertissement, avec leur profondeur et les limites du support ; corriger ces attaches avant simulation. Les attaches libres et les ratios issus d’une préparation de câbles validée conservent leurs règles distinctes.

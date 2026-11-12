@@ -83,6 +83,8 @@ An imposed depth is a **design constraint**. Stretch and current-induced inclina
 
 When a span does not close between imposed positions, the editor proposes the required final rope length. **Apply correction to segment …** applies it directly. **Choose another rope** lets you click another eligible rope in the same interval. Corrections are immediate and undoable. Locked ropes, insufficient lengths and ropes outside the interval are refused with an explanation; **Escape** cancels the choice.
 
+Upcoming for RC17: nominal Design corrections use a **0.1 m** length step. Residuals up to **0.05 m** are accepted; proposed final lengths are rounded to 0.1 m. A 3 cm discrepancy therefore requires no correction. The immersion tolerance in **Adjust rope lengths** remains independently configurable.
+
 Incompatible constraints, invalid lengths, unresolved auto ropes, out-of-support clamps and components outside the water column block simulation.
 
 after a component geometry edit, instruments with imposed nominal depths slide along their original support cable to keep their immersion. An information dialog lists each instrument on its own line. **OK** keeps all changes without individual depth revalidation; **Cancel** restores the entire edit, like Undo. Only targets outside the original support produce a warning, with their target and the support depth limits; correct these attachments before simulation. Free attachments and ratios from validated rope preparation retain their separate rules.
