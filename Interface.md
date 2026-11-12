@@ -26,6 +26,12 @@ After a manual length edit, the edited cable is excluded from compensation. Shor
 
 *Development version: #18 stays at 20 m and the proposal adds 134.3 m to #16 above. Offscreen capture of a temporary copy reconstructing the configuration supplied by the maintainer.*
 
+After terminal insertion, successive cable-length corrections retain imposed depths of clamped instruments, including when a correction moves a different cable supporting them. Attachment ratios and support references are updated together: a **900 m** target should not need identical re-entry to clear an orange warning. Free instruments and scientific targets keep their ratios. Positions genuinely outside the support remain flagged.
+
+![Imposed clamp depth retained after corrections](images/clamp-depth-after-corrections-rc17.png)
+
+*Development version: after F4 and the length corrections, Microcat #13 retains its 900 m target without re-entry or an orange warning. Offscreen capture using an isolated C1 project copy.*
+
 ![Explicit depth constraint selector](images/depth-selector-rc17.png)
 
 *Development version: the head float is a scientific target; changing its mode requires Apply changes.*

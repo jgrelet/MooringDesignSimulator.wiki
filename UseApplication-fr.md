@@ -6,6 +6,8 @@ Pour la version prévue RC17, voir les [raccourcis, terminaux rapides et modes d
 
 Une modification manuelle de longueur conserve la valeur saisie : le câble modifié est exclu de la compensation, recherchée au-dessus s’il est raccourci et en dessous s’il est allongé. Seuls les câbles admissibles non verrouillés du même intervalle entre profondeurs imposées sont proposés ; sans candidat, un message d’erreur remplace la proposition. Voir la capture dans la section à venir de l’interface.
 
+Les corrections successives après ajout des terminaux synchronisent les profondeurs clampées imposées avec leurs ratios et supports, sans devoir ressaisir une cible inchangée. Les positions hors support restent signalées ; les cibles scientifiques conservent leurs ratios.
+
 Après arrondi au pas choisi, **Adjust rope lengths** recherche des longueurs voisines si une cible sort de la tolérance. Chaque essai recalcule l’équilibre complet. Le calcul conserve les verrous des câbles, les supports d’origine des clamps et la tolérance demandée ; il ne force pas un résultat lorsqu’aucune proposition admissible n’est trouvée.
 
 ![Préparation après correction des arrondis](images/preparation-rc17.png)

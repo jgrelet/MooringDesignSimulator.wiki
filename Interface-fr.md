@@ -26,6 +26,12 @@ Après une modification manuelle de longueur, le câble modifié est exclu de la
 
 *Version en développement : #18 reste à 20 m et la proposition ajoute 134,3 m à #16 au-dessus. Capture hors écran d’une copie temporaire reconstruisant la configuration fournie par le mainteneur.*
 
+Après l’ajout des terminaux, les corrections successives de longueur conservent les profondeurs imposées des instruments clampés, y compris lorsqu’une correction déplace un autre câble qui leur sert de support. Le ratio d’attache et la référence du support sont actualisés ensemble : une cible de **900 m** ne doit pas être ressaisie à l’identique pour supprimer une alerte orange. Les instruments libres et les cibles scientifiques gardent leur ratio. Une position réellement hors support reste signalée.
+
+![Profondeur imposée conservée après les corrections](images/clamp-depth-after-corrections-rc17.png)
+
+*Version en développement : après F4 et les corrections de longueur, le Microcat #13 conserve sa cible de 900 m sans ressaisie ni alerte orange. Capture hors écran sur une copie isolée du projet C1.*
+
 ![Sélecteur explicite de contrainte de profondeur](images/depth-selector-rc17.png)
 
 *Version en développement : le flotteur de tête est une cible scientifique ; changer le mode exige Apply changes.*
