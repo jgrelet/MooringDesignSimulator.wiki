@@ -1,5 +1,16 @@
 # Use the Application
 
+## Upcoming: Design commands and rounded lengths
+
+For the planned RC17 version, see [shortcuts, quick terminals and depth modes](Interface#upcoming-design-improvements-planned-for-rc17). These features have not been distributed yet; the rest of this page describes RC16.
+
+After rounding at the selected step, **Adjust rope lengths** searches neighbouring lengths if a target exceeds tolerance. Every trial recalculates the whole equilibrium. Cable locks, original clamp supports and the requested tolerance are retained; the calculation does not force success when no admissible proposal is found.
+
+![Preparation after rounding correction](images/preparation-rc17.png)
+
+*Development version, isolated C1 project copy with 500 kg dry anchor mass: 0.1 m step and tolerance, segment #2 unlocked, targets satisfied. The supplied file’s zero-length automatic cable was removed from the copy to reproduce the maintainer’s screenshots.*
+
+
 [Version française](UseApplication-fr).
 
 This guide describes the workflows for the version stated on [Home](Home). For changes by version, see [History](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md).

@@ -1,5 +1,34 @@
 # Guide de l'interface
 
+## À venir : améliorations Design prévues pour RC17
+
+Ces fonctions concernent la version en développement et ne sont pas encore distribuées. Les instructions et captures RC16 ci-dessous décrivent la version publiée.
+
+| Touche | Action |
+| --- | --- |
+| F1 | Aide |
+| F2 | Sauvegarder le mouillage actif |
+| F4 | Ajouter les terminaux aux extrémités des câbles sélectionnés |
+| F5 | Lancer la simulation |
+| F6 | Adjust rope lengths |
+
+Les raccourcis Ctrl existants restent disponibles. **Move up / Move down** sont aussi proposés dans le menu contextuel Design, avec le comportement des boutons.
+
+Pour équiper une esquisse, sélectionner les câbles avec **Ctrl+clic**, choisir un terminal dans la librairie, puis appuyer sur **F4** ou utiliser **Edit > Add rope terminals**. Les composants sélectionnés autres que les câbles sont ignorés. Les extrémités déjà équipées ne sont pas doublonnées. Sans terminal sélectionné, le dernier sélectionné est repris ; sans choix antérieur, un dialogue propose les terminaux de la librairie. Entre deux câbles sélectionnés contigus, choisir **One shared terminal** ou **Two terminals**. Le type de terminal et le choix de jonction sont mémorisés pour la session, puis oubliés à la fermeture. Annuler ne modifie rien ; **Undo** annule tout l’ajout groupé. Les instruments clampés restent sur leurs supports.
+
+Le sélecteur **Depth constraint** remplace la case de profondeur : **Free** suit la ligne, **Impose this depth** impose une position nominale dans Design et **Scientific target** conserve un objectif d’immersion sous tension pour un flotteur ou instrument. Choisir le mode, saisir la profondeur ou hauteur en mètres, puis valider avec **Apply changes**. Le choix seul ne modifie rien. On peut ainsi revenir d’une cible scientifique à une profondeur imposée après préparation. En mode Free, la position calculée reste en lecture seule.
+
+Les instruments clampés portent **(clamped)** dans Design, le rapport de simulation et la fiche de déploiement A3.
+
+![Sélecteur explicite de contrainte de profondeur](images/depth-selector-rc17.png)
+
+*Version en développement : le flotteur de tête est une cible scientifique ; changer le mode exige Apply changes.*
+
+![Libellés des instruments clampés dans Design](images/design-rc17.png)
+
+*Version en développement : Microcat est identifié par (clamped), sans changer son nom dans la librairie.*
+
+
 > **Use current Design lengths for 'Initial reference'** choisit la référence de comparaison. Laisser la case décochée pour les recalculs habituels conserve les valeurs enregistrées. Avec une référence de 100 m et un Design de 98 m, décochée conserve 100 m ; cochée utilise 98 m, avant le nouveau calcul. Les deux choix calculent les mêmes longueurs préparées et conservent les mêmes objectifs d’immersion. Seul **Apply** enregistre ce changement ; Cancel conserve les valeurs enregistrées. La première préparation utilise automatiquement les longueurs de Design ; la case est donc grisée dans ce cas.
 
 > Une cible de la ligne principale hors tolérance sans câble disponible avant la référence suivante produit un diagnostic **Locked interval**. Il nomme les deux bornes et sélectionne le premier câble éligible verrouillé dans la table et Design. Décocher son verrou proposé **Locked** si ce câble peut être ajusté, puis recalculer. Modifier un câble au-dessus de cette cible ne fournit pas de réglage indépendant en dessous ; l’allongement peut exiger des corrections dans les deux intervalles, même sans courant. Les verrous restent sous le contrôle de l’utilisateur. Si l’intervalle ne contient que des câbles réservés à l’ajustement de bathymétrie, **Adjustment role** explique le verrou grisé et demande de revoir le rôle dans Design ou de rendre un autre câble éligible disponible, sans proposer un déverrouillage impossible.

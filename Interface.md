@@ -1,5 +1,34 @@
 # Interface guide
 
+## Upcoming: Design improvements planned for RC17
+
+These features belong to the development version and have not been distributed yet. The RC16 instructions and screenshots below describe the published version.
+
+| Key | Action |
+| --- | --- |
+| F1 | Help |
+| F2 | Save the active mooring |
+| F4 | Add terminals at selected cable ends |
+| F5 | Run simulation |
+| F6 | Adjust rope lengths |
+
+Existing Ctrl shortcuts remain available. **Move up / Move down** are also available in the Design context menu, matching the existing buttons.
+
+To equip a sketch, select cables with **Ctrl+click**, select a terminal in the library, then press **F4** or use **Edit > Add rope terminals**. Selected components other than cables are ignored. Ends already equipped with terminals are not duplicated. Without a selected terminal, the last selected terminal is reused; without a previous choice, a dialog lists library terminals. At adjacent selected cables, choose **One shared terminal** or **Two terminals**. The terminal type and junction choice are remembered for the session, then forgotten at exit. Cancelling changes nothing; **Undo** reverses the entire group insertion. Clamped instruments stay on their original supports.
+
+The **Depth constraint** selector replaces the depth checkbox: **Free** follows the line, **Impose this depth** constrains nominal Design geometry, and **Scientific target** retains an immersion objective under tension for a float or instrument. Select the mode, enter the depth or height in metres, then confirm with **Apply changes**. Selecting a mode alone changes nothing. A prepared scientific target can therefore become a nominal imposed depth again. Free mode shows the calculated position read-only.
+
+Clamped instruments show **(clamped)** in Design, the simulation report and the A3 Deployment Sheet.
+
+![Explicit depth constraint selector](images/depth-selector-rc17.png)
+
+*Development version: the head float is a scientific target; changing its mode requires Apply changes.*
+
+![Clamped instrument labels in Design](images/design-rc17.png)
+
+*Development version: Microcat is identified by (clamped) without changing its library name.*
+
+
 > **Use current Design lengths for 'Initial reference'** changes the comparison reference. Leave it unchecked for normal recalculations to retain the saved values. If the saved reference is 100 m and Design is 98 m, unchecked keeps 100 m; checked uses 98 m, before the new calculation. Both choices calculate the same prepared lengths and keep the same immersion targets. Only **Apply** saves the reference change; Cancel retains the saved values. The first preparation automatically uses Design lengths, so the option is disabled then.
 
 > A failed main-line target with no available cable before the next reference produces a **Locked interval** diagnosis. It names both interval endpoints and focuses the first locked eligible cable in the table and Design. Uncheck its staged **Locked** box if it may be adjusted, then recalculate. Changing a cable above that target does not provide an independent length adjustment below it; elastic elongation may require corrections in both intervals even with no current. Locks remain under user control. If the interval only contains cables reserved for seabed-depth adjustment, **Adjustment role** explains the disabled lock control and asks for a role review in Design or another eligible cable instead of suggesting an impossible unlock.

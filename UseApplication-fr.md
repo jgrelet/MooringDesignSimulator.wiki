@@ -1,5 +1,16 @@
 # Utilisation de l’application
 
+## À venir : commandes Design et arrondi des longueurs
+
+Pour la version prévue RC17, voir les [raccourcis, terminaux rapides et modes de profondeur](Interface-fr#à-venir--améliorations-design-prévues-pour-rc17). Ces fonctions ne sont pas encore distribuées ; le reste de cette page décrit RC16.
+
+Après arrondi au pas choisi, **Adjust rope lengths** recherche des longueurs voisines si une cible sort de la tolérance. Chaque essai recalcule l’équilibre complet. Le calcul conserve les verrous des câbles, les supports d’origine des clamps et la tolérance demandée ; il ne force pas un résultat lorsqu’aucune proposition admissible n’est trouvée.
+
+![Préparation après correction des arrondis](images/preparation-rc17.png)
+
+*Version en développement, copie isolée du projet C1 avec une ancre sèche de 500 kg : pas et tolérance de 0,1 m, segment #2 non verrouillé, cibles respectées. Le câble automatique nul du fichier fourni a été retiré de la copie pour reproduire la configuration des captures du mainteneur.*
+
+
 [English version](UseApplication).
 
 Ce guide décrit les manipulations de la version indiquée sur [Accueil](Home-fr). Pour les changements par version, consulter l’[historique](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md).
