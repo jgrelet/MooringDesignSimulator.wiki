@@ -20,6 +20,12 @@ The **Depth constraint** selector replaces the depth checkbox: **Free** follows 
 
 Clamped instruments show **(clamped)** in Design, the simulation report and the A3 Deployment Sheet.
 
+After a manual length edit, the edited cable is excluded from compensation. Shortening searches for another unlocked cable **above**; lengthening searches **below**, within the same imposed-depth interval. The nearest eligible cable is proposed: its corrected length must stay positive and imposed attachments must fit its support. **Choose another rope** uses the same restrictions. Without a candidate, an error replaces the correction buttons; the entered length is retained. Compensation still requires confirmation and supports Undo/Redo.
+
+![Directional compensation after a length edit](images/directional-correction-rc17.png)
+
+*Development version: #18 stays at 20 m and the proposal adds 134.3 m to #16 above. Offscreen capture of a temporary copy reconstructing the configuration supplied by the maintainer.*
+
 ![Explicit depth constraint selector](images/depth-selector-rc17.png)
 
 *Development version: the head float is a scientific target; changing its mode requires Apply changes.*

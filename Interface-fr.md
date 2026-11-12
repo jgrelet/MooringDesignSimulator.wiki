@@ -20,6 +20,12 @@ Le sélecteur **Depth constraint** remplace la case de profondeur : **Free** sui
 
 Les instruments clampés portent **(clamped)** dans Design, le rapport de simulation et la fiche de déploiement A3.
 
+Après une modification manuelle de longueur, le câble modifié est exclu de la compensation. Une diminution recherche un autre câble non verrouillé **au-dessus** ; une augmentation recherche **en dessous**, dans le même intervalle entre profondeurs imposées. Le plus proche admissible est proposé : sa longueur corrigée doit rester positive et ses attaches imposées doivent tenir dans son support. **Choose another rope** applique les mêmes restrictions. Sans candidat, un message d’erreur remplace les boutons de correction ; la longueur saisie est conservée. La compensation reste à valider, avec Undo/Redo.
+
+![Compensation directionnelle après modification de longueur](images/directional-correction-rc17.png)
+
+*Version en développement : #18 reste à 20 m et la proposition ajoute 134,3 m à #16 au-dessus. Capture hors écran d’une copie temporaire reconstruisant la configuration fournie par le mainteneur.*
+
 ![Sélecteur explicite de contrainte de profondeur](images/depth-selector-rc17.png)
 
 *Version en développement : le flotteur de tête est une cible scientifique ; changer le mode exige Apply changes.*

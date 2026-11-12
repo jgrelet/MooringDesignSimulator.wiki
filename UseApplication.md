@@ -4,6 +4,8 @@
 
 For the planned RC17 version, see [shortcuts, quick terminals and depth modes](Interface#upcoming-design-improvements-planned-for-rc17). These features have not been distributed yet; the rest of this page describes RC16.
 
+A manual length edit retains the entered value: the edited cable is excluded from compensation, which searches above after shortening and below after lengthening. Only eligible unlocked cables in the same imposed-depth interval are proposed; without a candidate, an error replaces the proposal. See the screenshot in the upcoming Interface section.
+
 After rounding at the selected step, **Adjust rope lengths** searches neighbouring lengths if a target exceeds tolerance. Every trial recalculates the whole equilibrium. Cable locks, original clamp supports and the requested tolerance are retained; the calculation does not force success when no admissible proposal is found.
 
 ![Preparation after rounding correction](images/preparation-rc17.png)
