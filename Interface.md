@@ -11,6 +11,8 @@ These features belong to the development version and have not been distributed y
 | F4 | Add terminals at selected cable ends |
 | F5 | Run simulation |
 | F6 | Adjust rope lengths |
+| F7 | Deployment Sheet |
+| F8 | Generate report |
 
 Open **Help > Keyboard shortcuts…** for the configured menu keys and contextual Design selection commands. Commands follow their menu activation conditions. In text fields, Ctrl+A/C/X/V retain their text-editing functions.
 
@@ -20,9 +22,19 @@ Open **Help > Keyboard shortcuts…** for the configured menu keys and contextua
 
 Existing Ctrl shortcuts remain available. **Move up / Move down** are also available in the Design context menu, matching the existing buttons.
 
-To equip a sketch, select cables with **Ctrl+click**, select a terminal in the library, then press **F4** or use **Edit > Add rope terminals**. Selected components other than cables are ignored. Ends already equipped with terminals are not duplicated. A component from the Terminals category, including Chain + Ring, already equips the adjacent cable end. Without a selected terminal, the last selected terminal is reused; without a previous choice, a dialog lists library terminals. At adjacent selected cables, choose **One shared terminal** or **Two terminals**. The terminal type and junction choice are remembered for the session, then forgotten at exit. Cancelling changes nothing; **Undo** reverses the entire group insertion. Clamped instruments stay on their original supports.
+To equip a sketch, select cables with **Ctrl+click**, select a terminal in the library, then press **F4** or use **Edit > Add rope terminals**. Selected components other than cables are ignored. Ends already equipped with terminals are not duplicated. **Chain + Ring** is an inline assembly: F4 adds a separate connector between it and the cable. Existing end connectors are retained, including the shackle on the anchor side; repeating F4 adds no duplicate. Without a selected terminal, the last selected terminal is reused; without a previous choice, a dialog lists library terminals. At adjacent selected cables, choose **One shared terminal** or **Two terminals**. The terminal type and junction choice are remembered for the session, then forgotten at exit. Cancelling changes nothing; **Undo** reverses the entire group insertion. Clamped instruments stay on their original supports.
 
-The **Depth constraint** selector replaces the depth checkbox: **Free** follows the line, **Impose this depth** constrains nominal Design geometry, and **Scientific target** retains an immersion objective under tension for a float or instrument. Select the mode, enter the depth or height in metres, then confirm with **Apply changes**. Selecting a mode alone changes nothing. A prepared scientific target can therefore become a nominal imposed depth again. Free mode shows the calculated position read-only.
+**Report** and **File > Print** share the same **Deployment Sheet (F7)** and **Generate report (F8)** actions. Help lists each shortcut once. After grouped F4 insertion, selected cable highlights follow the final grid positions, including after resizing or zooming.
+
+![Selected cable highlights after grouped F4 insertion, before length corrections.](images/f4-selection-aligned-rc17.png)
+
+*Selected cable highlights after grouped F4 insertion, before length corrections.*
+
+![A separate shackle joins Chain + Ring to the nylon; another shackle remains on the anchor side.](images/nylon-end-connectors-rc17.png)
+
+*A separate shackle joins Chain + Ring to the nylon; another shackle remains on the anchor side.*
+
+The **Depth constraint** selector replaces the depth checkbox: **Free** follows the line, **Impose this depth** constrains nominal Design geometry, and **Scientific target** retains an immersion objective under tension for a float or instrument. Selecting a mode applies it immediately. Numeric edits save with **Enter** or when leaving the field; no extra Apply click is required. **Depth constraint** is the sole scientific-target selector; the redundant **Use as scientific target** button is removed. A prepared scientific target can therefore become a nominal imposed depth again. Free mode shows the calculated position read-only.
 
 Clamped instruments show **(clamped)** in Design, the simulation report and the A3 Deployment Sheet.
 
@@ -40,11 +52,11 @@ Synchronization also runs after **F4 with a scientific head reference**, before 
 
 *After F4 with the head as a scientific target, Microcat #4 remains at 600 m and #13 at 900 m without orange review prompts.*
 
-![Explicit depth constraint selector](images/depth-selector-rc17.png)
+![Explicit depth constraint selector](images/depth-selector-immediate-rc17.png)
 
-*Development version: the head float is a scientific target; changing its mode requires Apply changes.*
+*Development version: the head float is a scientific target; the selected mode is applied immediately.*
 
-![Clamped instrument labels in Design](images/design-rc17.png)
+![Clamped instrument labels in Design](images/f4-selection-aligned-rc17.png)
 
 *Development version: Microcat is identified by (clamped) without changing its library name.*
 
@@ -224,6 +236,6 @@ In **Design**, drag a main-line component by its image or name and release it at
 
 A support travels with its clamped instruments. Their support relationships and requested immersions are retained; the usual attachment confirmation appears when geometry changes, and cancelling restores the previous design. A clamped instrument cannot be detached or reassigned by this gesture. The moved component stays selected. **Undo/Redo** handles the whole move in one step and results become outdated. Simulated plans remain read-only.
 
-In Design, select a float or instrument and choose <b>Use as scientific target</b> to adopt the displayed depth as an immersion objective, including in a new mooring. This explicit action preserves cable lengths and clamp positions. The editor then shows <b>Keep scientific target</b>; apply target edits before reviewing <b>Adjust rope lengths</b>.
+**Upcoming RC17:** Choose **Depth constraint > Scientific target** to adopt the displayed depth immediately. Numeric edits save with Enter or on leaving the field; **Adjust rope lengths** also commits any pending target before opening preparation.
 
 Drag the Design, No current, Current and Preparation tabs to reorder them. Result tabs can also be reordered in the detached window. New Current scenarios appear before Preparation. Only additional Current scenarios have a close button: Design and No current are base views, and Preparation stays linked to the saved preparation. The chosen order is kept while docking results and refreshing Preparation; it is not saved when reopening the project.

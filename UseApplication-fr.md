@@ -203,6 +203,10 @@ Le choix du mode de longueur est enregistré immédiatement. Appuyer sur **Entr�
 
 ### Objectifs scientifiques et ajustement des câbles
 
+**À venir pour RC17 :** les sélecteurs et cases de l’éditeur s’appliquent immédiatement. Les valeurs numériques sont enregistrées avec Entrée ou en quittant le champ. Choisir **Depth constraint > Scientific target** remplace le bouton de création séparé. **Report** propose aussi **Deployment Sheet (F7)** et **Generate report (F8)**, identiques à File > Print.
+
+**Parcours de la version publiée RC16 :**
+
 1. Sélectionner un flotteur ou un instrument dans **Design**, saisir sa profondeur puis valider avec **Entrée** ou **Apply changes**.
 2. **Use as scientific target** adopte la profondeur comme objectif d’immersion ; l’éditeur affiche alors **Keep scientific target** et **Scientific target (m)**. Garder cette option cochée conserve l’objectif pour la préparation. Décocher le libère.
 3. Modifier un objectif ne recalcule pas automatiquement les longueurs des câbles ou les positions des clamps. La profondeur nominale affichée peut donc différer de l’objectif.

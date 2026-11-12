@@ -11,6 +11,8 @@ Ces fonctions concernent la version en développement et ne sont pas encore dist
 | F4 | Ajouter les terminaux aux extrémités des câbles sélectionnés |
 | F5 | Lancer la simulation |
 | F6 | Adjust rope lengths |
+| F7 | Deployment Sheet |
+| F8 | Generate report |
 
 Ouvrir **Help > Keyboard shortcuts…** pour consulter les touches des menus et les commandes de sélection propres à Design. Les commandes suivent les conditions d’activation de leur menu. Dans les champs de texte, Ctrl+A/C/X/V conservent leur fonction d’édition du texte.
 
@@ -20,9 +22,19 @@ Ouvrir **Help > Keyboard shortcuts…** pour consulter les touches des menus et 
 
 Les raccourcis Ctrl existants restent disponibles. **Move up / Move down** sont aussi proposés dans le menu contextuel Design, avec le comportement des boutons.
 
-Pour équiper une esquisse, sélectionner les câbles avec **Ctrl+clic**, choisir un terminal dans la librairie, puis appuyer sur **F4** ou utiliser **Edit > Add rope terminals**. Les composants sélectionnés autres que les câbles sont ignorés. Les extrémités déjà équipées ne sont pas doublonnées. Un composant de la catégorie Terminals, notamment Chain + Ring, équipe déjà l’extrémité du câble adjacent. Sans terminal sélectionné, le dernier sélectionné est repris ; sans choix antérieur, un dialogue propose les terminaux de la librairie. Entre deux câbles sélectionnés contigus, choisir **One shared terminal** ou **Two terminals**. Le type de terminal et le choix de jonction sont mémorisés pour la session, puis oubliés à la fermeture. Annuler ne modifie rien ; **Undo** annule tout l’ajout groupé. Les instruments clampés restent sur leurs supports.
+Pour équiper une esquisse, sélectionner les câbles avec **Ctrl+clic**, choisir un terminal dans la librairie, puis appuyer sur **F4** ou utiliser **Edit > Add rope terminals**. Les composants sélectionnés autres que les câbles sont ignorés. Les extrémités déjà équipées ne sont pas doublonnées. **Chain + Ring** est un assemblage : F4 ajoute un connecteur distinct entre lui et le câble. Les connecteurs existants sont conservés, dont la manille côté ancre ; un nouvel appui sur F4 ne crée pas de doublon. Sans terminal sélectionné, le dernier sélectionné est repris ; sans choix antérieur, un dialogue propose les terminaux de la librairie. Entre deux câbles sélectionnés contigus, choisir **One shared terminal** ou **Two terminals**. Le type de terminal et le choix de jonction sont mémorisés pour la session, puis oubliés à la fermeture. Annuler ne modifie rien ; **Undo** annule tout l’ajout groupé. Les instruments clampés restent sur leurs supports.
 
-Le sélecteur **Depth constraint** remplace la case de profondeur : **Free** suit la ligne, **Impose this depth** impose une position nominale dans Design et **Scientific target** conserve un objectif d’immersion sous tension pour un flotteur ou instrument. Choisir le mode, saisir la profondeur ou hauteur en mètres, puis valider avec **Apply changes**. Le choix seul ne modifie rien. On peut ainsi revenir d’une cible scientifique à une profondeur imposée après préparation. En mode Free, la position calculée reste en lecture seule.
+**Report** et **File > Print** partagent les mêmes actions **Deployment Sheet (F7)** et **Generate report (F8)**. Help ne liste chaque raccourci qu’une fois. Après l’ajout groupé F4, les surbrillances des câbles suivent les positions finales de la grille, y compris après redimensionnement ou changement de zoom.
+
+![Surbrillances des câbles sélectionnés après l’ajout groupé F4, avant correction des longueurs.](images/f4-selection-aligned-rc17.png)
+
+*Surbrillances des câbles sélectionnés après l’ajout groupé F4, avant correction des longueurs.*
+
+![Une manille distincte relie Chain + Ring au nylon ; une autre manille reste présente côté ancre.](images/nylon-end-connectors-rc17.png)
+
+*Une manille distincte relie Chain + Ring au nylon ; une autre manille reste présente côté ancre.*
+
+Le sélecteur **Depth constraint** remplace la case de profondeur : **Free** suit la ligne, **Impose this depth** impose une position nominale dans Design et **Scientific target** conserve un objectif d’immersion sous tension pour un flotteur ou instrument. Le choix du mode s’applique immédiatement. Les valeurs numériques sont enregistrées avec **Entrée** ou en quittant le champ ; aucun clic Apply supplémentaire n’est nécessaire. **Depth constraint** est l’unique sélecteur de cible scientifique ; le bouton redondant **Use as scientific target** est supprimé. On peut ainsi revenir d’une cible scientifique à une profondeur imposée après préparation. En mode Free, la position calculée reste en lecture seule.
 
 Les instruments clampés portent **(clamped)** dans Design, le rapport de simulation et la fiche de déploiement A3.
 
@@ -40,11 +52,11 @@ La synchronisation intervient aussi après **F4 avec une tête en cible scientif
 
 *Après F4 avec la tête en cible scientifique, le Microcat #4 reste à 600 m et le #13 à 900 m, sans demande de révision en orange.*
 
-![Sélecteur explicite de contrainte de profondeur](images/depth-selector-rc17.png)
+![Sélecteur explicite de contrainte de profondeur](images/depth-selector-immediate-rc17.png)
 
-*Version en développement : le flotteur de tête est une cible scientifique ; changer le mode exige Apply changes.*
+*Version en développement : le flotteur de tête est une cible scientifique ; le mode choisi s’applique immédiatement.*
 
-![Libellés des instruments clampés dans Design](images/design-rc17.png)
+![Libellés des instruments clampés dans Design](images/f4-selection-aligned-rc17.png)
 
 *Version en développement : Microcat est identifié par (clamped), sans changer son nom dans la librairie.*
 
@@ -226,6 +238,6 @@ Dans **Design**, faire glisser un composant de la ligne principale par son image
 
 Un câble support se déplace avec ses instruments clampés. Leurs supports et immersions demandées sont conservés ; la confirmation habituelle apparaît si la géométrie change, et son annulation restaure la conception précédente. Ce geste ne détache pas un instrument clampé et ne change pas son support. Le composant déplacé reste sélectionné. **Undo/Redo** annule ou rétablit tout le déplacement en une opération ; les résultats deviennent périmés. Les plans simulés restent en lecture seule.
 
-Dans Design, choisir un flotteur ou un instrument puis <b>Use as scientific target</b> pour utiliser la profondeur affichée comme objectif d’immersion, y compris dans un nouveau mouillage. Cette action conserve les longueurs des câbles et les positions des clamps. L’éditeur affiche ensuite <b>Keep scientific target</b> ; valider les modifications avant de choisir <b>Adjust rope lengths</b>.
+**À venir pour RC17 :** choisir **Depth constraint > Scientific target** adopte immédiatement la profondeur affichée. Les valeurs numériques sont enregistrées avec Entrée ou en quittant le champ ; **Adjust rope lengths** enregistre aussi une cible en cours de saisie avant d’ouvrir la préparation.
 
 Glisser les onglets Design, No current, Current et Preparation pour les réorganiser. Les résultats peuvent aussi être réorganisés dans la fenêtre détachée. Les nouveaux scénarios Current apparaissent avant Preparation. Seuls les scénarios Current supplémentaires ont un bouton de fermeture : Design et No current sont des vues de base, et Preparation reste liée à la préparation enregistrée. L’ordre choisi est conservé lors du réancrage des résultats et de l’actualisation de Preparation ; il n’est pas enregistré pour la réouverture du projet.

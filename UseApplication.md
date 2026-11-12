@@ -207,6 +207,10 @@ Length mode changes save immediately. Press **Enter** in any editable text field
 
 ### Scientific targets and cable adjustment
 
+**Upcoming RC17:** Component-editor selectors and checkboxes apply immediately. Numeric edits save with Enter or when leaving the field. Select **Depth constraint > Scientific target** instead of the separate creation button. **Report** also exposes **Deployment Sheet (F7)** and **Generate report (F8)**, identical to File > Print.
+
+**Published RC16 workflow:**
+
 1. Select a float or instrument in **Design**, enter its depth and commit with **Enter** or **Apply changes**.
 2. **Use as scientific target** adopts that depth as an immersion objective; the editor then shows **Keep scientific target** and **Scientific target (m)**. Leave it checked to retain the preparation objective; uncheck to release it.
 3. Editing a target does not automatically resize cables or reposition clamps. The displayed nominal depth can therefore differ from the target.
