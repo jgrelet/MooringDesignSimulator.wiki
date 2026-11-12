@@ -34,9 +34,11 @@ After a manual length edit, the edited cable is excluded from compensation. Shor
 
 After terminal insertion, successive cable-length corrections retain imposed depths of clamped instruments, including when a correction moves a different cable supporting them. Attachment ratios and support references are updated together: a **900 m** target should not need identical re-entry to clear an orange warning. Free instruments and scientific targets keep their ratios. Positions genuinely outside the support remain flagged.
 
-![Imposed clamp depth retained after corrections](images/clamp-depth-after-corrections-rc17.png)
+Synchronization also runs after **F4 with a scientific head reference**, before any rope-length correction is needed, and after other committed Design edits. Imposed nominal targets within their original cable are retained by recalculating attachment ratios; no identical depth re-entry is required. Opening a saved project reconciles valid older attachment geometry in the working copy. Truly out-of-support targets remain flagged; scientific and free attachments retain their ratios.
 
-*Development version: after F4 and the length corrections, Microcat #13 retains its 900 m target without re-entry or an orange warning. Offscreen capture using an isolated C1 project copy.*
+![Imposed clamp depth retained after corrections](images/scientific-head-clamps-rc17.png)
+
+*After F4 with the head as a scientific target, Microcat #4 remains at 600 m and #13 at 900 m without orange review prompts.*
 
 ![Explicit depth constraint selector](images/depth-selector-rc17.png)
 

@@ -34,9 +34,11 @@ Après une modification manuelle de longueur, le câble modifié est exclu de la
 
 Après l’ajout des terminaux, les corrections successives de longueur conservent les profondeurs imposées des instruments clampés, y compris lorsqu’une correction déplace un autre câble qui leur sert de support. Le ratio d’attache et la référence du support sont actualisés ensemble : une cible de **900 m** ne doit pas être ressaisie à l’identique pour supprimer une alerte orange. Les instruments libres et les cibles scientifiques gardent leur ratio. Une position réellement hors support reste signalée.
 
-![Profondeur imposée conservée après les corrections](images/clamp-depth-after-corrections-rc17.png)
+La synchronisation intervient aussi après **F4 avec une tête en cible scientifique**, avant toute éventuelle correction de longueur, et après les autres modifications validées dans Design. Les cibles nominales imposées situées dans leur câble d’origine sont conservées en recalculant les ratios d’attache ; aucune ressaisie identique n’est nécessaire. À l’ouverture, la copie de travail réconcilie les anciennes géométries d’attache encore valides. Les cibles réellement hors support restent signalées ; les attaches scientifiques et libres conservent leurs ratios.
 
-*Version en développement : après F4 et les corrections de longueur, le Microcat #13 conserve sa cible de 900 m sans ressaisie ni alerte orange. Capture hors écran sur une copie isolée du projet C1.*
+![Profondeur imposée conservée après les corrections](images/scientific-head-clamps-rc17.png)
+
+*Après F4 avec la tête en cible scientifique, le Microcat #4 reste à 600 m et le #13 à 900 m, sans demande de révision en orange.*
 
 ![Sélecteur explicite de contrainte de profondeur](images/depth-selector-rc17.png)
 
