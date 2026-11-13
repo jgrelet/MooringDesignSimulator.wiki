@@ -251,3 +251,13 @@ Les longueurs, profondeurs et distances de fixation du mouillage sont affichées
 La profondeur de l’ADCP est verrouillée sans déplacer les clamps à 600/900 m ; la position exacte de 774,842 m est affichée à 774,8 m. Les longueurs et profondeurs des résultats utilisent une décimale.
 
 ![Segments](images/results-one-decimal-rc17.png)
+
+## Actions contextuelles sur une sélection (à venir pour RC17)
+
+Sélectionner plusieurs segments avec **Ctrl**, puis faire un clic droit sur l’un d’eux. Les actions contextuelles **Flip vertically**, **Visual scale...** et **Replace component type...** utilisent le groupe. Flip inverse chaque composant sélectionné réversible ; les autres composants sélectionnés sont ignorés. Visual scale applique une même valeur uniquement aux segments sélectionnés, même pour une sélection simple. Le remplacement exige une seule catégorie : une sélection mixte est refusée avant le choix du composant. Choisir un remplaçant dans cette catégorie ; le groupe entier est validé avant application. Les longueurs des câbles, verrous, cibles scientifiques et attaches clampées compatibles sont conservés. Annuler/Échap ne change rien ; chaque action groupée a une seule étape Undo/Redo. **Insert selected component** est regroupé avec **Delete segment** ; les autres actions contextuelles gardent leur portée existante.
+
+![Menu contextuel de composants réversibles sélectionnés](images/context-selection-rc17.png)
+
+![Replace component](images/group-replacement-rc17.png)
+
+Le menu est capturé sur deux manilles sélectionnées, avec Flip, Visual scale et Replace disponibles ensemble. La bannière de remplacement montre deux ADCP sélectionnés et uniquement Instruments dans la librairie.

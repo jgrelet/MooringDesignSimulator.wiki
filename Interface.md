@@ -249,3 +249,13 @@ Mooring lengths, depths and attachment distances display **one decimal place** i
 The ADCP depth is locked without moving the 600/900 m clamps; the exact 774.842 m position is displayed as 774.8 m. Lengths and depths in results use one decimal place.
 
 ![Segments](images/results-one-decimal-rc17.png)
+
+## Context actions on a selection (upcoming for RC17)
+
+Select several segments with **Ctrl**, then right-click one of them. The context actions **Flip vertically**, **Visual scale...** and **Replace component type...** use the group. Flip toggles each reversible selected component; other selected components are ignored. Visual scale applies one value only to the selected segments, even for a single selection. Replacement requires one category: a mixed selection is rejected before choosing a component. Choose one replacement from that category; the entire group is validated before applying. Cable lengths, locks, scientific targets and compatible clamp attachments are retained. Cancel/Esc changes nothing; each group action has one Undo/Redo step. **Insert selected component** is grouped with **Delete segment**; the other context actions retain their existing scope.
+
+![Context menu for selected reversible components](images/context-selection-rc17.png)
+
+![Replace component](images/group-replacement-rc17.png)
+
+The menu is captured on two selected shackles, exposing Flip, Visual scale and Replace together. The replacement banner shows two ADCPs selected and only Instruments available in the library.
