@@ -268,15 +268,15 @@ Lock/Unlock s’applique à tous les câbles ou instruments sélectionnés. Si l
 
 Des câbles aux états de verrouillage différents proposent un choix explicite Lock/Unlock pour la sélection.
 
-Corrections à venir après RC17 : Préparation retrouve les images dans la librairie chargée, même si son instantané conserve un ancien chemin. Dans Segments, la table des cibles de préparation et le PDF, les instruments clampés sont regroupés sous leur support, du haut vers le bas ; leurs numéros d’origine sont conservés. Unclamp supprime l’instrument clampé comme Delete, en conservant son support ; Undo restaure l’instrument et son attache.
+Assets RC17 reconstruits : Préparation retrouve les images dans la librairie chargée, même si son instantané conserve un ancien chemin. Dans Segments, la table des cibles de préparation et le PDF, les instruments clampés sont regroupés sous leur support, du haut vers le bas ; leurs numéros d’origine sont conservés. Unclamp supprime l’instrument clampé comme Delete, en conservant son support ; Undo restaure l’instrument et son attache.
 
 ![Préparation avec images des composants](images/preparation-images-post-rc17.png)
 
 ![Lignes clampées dans l’ordre physique](images/clamp-order-post-rc17.png)
 
-Corrections à venir après RC17, capturées depuis les vrais widgets hors écran avec une copie temporaire de la fixture C1 et une librairie isolée. Deux Microcat supplémentaires ont été insérés dans l’ordre inverse de leurs positions : la table affiche #42, #4 puis #41 du haut vers le bas en conservant leurs numéros. Les instruments libres restent sans cible scientifique. L’instantané contient volontairement un chemin de librairie obsolète ; les images proviennent de la librairie chargée. Son état demandant un recalcul reste visible.
+Assets RC17 reconstruits, capturées depuis les vrais widgets hors écran avec une copie temporaire de la fixture C1 et une librairie isolée. Deux Microcat supplémentaires ont été insérés dans l’ordre inverse de leurs positions : la table affiche #42, #4 puis #41 du haut vers le bas en conservant leurs numéros. Les instruments libres restent sans cible scientifique. L’instantané contient volontairement un chemin de librairie obsolète ; les images proviennent de la librairie chargée. Son état demandant un recalcul reste visible.
 
-À venir après RC17 : Sélectionner un instrument clampé dans Design ou depuis un tableau Segments encadre toute sa ligne avec le même cadre bleu qu’un segment classique et fait défiler le plan vers sa position. Sélectionner le câble porteur met en évidence le support entier.
+Assets RC17 reconstruits : Sélectionner un instrument clampé dans Design ou depuis un tableau Segments encadre toute sa ligne avec le même cadre bleu qu’un segment classique et fait défiler le plan vers sa position. Sélectionner le câble porteur met en évidence le support entier.
 
 ![Clamp focus](images/clamp-focus-post-rc17.png)
 
