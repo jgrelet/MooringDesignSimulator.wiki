@@ -527,3 +527,11 @@ Après **Apply**, tous les flotteurs et instruments dont la profondeur est verro
 ![Adjust rope lengths](images/adjust-target-conversion-rc17.png)
 
 Le rapport donne une ligne par colonne ; Δz compare les immersions simulée et nominale. L’assistant explique la conversion des verrous de profondeur avant Apply.
+
+## Ordre et suppression des clamps (à venir après RC17)
+
+La table Segments et le PDF regroupent les instruments clampés sous leur support, du haut vers le bas, indépendamment de leur ordre d’insertion. Les numéros existants et les attaches enregistrées restent inchangés. **Unclamp** supprime l’instrument comme **Delete**, en conservant le support ; Undo restaure son attache d’origine.
+
+![Lignes du rapport dans l’ordre physique des clamps](images/clamp-order-report-post-rc17.png)
+
+Rapport réellement généré sur une copie temporaire de la fixture C1 avec deux Microcat supplémentaires : les attaches apparaissent à 471,2, 599,9 et 679,7 m. Capture partagée avec le guide anglais ; développement après RC17.

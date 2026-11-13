@@ -550,3 +550,11 @@ After **Apply**, all floats and instruments with a depth lock (including the hea
 ![Adjust rope lengths](images/adjust-target-conversion-rc17.png)
 
 The report gives one line per column; Δz compares simulated and nominal immersion. The assistant explains depth-lock conversion before Apply.
+
+## Clamp order and removal (upcoming after RC17)
+
+The Segments table and PDF keep clamped instruments grouped below their support, from its top to bottom, independently of insertion order. Existing segment numbers and saved attachments remain unchanged. **Unclamp** removes the instrument like **Delete**, preserving the support; Undo restores the original attachment.
+
+![Report rows in physical clamp order](images/clamp-order-report-post-rc17.png)
+
+Actual generated report on a temporary C1 fixture with two additional Microcats: the attachments appear at 471.2, 599.9 and 679.7 m. Shared with the French guide; development after RC17.

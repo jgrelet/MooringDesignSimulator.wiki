@@ -265,3 +265,11 @@ Lock/Unlock applies to all selected cables or instruments. When lock states diff
 ![Lock / Unlock](images/group-lock-menu-rc17.png)
 
 Mixed cable lock states offer an explicit Lock/Unlock choice for the selection.
+
+Upcoming fixes after RC17: Preparation resolves component images from the loaded library even when its saved snapshot contains an old path. In Segments, the preparation target table and the PDF, clamped instruments are grouped below their support from top to bottom; original segment numbers are retained. Unclamp removes the clamped instrument like Delete, leaving its support intact; Undo restores the instrument and its attachment.
+
+![Preparation with component images](images/preparation-images-post-rc17.png)
+
+![Physically ordered clamp rows](images/clamp-order-post-rc17.png)
+
+Upcoming fixes after RC17, captured from real offscreen widgets using a temporary C1 fixture copy and an isolated library. Two additional Microcats were inserted in reverse position order: the table lists #42, #4 and #41 from top to bottom while preserving their numbers. Free instruments retain no scientific target. The snapshot deliberately carries an obsolete library path; component images resolve from the loaded library. Its recalculation status remains visible.
