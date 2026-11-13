@@ -536,7 +536,7 @@ La table Segments et le PDF regroupent les instruments clampés sous leur suppor
 
 Rapport réellement généré sur une copie temporaire de la fixture C1 avec deux Microcat supplémentaires : les attaches apparaissent à 471,2, 599,9 et 679,7 m. Capture partagée avec le guide anglais ; capture durant le développement de la reconstruction RC17.
 
-Correction à venir après la reconstruction RC17 : Les images de la fiche de déploiement et du rapport de simulation utilisent la librairie de composants actuelle, même si une Préparation sauvegardée contient un ancien chemin. La géométrie et le scénario de préparation sauvegardés restent inchangés.
+Binaires RC17 actualisés : Les images de la fiche de déploiement et du rapport de simulation utilisent la librairie de composants actuelle, même si une Préparation sauvegardée contient un ancien chemin. La géométrie et le scénario de préparation sauvegardés restent inchangés.
 
 ![Deployment Sheet library images](images/report-library-sheet.png)
 
