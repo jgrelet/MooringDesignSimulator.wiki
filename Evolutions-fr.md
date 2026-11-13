@@ -209,7 +209,7 @@ L'onglet Segments et le tableau PDF reprennent les onze colonnes V1 :
 
 Component, Static Length, Depth, Tension, Angle, Dx, Dz, Buoy, Weight, Launch Tension %, Length Stretched.
 
-À venir pour RC17 : le PDF remplace Dz cumulé par la variation d’immersion signée **Δz**, cohérente avec les résultats à l’écran, et explique chaque colonne sur une ligne distincte. Voir les [colonnes du rapport](UseApplication-fr#colonnes-du-tableau-segments-dans-le-pdf-à-venir-pour-rc17).
+le PDF remplace Dz cumulé par la variation d’immersion signée **Δz**, cohérente avec les résultats à l’écran, et explique chaque colonne sur une ligne distincte. Voir les [colonnes du rapport](UseApplication-fr#colonnes-du-tableau-segments-dans-le-pdf).
 
 Le rapport inclut aussi l'inventaire, les graphes principaux, les lignes de synthèse déploiement / récupération et le marquage des câbles et cordages.
 

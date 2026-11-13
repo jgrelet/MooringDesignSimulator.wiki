@@ -1,6 +1,6 @@
 # Guide de l'interface
 
-## À venir : améliorations Design prévues pour RC17
+## Améliorations Design de RC17
 
 Ces fonctions concernent la version en développement et ne sont pas encore distribuées. Les instructions et captures RC16 ci-dessous décrivent la version publiée.
 
@@ -103,9 +103,9 @@ Une profondeur imposée est une **contrainte de conception** : sous courant, l'i
 
 En cas d'écart entre deux positions imposées, l'éditeur propose la longueur finale nécessaire. **Apply correction to segment …** l'applique directement ; **Choose another rope** permet de cliquer sur un autre cordage admissible du même intervalle. La correction est immédiate et annulable. Un cordage verrouillé, trop court ou situé dans un autre intervalle est refusé avec une explication ; **Échap** annule le choix.
 
-À venir pour RC17 : les corrections nominales dans Design utilisent un pas de **0,1 m**. Les écarts jusqu’à **0,05 m** sont acceptés ; les longueurs finales proposées sont arrondies à 0,1 m. Un écart de 3 cm ne demande donc aucune correction. La tolérance d’immersion dans **Adjust rope lengths** reste réglable séparément.
+les corrections nominales dans Design utilisent un pas de **0,1 m**. Les écarts jusqu’à **0,05 m** sont acceptés ; les longueurs finales proposées sont arrondies à 0,1 m. Un écart de 3 cm ne demande donc aucune correction. La tolérance d’immersion dans **Adjust rope lengths** reste réglable séparément.
 
-À venir pour RC17 : Conserver **Apply correction to segment …** pour une correction individuelle, ou choisir **Correct all rope lengths…** pour examiner le lot complet. L’aperçu présente les longueurs actuelles et corrigées à 0,1 m. **Apply** applique le lot en une seule étape Undo/Redo ; **Cancel** laisse la conception inchangée. Un intervalle bloqué, une attache invalide ou une modification de la conception après l’aperçu empêche l’application du lot entier. Les verrous des câbles, les profondeurs imposées et le sens de compensation après une modification manuelle restent respectés. Cette correction nominale dans Design est distincte de **Adjust rope lengths**, qui utilise la simulation.
+Conserver **Apply correction to segment …** pour une correction individuelle, ou choisir **Correct all rope lengths…** pour examiner le lot complet. L’aperçu présente les longueurs actuelles et corrigées à 0,1 m. **Apply** applique le lot en une seule étape Undo/Redo ; **Cancel** laisse la conception inchangée. Un intervalle bloqué, une attache invalide ou une modification de la conception après l’aperçu empêche l’application du lot entier. Les verrous des câbles, les profondeurs imposées et le sens de compensation après une modification manuelle restent respectés. Cette correction nominale dans Design est distincte de **Adjust rope lengths**, qui utilise la simulation.
 
 ![Boutons de correction individuelle et globale dans l’éditeur de composants.](images/correction-buttons-rc17.png)
 
@@ -185,11 +185,11 @@ Le passage entre **No current** et les onglets **Current** conserve la page de r
 
 **Mooring Profile** suit la géométrie des tronçons du solveur. Les marqueurs des flotteurs et des instruments, y compris ceux clampés à l’intérieur d’un cordage, se trouvent sur ce tracé dans les graphiques et les rapports.
 
-Dans **Mooring Profile**, le marqueur d’un flotteur ou d’un instrument de la ligne principale utilise la profondeur du début du segment affichée dans **Simulated depth** ; un instrument clampé utilise la profondeur de sa fixation. Les informations de survol évitent les libellés des instruments en choisissant le côté disponible ou en se décalant verticalement, et affichent les coordonnées avec une décimale (à venir pour RC17). Les points intermédiaires d’un cordage indiquent la profondeur locale du tronçon du solveur sur la courbe, plutôt que celle du début du cordage entier.
+Dans **Mooring Profile**, le marqueur d’un flotteur ou d’un instrument de la ligne principale utilise la profondeur du début du segment affichée dans **Simulated depth** ; un instrument clampé utilise la profondeur de sa fixation. Les informations de survol évitent les libellés des instruments en choisissant le côté disponible ou en se décalant verticalement, et affichent les coordonnées avec une décimale. Les points intermédiaires d’un cordage indiquent la profondeur locale du tronçon du solveur sur la courbe, plutôt que celle du début du cordage entier.
 
 ### Relier le diagramme, les tableaux et les graphes
 
-- **Segments** distingue **Design depth** et **Simulated depth** à l'extrémité haute du segment, ou à l'attache d'un instrument clampé. Les deux utilisent la référence du projet et affichent une décimale (à venir pour RC17).
+- **Segments** distingue **Design depth** et **Simulated depth** à l'extrémité haute du segment, ou à l'attache d'un instrument clampé. Les deux utilisent la référence du projet et affichent une décimale.
 - **Δz** mesure la variation d'immersion au même point : positif vers le bas, négatif vers le haut, quelle que soit la référence d'affichage. Même sans courant, l'allongement peut modifier l'immersion.
 - **Vertical distance from top** est une projection verticale cumulée, distincte de Δz.
 - Cliquer dans **Segments** ou **Breaking strength** retrouve le composant correspondant dans Design. Survoler les courbes affiche les valeurs et met en évidence le segment associé ; **Current Profile** montre vitesse/profondeur sans sélectionner de segment.
@@ -238,11 +238,11 @@ Dans **Design**, faire glisser un composant de la ligne principale par son image
 
 Un câble support se déplace avec ses instruments clampés. Leurs supports et immersions demandées sont conservés ; la confirmation habituelle apparaît si la géométrie change, et son annulation restaure la conception précédente. Ce geste ne détache pas un instrument clampé et ne change pas son support. Le composant déplacé reste sélectionné. **Undo/Redo** annule ou rétablit tout le déplacement en une opération ; les résultats deviennent périmés. Les plans simulés restent en lecture seule.
 
-**À venir pour RC17 :** choisir **Depth constraint > Scientific target** adopte immédiatement la profondeur affichée. Les valeurs numériques sont enregistrées avec Entrée ou en quittant le champ ; **Adjust rope lengths** enregistre aussi une cible en cours de saisie avant d’ouvrir la préparation.
+choisir **Depth constraint > Scientific target** adopte immédiatement la profondeur affichée. Les valeurs numériques sont enregistrées avec Entrée ou en quittant le champ ; **Adjust rope lengths** enregistre aussi une cible en cours de saisie avant d’ouvrir la préparation.
 
 Glisser les onglets Design, No current, Current et Preparation pour les réorganiser. Les résultats peuvent aussi être réorganisés dans la fenêtre détachée. Les nouveaux scénarios Current apparaissent avant Preparation. Seuls les scénarios Current supplémentaires ont un bouton de fermeture : Design et No current sont des vues de base, et Preparation reste liée à la préparation enregistrée. L’ordre choisi est conservé lors du réancrage des résultats et de l’actualisation de Preparation ; il n’est pas enregistré pour la réouverture du projet.
 
-## Affichage des distances et verrou courant (à venir pour RC17)
+## Affichage des distances et verrou courant
 
 Les longueurs, profondeurs et distances de fixation du mouillage sont affichées avec **une décimale** dans l’éditeur, les messages, les résultats et les tables de préparation. Les calculs et les valeurs enregistrées conservent toute leur précision. Choisir **Impose this depth** sur une position calculée inchangée verrouille sa valeur exacte : cela ne déplace ni l’instrument ni les clamps en aval. Une valeur explicitement modifiée reste un véritable changement de géométrie et peut demander confirmation des déplacements d’attaches.
 
@@ -252,7 +252,7 @@ La profondeur de l’ADCP est verrouillée sans déplacer les clamps à 600/900 
 
 ![Segments](images/results-one-decimal-rc17.png)
 
-## Actions contextuelles sur une sélection (à venir pour RC17)
+## Actions contextuelles sur une sélection
 
 Sélectionner plusieurs segments avec **Ctrl**, puis faire un clic droit sur l’un d’eux. Les actions contextuelles **Flip vertically**, **Visual scale...** et **Replace component type...** utilisent le groupe. Flip inverse chaque composant sélectionné réversible ; les autres composants sélectionnés sont ignorés. Visual scale applique une même valeur uniquement aux segments sélectionnés, même pour une sélection simple. Le remplacement exige une seule catégorie. Choisir un remplaçant dans cette catégorie ; le groupe entier est validé avant application. Les longueurs des câbles, verrous, cibles scientifiques et attaches clampées compatibles sont conservés. Annuler/Échap ne change rien ; chaque action groupée a une seule étape Undo/Redo. **Insert selected component** est regroupé avec **Delete segment**.
 

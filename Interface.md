@@ -1,6 +1,6 @@
 # Interface guide
 
-## Upcoming: Design improvements planned for RC17
+## Design improvements in RC17
 
 These features belong to the development version and have not been distributed yet. The RC16 instructions and screenshots below describe the published version.
 
@@ -103,9 +103,9 @@ An imposed depth is a **design constraint**. Stretch and current-induced inclina
 
 When a span does not close between imposed positions, the editor proposes the required final rope length. **Apply correction to segment …** applies it directly. **Choose another rope** lets you click another eligible rope in the same interval. Corrections are immediate and undoable. Locked ropes, insufficient lengths and ropes outside the interval are refused with an explanation; **Escape** cancels the choice.
 
-Upcoming for RC17: nominal Design corrections use a **0.1 m** length step. Residuals up to **0.05 m** are accepted; proposed final lengths are rounded to 0.1 m. A 3 cm discrepancy therefore requires no correction. The immersion tolerance in **Adjust rope lengths** remains independently configurable.
+nominal Design corrections use a **0.1 m** length step. Residuals up to **0.05 m** are accepted; proposed final lengths are rounded to 0.1 m. A 3 cm discrepancy therefore requires no correction. The immersion tolerance in **Adjust rope lengths** remains independently configurable.
 
-Upcoming for RC17: Keep **Apply correction to segment …** for an individual change, or choose **Correct all rope lengths…** to review the complete batch. The preview lists current and corrected lengths at 0.1 m precision. **Apply** commits the whole batch in one Undo/Redo step; **Cancel** leaves the design unchanged. A blocked interval, an invalid attachment or an intervening design edit prevents the complete batch from being applied. Cable locks, imposed depths and the direction of compensation after a manual length edit remain respected. This nominal Design correction is separate from simulation-based **Adjust rope lengths**.
+Keep **Apply correction to segment …** for an individual change, or choose **Correct all rope lengths…** to review the complete batch. The preview lists current and corrected lengths at 0.1 m precision. **Apply** commits the whole batch in one Undo/Redo step; **Cancel** leaves the design unchanged. A blocked interval, an invalid attachment or an intervening design edit prevents the complete batch from being applied. Cable locks, imposed depths and the direction of compensation after a manual length edit remain respected. This nominal Design correction is separate from simulation-based **Adjust rope lengths**.
 
 ![Individual and global correction buttons in the Component editor.](images/correction-buttons-rc17.png)
 
@@ -187,11 +187,11 @@ Switching between **No current** and **Current** tabs retains the selected resul
 
 **Mooring Profile** follows the geometry of the solver pieces. Float and instrument markers, including instruments clamped inside a rope, lie on this line in the charts and reports.
 
-In **Mooring Profile**, a main-line float or instrument marker uses the segment-start depth shown in **Simulated depth**; a clamped instrument uses its attachment depth. Hover details avoid instrument labels by choosing the available side or moving vertically, and show coordinates to one decimal place (upcoming for RC17). Intermediate rope points show the local solver-piece depth along the curve, rather than the start of the entire rope.
+In **Mooring Profile**, a main-line float or instrument marker uses the segment-start depth shown in **Simulated depth**; a clamped instrument uses its attachment depth. Hover details avoid instrument labels by choosing the available side or moving vertically, and show coordinates to one decimal place. Intermediate rope points show the local solver-piece depth along the curve, rather than the start of the entire rope.
 
 ### Connect the diagram, tables and charts
 
-- **Segments** distinguishes **Design depth** and **Simulated depth** at the segment start or clamped attachment. Both use the project's reference and display one decimal place (upcoming for RC17).
+- **Segments** distinguishes **Design depth** and **Simulated depth** at the segment start or clamped attachment. Both use the project's reference and display one decimal place.
 - **Δz** is the immersion change at that same point: positive downward, negative upward, independently of the display reference. Stretch can change immersion even without current.
 - **Vertical distance from top** is a cumulative vertical projection, distinct from Δz.
 - Click **Segments** or **Breaking strength** to focus the matching component in Design. Chart hover shows values and highlights the corresponding segment; **Current Profile** shows speed/depth without selecting a segment.
@@ -236,11 +236,11 @@ In **Design**, drag a main-line component by its image or name and release it at
 
 A support travels with its clamped instruments. Their support relationships and requested immersions are retained; the usual attachment confirmation appears when geometry changes, and cancelling restores the previous design. A clamped instrument cannot be detached or reassigned by this gesture. The moved component stays selected. **Undo/Redo** handles the whole move in one step and results become outdated. Simulated plans remain read-only.
 
-**Upcoming RC17:** Choose **Depth constraint > Scientific target** to adopt the displayed depth immediately. Numeric edits save with Enter or on leaving the field; **Adjust rope lengths** also commits any pending target before opening preparation.
+Choose **Depth constraint > Scientific target** to adopt the displayed depth immediately. Numeric edits save with Enter or on leaving the field; **Adjust rope lengths** also commits any pending target before opening preparation.
 
 Drag the Design, No current, Current and Preparation tabs to reorder them. Result tabs can also be reordered in the detached window. New Current scenarios appear before Preparation. Only additional Current scenarios have a close button: Design and No current are base views, and Preparation stays linked to the saved preparation. The chosen order is kept while docking results and refreshing Preparation; it is not saved when reopening the project.
 
-## Distance display and locking the current position (upcoming for RC17)
+## Distance display and locking the current position
 
 Mooring lengths, depths and attachment distances display **one decimal place** in the editor, messages, results and preparation tables. Calculations and saved values retain full precision. Choosing **Impose this depth** on an unchanged calculated position locks its exact value: it moves neither the instrument nor downstream clamps. An explicitly edited value remains a genuine geometry change and may require confirmation of attachment moves.
 
@@ -250,7 +250,7 @@ The ADCP depth is locked without moving the 600/900 m clamps; the exact 774.842 
 
 ![Segments](images/results-one-decimal-rc17.png)
 
-## Context actions on a selection (upcoming for RC17)
+## Context actions on a selection
 
 Select several segments with **Ctrl**, then right-click one of them. The context actions **Flip vertically**, **Visual scale...** and **Replace component type...** use the group. Flip toggles each reversible selected component; other selected components are ignored. Visual scale applies one value only to the selected segments, even for a single selection. Replacement requires one category. Choose one replacement from that category; the entire group is validated before applying. Cable lengths, locks, scientific targets and compatible clamp attachments are retained. Cancel/Esc changes nothing; each group action has one Undo/Redo step. **Insert selected component** is grouped with **Delete segment**.
 

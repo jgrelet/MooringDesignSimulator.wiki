@@ -13,6 +13,8 @@ Download the archive for the target operating system, extract it into a working 
 
 Keep the executable together with the `library/` and `examples/` folders.
 
+For an existing Windows installation, the release also provides **mooringDesignSimulator.exe** separately: close the application, verify its SHA-256, then replace the executable in the installed folder. Keep the existing library and resources; extracting the ZIP is unnecessary for this update. Use the complete archive for a first installation.
+
 **Examples** : open `examples/demo/FC1.mooring.sqlite3` or import the V1 scripts `examples/demo/Luckyscale.py` / `examples/demo/Microrio.py` (see [How to use the application](UseApplication)).
 
 ## Installation and first use
@@ -39,6 +41,6 @@ Replace `<version>` with the downloaded version. On Linux, use
 `sha256sum -c SHA256SUMS-<version>.txt`; on macOS, use
 `shasum -a 256 -c SHA256SUMS-<version>.txt`. These commands check every entry:
 download all listed files or compare only the line for your archive. The GitHub
-manifest covers the platform archives and delivery documents.
+manifest covers the platform archives, standalone executable and delivery documents.
 
 Obtain the checksums from the official release. A SHA-256 digest verifies file integrity against that reference; it is not a digital publisher signature.

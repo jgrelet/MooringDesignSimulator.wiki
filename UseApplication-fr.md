@@ -2,7 +2,7 @@
 
 ## À venir : commandes Design et arrondi des longueurs
 
-Pour la version prévue RC17, voir les [raccourcis, terminaux rapides et modes de profondeur](Interface-fr#à-venir--améliorations-design-prévues-pour-rc17). Ces fonctions ne sont pas encore distribuées ; le reste de cette page décrit RC16.
+Pour RC17, voir les [raccourcis, terminaux rapides et modes de profondeur](Interface-fr#améliorations-design-de-rc17). Cette page décrit les parcours de RC17.
 
 Une modification manuelle de longueur conserve la valeur saisie : le câble modifié est exclu de la compensation, recherchée au-dessus s’il est raccourci et en dessous s’il est allongé. Seuls les câbles admissibles non verrouillés du même intervalle entre profondeurs imposées sont proposés ; sans candidat, un message d’erreur remplace la proposition. Voir la capture dans la section à venir de l’interface.
 
@@ -82,7 +82,7 @@ La coupe et le collage peuvent être annulés séparément dans leurs onglets re
 
 La confirmation de fermeture identifie le mouillage avec le nom de son onglet (par exemple FC1). Un fichier enregistré est nommé sans son extension de projet ; un nouveau mouillage utilise son nom ou Untitled.
 
-Dans le tableau **Segments** de simulation, **Static length**, **Design depth** et **Simulated depth** affichent une décimale en mètres (à venir pour RC17), tout en conservant la précision complète des calculs.
+Dans le tableau **Segments** de simulation, **Static length**, **Design depth** et **Simulated depth** affichent une décimale en mètres, tout en conservant la précision complète des calculs.
 
 Static length affiche uniquement la longueur nominale actuelle. Les comparaisons avec les longueurs initiales restent dans les tableaux dédiés à Preparation.
 
@@ -173,7 +173,7 @@ Notes :
 
 ### Édition et marquage
 
-**À venir pour RC17 :** **Visual scale...** dans le menu contextuel modifie uniquement les segments sélectionnés, même pour une sélection simple, y compris dans le PDF, avec annuler/rétablir. Les données de librairie et les dimensions physiques ne changent pas. Les nouvelles insertions conservent l’échelle de la librairie actuelle (vide signifie 1), même si les occurrences plus anciennes ont une autre échelle enregistrée. Pour harmoniser plusieurs occurrences, les sélectionner explicitement avec Ctrl, choisir **Visual scale...** et saisir une valeur commune.
+**Visual scale...** dans le menu contextuel modifie uniquement les segments sélectionnés, même pour une sélection simple, y compris dans le PDF, avec annuler/rétablir. Les données de librairie et les dimensions physiques ne changent pas. Les nouvelles insertions conservent l’échelle de la librairie actuelle (vide signifie 1), même si les occurrences plus anciennes ont une autre échelle enregistrée. Pour harmoniser plusieurs occurrences, les sélectionner explicitement avec Ctrl, choisir **Visual scale...** et saisir une valeur commune.
 
 Dans la fenêtre de fixation, Target depth et Clamp ratio se mettent à jour mutuellement ; le dernier champ modifié détermine la position. La marge de marquage configurée initialise le placement. Les alertes de profondeur dépendent des changements de profondeur haute ou de longueur du support ; les réglages sans effet géométrique ne réécrivent pas les profondeurs et ne déclenchent pas de contrôle. Appliquer les valeurs inchangées confirme une position vérifiée sans déplacer l’instrument.
 
@@ -203,7 +203,7 @@ Le choix du mode de longueur est enregistré immédiatement. Appuyer sur **Entr�
 
 ### Objectifs scientifiques et ajustement des câbles
 
-**À venir pour RC17 :** les sélecteurs et cases de l’éditeur s’appliquent immédiatement. Les valeurs numériques sont enregistrées avec Entrée ou en quittant le champ. Choisir **Depth constraint > Scientific target** remplace le bouton de création séparé. **Report** propose aussi **Deployment Sheet (F7)** et **Generate report (F8)**, identiques à File > Print.
+les sélecteurs et cases de l’éditeur s’appliquent immédiatement. Les valeurs numériques sont enregistrées avec Entrée ou en quittant le champ. Choisir **Depth constraint > Scientific target** remplace le bouton de création séparé. **Report** propose aussi **Deployment Sheet (F7)** et **Generate report (F8)**, identiques à File > Print.
 
 **Parcours de la version publiée RC16 :**
 
@@ -500,7 +500,7 @@ La mention de validation de préparation reste uniquement sur la page 1 du rappo
 
 Valider une préparation recalcule **No current** et tous les scénarios **Current** ouverts avec les longueurs de câbles et les positions de clamps préparées. Chaque onglet Current conserve son propre profil de courant. Les tableaux, graphiques et plans simulés utilisent cette même géométrie enregistrée ; **Source** l’identifie au-dessus des résultats. Design adopte ces longueurs préparées et positions de clamps comme nouvelle base de travail modifiable. Les objectifs scientifiques et les comparaisons aux longueurs initiales sont conservés. Les longueurs adoptées sont hors allongement ; l’allongement élastique est calculé uniquement en simulation. Les simulations suivantes utilisent la Preparation valide ; en son absence, elles utilisent Design. Design depth et Δz se rapportent à la géométrie nominale de la source affichée. L’inclinaison sous courant peut éloigner les instruments de leurs objectifs scientifiques. En cas d’échec du recalcul, les résultats périmés sont effacés et la préparation enregistrée est conservée.
 
-## Colonnes du tableau Segments dans le PDF (À venir pour RC17)
+## Colonnes du tableau Segments dans le PDF
 
 | Colonne | Signification |
 | --- | --- |
@@ -520,7 +520,7 @@ Un tiret indique une valeur indisponible ou sans objet.
 
 ![Segments et légende](images/report-segment-legend-rc17.png)
 
-## Verrous et cibles après préparation (À venir pour RC17)
+## Verrous et cibles après préparation
 
 Après **Apply**, tous les flotteurs et instruments dont la profondeur est verrouillée (dont le flotteur de tête et les instruments clampés) deviennent des objectifs **Scientific target** bleus. Les cibles scientifiques existantes restent des cibles. Les instruments libres restent libres ; une tête libre utilisée uniquement comme référence de calcul n’est pas convertie. L’ancre conserve sa profondeur imposée. Les verrous de longueur des câbles sont distincts et ne créent pas de cible scientifique.
 

@@ -2,7 +2,7 @@
 
 ## Upcoming: Design commands and rounded lengths
 
-For the planned RC17 version, see [shortcuts, quick terminals and depth modes](Interface#upcoming-design-improvements-planned-for-rc17). These features have not been distributed yet; the rest of this page describes RC16.
+For RC17, see [shortcuts, quick terminals and depth modes](Interface#design-improvements-in-rc17). This page describes the RC17 workflows.
 
 A manual length edit retains the entered value: the edited cable is excluded from compensation, which searches above after shortening and below after lengthening. Only eligible unlocked cables in the same imposed-depth interval are proposed; without a candidate, an error replaces the proposal. See the screenshot in the upcoming Interface section.
 
@@ -84,7 +84,7 @@ Cut and paste can be undone separately in their respective mooring tabs. Closing
 
 The close confirmation identifies the mooring using its tab name (for example FC1). A saved filename is shown without its project extension; a new mooring uses its project name or Untitled.
 
-In the simulation **Segments** table, **Static length**, **Design depth** and **Simulated depth** display one decimal place in metres (upcoming for RC17), while calculations retain full precision.
+In the simulation **Segments** table, **Static length**, **Design depth** and **Simulated depth** display one decimal place in metres, while calculations retain full precision.
 
 Static length shows only the current nominal length. Initial-length comparisons remain in the dedicated Preparation tables.
 
@@ -177,7 +177,7 @@ Notes:
 
 ### Editing and rope markings
 
-**Upcoming for RC17:** **Visual scale...** in the segment context menu applies only to the selected segments, including a single selection, including PDF rendering, with undo/redo. It changes neither library data nor physical dimensions. New insertions keep the scale from the current library (empty means 1), even when older occurrences retain another saved scale. To harmonize several occurrences, select them explicitly with Ctrl, choose **Visual scale...** and enter one shared value.
+**Visual scale...** in the segment context menu applies only to the selected segments, including a single selection, including PDF rendering, with undo/redo. It changes neither library data nor physical dimensions. New insertions keep the scale from the current library (empty means 1), even when older occurrences retain another saved scale. To harmonize several occurrences, select them explicitly with Ctrl, choose **Visual scale...** and enter one shared value.
 
 In the clamp dialog, Target depth and Clamp ratio update each other; the last field edited determines placement. The configured rope-marking tail initializes placement. Depth-review alerts depend on changes to the support’s top depth or length; unrelated settings do not rewrite depths or trigger review. Applying unchanged values acknowledges a reviewed position without moving the instrument.
 
@@ -207,7 +207,7 @@ Length mode changes save immediately. Press **Enter** in any editable text field
 
 ### Scientific targets and cable adjustment
 
-**Upcoming RC17:** Component-editor selectors and checkboxes apply immediately. Numeric edits save with Enter or when leaving the field. Select **Depth constraint > Scientific target** instead of the separate creation button. **Report** also exposes **Deployment Sheet (F7)** and **Generate report (F8)**, identical to File > Print.
+Component-editor selectors and checkboxes apply immediately. Numeric edits save with Enter or when leaving the field. Select **Depth constraint > Scientific target** instead of the separate creation button. **Report** also exposes **Deployment Sheet (F7)** and **Generate report (F8)**, identical to File > Print.
 
 **Published RC16 workflow:**
 
@@ -523,7 +523,7 @@ The preparation validation caption appears only on page 1 of the report and the 
 
 Validating a preparation recalculates **No current** and all open **Current** scenarios using the prepared cable lengths and clamp positions. Each Current tab retains its own current profile. Tables, charts and simulated plans use that same saved geometry; **Source** identifies it above the results. Design adopts those prepared lengths and clamp positions as the new editable working base. Scientific targets and initial-length comparisons are retained. Adopted lengths are unstretched; elastic elongation is calculated only in simulation. Subsequent simulations use the valid Preparation; without one they use Design. Design depth and Δz refer to the nominal geometry of the displayed source. Current-induced inclination can move instruments away from their scientific targets. If recalculation fails, outdated results are cleared while the saved preparation is retained.
 
-## PDF segment columns (Upcoming for RC17)
+## PDF segment columns
 
 | Column | Meaning |
 | --- | --- |
@@ -543,7 +543,7 @@ A dash means unavailable or not applicable.
 
 ![Segments and column legend](images/report-segment-legend-rc17.png)
 
-## Locks and targets after preparation (Upcoming for RC17)
+## Locks and targets after preparation
 
 After **Apply**, all floats and instruments with a depth lock (including the head float and clamped instruments) become blue **Scientific target** objectives. Existing scientific targets remain targets. Free instruments remain free; a free head used only as a calculation reference is not converted. The anchor retains its imposed depth. Cable length locks are separate and do not create scientific targets.
 

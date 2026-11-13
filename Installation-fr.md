@@ -13,6 +13,8 @@ Téléchargez l'archive correspondant à votre système, extrayez-la dans un dos
 
 Conservez ensemble l'exécutable, les dossiers `library/` et `examples/`.
 
+Pour une installation Windows existante, la release fournit aussi **mooringDesignSimulator.exe** séparément : fermer l’application, vérifier son SHA-256, puis remplacer l’exécutable dans le dossier installé. Conserver la librairie et les ressources existantes ; il n’est pas nécessaire d’extraire le ZIP pour cette mise à jour. Utiliser l’archive complète pour une première installation.
+
 **Exemples** : ouvrir `examples/demo/FC1.mooring.sqlite3` ou importer les fichiers Python `examples/demo/Luckyscale.py` / `examples/demo/Microrio.py` (voir [Utilisation](UseApplication-fr)).
 
 ## Installation et premier lancement

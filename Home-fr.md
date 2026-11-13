@@ -20,7 +20,7 @@ Il suffit de copier le binaire dans le même dossier que Python v2 pour qu’il 
 
 ## Documentation
 
-Ce wiki décrit le fonctionnement de la version **v2.1.0-RC16**.
+Ce wiki décrit le fonctionnement de la version **v2.1.0-RC17**.
 
 Commencer par [Installation](Installation-fr), puis suivre [Utilisation](UseApplication-fr). Le [guide de l’interface](Interface-fr) détaille les contraintes et les vues ; la [modélisation](Modelisation-fr) explique les conventions physiques et l’interprétation des résultats.
 

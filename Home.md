@@ -20,7 +20,7 @@ Simply copy the binary to the same folder as Python v2, and it will use the same
 
 ## Documentation
 
-This wiki covers changes through **v2.1.0-RC16**.
+This wiki covers changes through **v2.1.0-RC17**.
 
 Start with [Installation](Installation), then follow [Use the Application](UseApplication). The [interface guide](Interface) details constraints and views; [Modelisation](Modelisation) explains physical conventions and result interpretation.
 

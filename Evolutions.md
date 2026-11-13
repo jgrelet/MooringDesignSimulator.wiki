@@ -209,7 +209,7 @@ The Segments tab and the PDF segment table expose the same eleven columns as V1:
 
 Component, Static Length, Depth, Tension, Angle, Dx, Dz, Buoy, Weight, Launch Tension %, Length Stretched.
 
-Upcoming for RC17: the PDF replaces cumulative Dz with signed immersion change **Δz**, consistent with the results screen, and explains each column on a separate line. See [report columns](UseApplication#pdf-segment-columns-upcoming-for-rc17).
+the PDF replaces cumulative Dz with signed immersion change **Δz**, consistent with the results screen, and explains each column on a separate line. See [report columns](UseApplication#pdf-segment-columns).
 
 Reports also include inventory, primary charts (mooring profile, backup, launch tension, launch speed), deployment/recovery summary rows, and rope marking tables.
 
