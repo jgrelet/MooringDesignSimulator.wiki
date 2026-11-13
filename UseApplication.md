@@ -558,3 +558,11 @@ The Segments table and PDF keep clamped instruments grouped below their support,
 ![Report rows in physical clamp order](images/clamp-order-report-post-rc17.png)
 
 Actual generated report on a temporary C1 fixture with two additional Microcats: the attachments appear at 471.2, 599.9 and 679.7 m. Shared with the French guide; captured during development of the RC17 rebuild.
+
+Upcoming fix after the RC17 rebuild: Deployment Sheet and simulation-report images use the current component library, even when a saved Preparation contains an old library path. Saved geometry and the preparation scenario remain unchanged.
+
+![Deployment Sheet library images](images/report-library-sheet.png)
+
+![Simulation report library images](images/report-library-report.png)
+
+Actual PDFs rendered offscreen from a temporary C1 fixture and isolated library; the saved preparation deliberately contains an obsolete library path.
