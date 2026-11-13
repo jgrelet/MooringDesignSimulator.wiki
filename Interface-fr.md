@@ -254,10 +254,16 @@ La profondeur de l’ADCP est verrouillée sans déplacer les clamps à 600/900 
 
 ## Actions contextuelles sur une sélection (à venir pour RC17)
 
-Sélectionner plusieurs segments avec **Ctrl**, puis faire un clic droit sur l’un d’eux. Les actions contextuelles **Flip vertically**, **Visual scale...** et **Replace component type...** utilisent le groupe. Flip inverse chaque composant sélectionné réversible ; les autres composants sélectionnés sont ignorés. Visual scale applique une même valeur uniquement aux segments sélectionnés, même pour une sélection simple. Le remplacement exige une seule catégorie : une sélection mixte est refusée avant le choix du composant. Choisir un remplaçant dans cette catégorie ; le groupe entier est validé avant application. Les longueurs des câbles, verrous, cibles scientifiques et attaches clampées compatibles sont conservés. Annuler/Échap ne change rien ; chaque action groupée a une seule étape Undo/Redo. **Insert selected component** est regroupé avec **Delete segment** ; les autres actions contextuelles gardent leur portée existante.
+Sélectionner plusieurs segments avec **Ctrl**, puis faire un clic droit sur l’un d’eux. Les actions contextuelles **Flip vertically**, **Visual scale...** et **Replace component type...** utilisent le groupe. Flip inverse chaque composant sélectionné réversible ; les autres composants sélectionnés sont ignorés. Visual scale applique une même valeur uniquement aux segments sélectionnés, même pour une sélection simple. Le remplacement exige une seule catégorie. Choisir un remplaçant dans cette catégorie ; le groupe entier est validé avant application. Les longueurs des câbles, verrous, cibles scientifiques et attaches clampées compatibles sont conservés. Annuler/Échap ne change rien ; chaque action groupée a une seule étape Undo/Redo. **Insert selected component** est regroupé avec **Delete segment** ; les autres actions contextuelles gardent leur portée existante.
 
 ![Menu contextuel de composants réversibles sélectionnés](images/context-selection-rc17.png)
 
 ![Replace component](images/group-replacement-rc17.png)
 
 Le menu est capturé sur deux manilles sélectionnées, avec Flip, Visual scale et Replace disponibles ensemble. La bannière de remplacement montre deux ADCP sélectionnés et uniquement Instruments dans la librairie.
+
+Lock/Unlock s’applique à tous les câbles ou instruments sélectionnés. Si leurs états de verrouillage diffèrent, choisir Lock ou Unlock pour toute la sélection ; Annuler ne change rien. Les longueurs des câbles et les cibles scientifiques existantes conservent toute leur précision. Chaque modification groupée des contraintes a une seule étape Undo/Redo. Le menu contextuel entier est désactivé si les segments sélectionnés appartiennent à des catégories différentes.
+
+![Lock / Unlock](images/group-lock-menu-rc17.png)
+
+Des câbles aux états de verrouillage différents proposent un choix explicite Lock/Unlock pour la sélection.

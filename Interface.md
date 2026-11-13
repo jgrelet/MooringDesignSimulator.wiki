@@ -252,10 +252,16 @@ The ADCP depth is locked without moving the 600/900 m clamps; the exact 774.842 
 
 ## Context actions on a selection (upcoming for RC17)
 
-Select several segments with **Ctrl**, then right-click one of them. The context actions **Flip vertically**, **Visual scale...** and **Replace component type...** use the group. Flip toggles each reversible selected component; other selected components are ignored. Visual scale applies one value only to the selected segments, even for a single selection. Replacement requires one category: a mixed selection is rejected before choosing a component. Choose one replacement from that category; the entire group is validated before applying. Cable lengths, locks, scientific targets and compatible clamp attachments are retained. Cancel/Esc changes nothing; each group action has one Undo/Redo step. **Insert selected component** is grouped with **Delete segment**; the other context actions retain their existing scope.
+Select several segments with **Ctrl**, then right-click one of them. The context actions **Flip vertically**, **Visual scale...** and **Replace component type...** use the group. Flip toggles each reversible selected component; other selected components are ignored. Visual scale applies one value only to the selected segments, even for a single selection. Replacement requires one category. Choose one replacement from that category; the entire group is validated before applying. Cable lengths, locks, scientific targets and compatible clamp attachments are retained. Cancel/Esc changes nothing; each group action has one Undo/Redo step. **Insert selected component** is grouped with **Delete segment**; the other context actions retain their existing scope.
 
 ![Context menu for selected reversible components](images/context-selection-rc17.png)
 
 ![Replace component](images/group-replacement-rc17.png)
 
 The menu is captured on two selected shackles, exposing Flip, Visual scale and Replace together. The replacement banner shows two ADCPs selected and only Instruments available in the library.
+
+Lock/Unlock applies to all selected cables or instruments. When lock states differ, choose Lock or Unlock for the whole selection; Cancel changes nothing. Cable lengths and existing scientific targets retain their full precision. Each group constraint edit has one Undo/Redo step. The entire context menu is disabled when selected segments belong to different categories.
+
+![Lock / Unlock](images/group-lock-menu-rc17.png)
+
+Mixed cable lock states offer an explicit Lock/Unlock choice for the selection.
