@@ -273,3 +273,9 @@ Upcoming fixes after RC17: Preparation resolves component images from the loaded
 ![Physically ordered clamp rows](images/clamp-order-post-rc17.png)
 
 Upcoming fixes after RC17, captured from real offscreen widgets using a temporary C1 fixture copy and an isolated library. Two additional Microcats were inserted in reverse position order: the table lists #42, #4 and #41 from top to bottom while preserving their numbers. Free instruments retain no scientific target. The snapshot deliberately carries an obsolete library path; component images resolve from the loaded library. Its recalculation status remains visible.
+
+Upcoming after RC17: Selecting a clamped instrument in Design or from a Segments table highlights its own image and name and scrolls to its position. Select the carrier itself to highlight the entire support.
+
+![Clamp focus](images/clamp-focus-post-rc17.png)
+
+Offscreen synthetic example: only the lower clamped sensor is selected; the carrier remains unhighlighted.
