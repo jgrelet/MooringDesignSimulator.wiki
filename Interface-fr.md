@@ -276,8 +276,8 @@ Corrections à venir après RC17 : Préparation retrouve les images dans la libr
 
 Corrections à venir après RC17, capturées depuis les vrais widgets hors écran avec une copie temporaire de la fixture C1 et une librairie isolée. Deux Microcat supplémentaires ont été insérés dans l’ordre inverse de leurs positions : la table affiche #42, #4 puis #41 du haut vers le bas en conservant leurs numéros. Les instruments libres restent sans cible scientifique. L’instantané contient volontairement un chemin de librairie obsolète ; les images proviennent de la librairie chargée. Son état demandant un recalcul reste visible.
 
-À venir après RC17 : Sélectionner un instrument clampé dans Design ou depuis un tableau Segments met en évidence son image et son libellé et fait défiler le plan vers sa position. Sélectionner le câble porteur met en évidence le support entier.
+À venir après RC17 : Sélectionner un instrument clampé dans Design ou depuis un tableau Segments encadre toute sa ligne avec le même cadre bleu qu’un segment classique et fait défiler le plan vers sa position. Sélectionner le câble porteur met en évidence le support entier.
 
 ![Clamp focus](images/clamp-focus-post-rc17.png)
 
-Exemple synthétique hors écran : seul le capteur clampé inférieur est sélectionné ; le câble porteur reste sans cadre de sélection.
+Exemple synthétique hors écran : le capteur clampé inférieur a un cadre bleu sur toute sa ligne ; le câble porteur reste sans cadre de sélection.
