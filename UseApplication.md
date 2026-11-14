@@ -16,11 +16,17 @@ Follow the normal workflow from an empty project to the report. Start with [Inst
 | **Design / No current / Current / Preparation** | Select the editable design, simulation or saved preparation. Calculated plans are read-only. |
 | Tables and charts | Read results and select a component to find it in the diagram. |
 
-![Overview: Design diagram on the left, library and editor on the right](images/design-overview.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/design-overview.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/design-overview.png" alt="Overview: Design diagram on the left, library and editor on the right" width="900"></a>
+</p>
+<p align="center"><em>Overview: Design diagram on the left, library and editor on the right</em></p>
 
 Design view: menus and tools are at the top, the diagram on the left, the palette and editor on the right. The window remembers its size and position; resize it with its borders. Zoom and display choices are shared between views of the active mooring; other moorings keep their own settings.
 
-![Component library with categories and filter](images/component-library-browser.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/component-library-browser.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/component-library-browser.png" alt="Component library with categories and filter" width="900"></a>
+</p>
+<p align="center"><em>Component library with categories and filter</em></p>
 
 Open the tabular library with **Library > Show library**. Its filter searches names and properties; the panel is read-only. Resize columns or its splitter to reveal useful values.
 
@@ -70,7 +76,19 @@ Select cables with Ctrl+click, choose a shackle or other terminal in the library
 
 Without a selected terminal, the last session choice is reused; without a previous choice, a list opens. At two adjacent selected cables, choose one shared terminal or two terminals; this choice is remembered for the session. Cancel changes nothing; Undo reverses the complete group insertion. Clamped instruments remain on their support.
 
-![Cable selection after grouped terminal insertion](images/f4-selection-aligned-rc17.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/f4-selection-aligned-rc17.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/f4-selection-aligned-rc17.png" alt="Cable selection after grouped terminal insertion" width="900"></a>
+</p>
+<p align="center"><em>Cable selection after grouped terminal insertion</em></p>
+
+### Read the mooring plan
+
+The diagram shows the line from top to bottom with numbered components. Depth annotations carry physical values; cables are shortened graphically to keep the plan readable. Clamped instruments appear on their carrier cable. Use **Zoom** and **Display: 1 column / 2 columns** to adapt the view.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/mooring-plan.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/mooring-plan.png" alt="Complete two-column FC1 plan with components, depths and clamped instruments" width="900"></a>
+</p>
+<p align="center"><em>Complete two-column FC1 plan with components, depths and clamped instruments</em></p>
 
 ## 3. Define lengths and constraints
 
@@ -86,7 +104,10 @@ In `surface` reference, depth is positive downwards; in `bottom` reference, it i
 
 For cables, enter a known **fixed** length. **auto** resolves a provisional length between two known positions, then becomes fixed; only one auto cable is allowed per interval. **ajustable** reserves one cable for adjusting anchor depth. **Lock this length** protects fixed lengths from automatic correction. See [Constraints and corrections](Interface#constraints-and-corrections) for individual or global proposals.
 
-![Depth constraint selector](images/depth-selector-immediate-rc17.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/depth-selector-immediate-rc17.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/depth-selector-immediate-rc17.png" alt="Depth constraint selector" width="464"></a>
+</p>
+<p align="center"><em>Depth constraint selector</em></p>
 
 ### Clamped instruments
 
@@ -96,7 +117,10 @@ Geometry corrections retain imposed nominal depths by adjusting attachments on t
 
 Clicking the instrument or its Segments row frames its own row in blue and scrolls to it; selecting the cable frames the whole support. Tables and the PDF list instruments below their support from top to bottom, preserving their numbers. **Unclamp** removes the instrument like Delete, retaining its cable; Undo restores the instrument and attachment.
 
-![Individual selection frame for a clamped instrument](images/clamp-focus-post-rc17.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/clamped-instrument-focus.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/clamped-instrument-focus.png" alt="Individual selection frame for a clamped instrument" width="781"></a>
+</p>
+<p align="center"><em>Individual selection frame for a clamped instrument</em></p>
 
 ## 4. Simulate and inspect results
 
@@ -130,7 +154,10 @@ Use **Save PDF…** or **Print…** in the preview. Fill field-work forms later 
 
 **Help > Keyboard shortcuts…** shows the complete list. Shortcuts follow menu activation conditions. Existing Ctrl commands remain available.
 
-![Keyboard shortcut summary](images/keyboard-shortcuts-rc17.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/keyboard-shortcuts-rc17.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/keyboard-shortcuts-rc17.png" alt="Keyboard shortcut summary" width="800"></a>
+</p>
+<p align="center"><em>Keyboard shortcut summary</em></p>
 
 ## Legacy V1 import
 
@@ -157,3 +184,9 @@ The export prefers exact component names, then unique matches ignoring case, whi
 A custom V1 library may differ from the reference: this check is an aid, not a guarantee. Keep `Library-v1.xls` for V1 compatibility checks; do not load it as a V2 library.
 
 Export requires positive water depth and an anchor last on the main line. V1 accepts at most one clamped instrument per support: split the support before exporting if necessary. Unresolved auto lengths, out-of-water positions or invalid anchor density produce an explained refusal. The exported current profile is limited to the water column, interpolating at the seabed or extending the nearest speed.
+
+<!-- wiki-navigation -->
+
+---
+
+[← Previous : Installation](Installation) · [Contents](Home#choose-a-guide) · [Next : Advanced features →](Interface)

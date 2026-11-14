@@ -9,9 +9,12 @@
 5. L’application valide les données et crée ou actualise son cache SQLite : `Library-v2.xls.sqlite3` ou `Library-v2.xlsx.sqlite3`. Ces fichiers sont générés pour l’application ; modifier le classeur source, jamais le cache. Les deux formats ont des caches distincts.
 6. Vérifier le nouvel instrument dans la palette ou **Library > Show library**, puis son image et ses propriétés. Le rechargement resynchronise aussi les composants des mouillages ouverts : vérifier leur géométrie et recalculer les simulations concernées.
 
-![Consultation de la librairie rechargée](images/component-library-browser.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/component-library-browser.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/component-library-browser.png" alt="Consultation de la librairie rechargée" width="900"></a>
+</p>
+<p align="center"><em>Consultation de la librairie rechargée</em></p>
 
-[Utilisation](UseApplication-fr) · [Historique](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md)
+[Utilisation](UseApplication-fr) · [Historique](Whats-new-fr#historique)
 
 
 Ouvrir au choix un fichier **.xls** ou **.xlsx** avec **Library > Load new library**. Les deux utilisent les mêmes métadonnées V2, règles de composants et normalisations des valeurs physiques. Le fichier choisi n’est jamais réécrit. Les classeurs de même nom ont des caches distincts `.xls.sqlite3` et `.xlsx.sqlite3`. Les résultats des formules doivent être enregistrés par Excel ou LibreOffice ; les calculs non enregistrés et cellules en erreur sont refusés. Le fichier par défaut reste `Library-v2.xls`. La conversion explicite d’une ancienne librairie produit une copie V2 distincte en `.xls`.
@@ -317,3 +320,9 @@ W_{\text{apparent}} = m_{\text{sec}} \left(1 - \frac{\rho_e}{\rho_m}\right)
 ---
 
 [English version](Component-library).
+
+<!-- wiki-navigation -->
+
+---
+
+[← Précédent : Comparaison V1/V2](Evolutions-fr) · [Sommaire](Home-fr#choisir-un-guide) · [Suivant : Problèmes connus →](Issues-fr)

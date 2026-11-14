@@ -123,3 +123,9 @@ Each cable reference uses an explicitly assigned profile, or Default if unassign
 Profiles belong to each project; reusable templates initialise new projects without changing existing copies. See [Advanced features: calibration](Interface#rope-counter-calibration) for editing, assignments, saving and screen examples.
 
 See [Tangential-force sign correction](Evolutions#tangential-force-sign-correction): drag uses each signed component multiplied by its absolute value, rather than its square.
+
+<!-- wiki-navigation -->
+
+---
+
+[← Previous : Advanced features](Interface) · [Contents](Home#choose-a-guide) · [Next : V1/V2 comparison →](Evolutions)

@@ -2,6 +2,8 @@
 
 English version: [Installation](Installation).
 
+Les deux applications, **Python / PySide6** et **Rust / mds-gui**, sont multiplateformes : **Windows, Linux et macOS**. La disponibilité des téléchargements est distincte de cette compatibilité ; les binaires macOS sont construits sur demande.
+
 ## Installation binaire
 
 Télécharger la dernière version disponible depuis GitHub ou le miroir OneDrive :
@@ -24,6 +26,16 @@ Conservez ensemble l'exécutable, les dossiers `library/` et `examples/`.
 Pour une installation Windows existante, la release fournit aussi **mooringDesignSimulator.exe** séparément : fermer l’application, vérifier son SHA-256, puis remplacer l’exécutable dans le dossier installé. Conserver la librairie et les ressources existantes ; il n’est pas nécessaire d’extraire le ZIP pour cette mise à jour. Utiliser l’archive complète pour une première installation.
 
 **Exemples** : ouvrir `examples/demo/FC1.mooring.sqlite3` ou importer les projets texte V1 `examples/demo/Luckyscale.py` / `examples/demo/Microrio.py` (voir [Utilisation](UseApplication-fr)).
+
+## Application Rust
+
+Pour une installation Python existante, il suffit de **copier le binaire Rust dans le même dossier**, à côté de `library/`. Il utilise la même librairie `library/Library-v2.xls`, ses images dans `library/Pictures/` et les projets SQLite `*.mooring.sqlite3` ; il n’est pas nécessaire de convertir les projets. Conserver une copie du projet pour comparer les deux applications sans écraser son travail.
+
+1. Télécharger le binaire Rust correspondant au système : [Windows amd64](https://github.com/jgrelet/MooringDesignSimulator/releases/download/v2.1.0-RC16/mds-gui-windows-amd64.exe), [Linux amd64](https://github.com/jgrelet/MooringDesignSimulator/releases/download/v2.1.0-RC16/mds-gui-linux-amd64) ou [Linux arm64](https://github.com/jgrelet/MooringDesignSimulator/releases/download/v2.1.0-RC16/mds-gui-linux-arm64). Les binaires macOS sont fournis sur demande.
+2. Fermer l’application avant de remplacer son binaire. Garder le dossier `library/` complet ; pour une première installation, récupérer également la librairie et ses images dans la distribution.
+3. Lancer le binaire Rust, puis ouvrir un projet SQLite existant. Sous Linux ou macOS, rendre le fichier exécutable si nécessaire avec `chmod +x <binaire>`.
+
+Aucune installation de Rust, Python ou Conda n’est nécessaire. Les deux applications utilisent leurs propres exécutables ; voir [Nouveautés](Whats-new-fr) pour le statut de validation de Rust. La compatibilité des fichiers ne garantit pas que tous les contrôles et toutes les fonctions des deux interfaces soient identiques.
 
 ## Installation et premier lancement
 
@@ -53,3 +65,9 @@ de votre archive. Le manifeste GitHub couvre les archives de chaque plateforme,
 le binaire Windows séparé et les documents de livraison.
 
 Téléchargez les empreintes depuis la publication officielle. Une empreinte SHA-256 permet de vérifier l’intégrité du fichier par comparaison avec cette référence ; elle ne constitue pas une signature numérique de l’éditeur.
+
+<!-- wiki-navigation -->
+
+---
+
+[← Précédent : Prérequis](Prequisites-fr) · [Sommaire](Home-fr#choisir-un-guide) · [Suivant : Utilisation →](UseApplication-fr)

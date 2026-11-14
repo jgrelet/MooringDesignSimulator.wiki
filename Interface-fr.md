@@ -37,9 +37,15 @@ Les corrections nominales dans Design utilisent un pas de **0,1 m**. Les écarts
 
 Conserver **Apply correction to segment …** pour une correction individuelle, ou choisir **Correct all rope lengths…** pour examiner le lot complet. L’aperçu présente les longueurs actuelles et corrigées à 0,1 m. **Apply** applique le lot en une seule étape Undo/Redo ; **Cancel** laisse la conception inchangée. Un intervalle bloqué, une attache invalide ou une modification de la conception après l’aperçu empêche l’application du lot entier. Les verrous des câbles, les profondeurs imposées et le sens de compensation après une modification manuelle restent respectés. Cette correction nominale dans Design est distincte de **Adjust rope lengths**, qui utilise la simulation.
 
-![Boutons de correction individuelle et globale dans l’éditeur de composants.](images/correction-buttons-rc17.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/correction-buttons-rc17.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/correction-buttons-rc17.png" alt="Boutons de correction individuelle et globale dans l’éditeur de composants." width="280"></a>
+</p>
+<p align="center"><em>Boutons de correction individuelle et globale dans l’éditeur de composants.</em></p>
 
-![Aperçu des dix corrections proposées ; aucune modification avant Apply.](images/rope-correction-batch-rc17.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-correction-batch-rc17.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-correction-batch-rc17.png" alt="Aperçu des dix corrections proposées ; aucune modification avant Apply." width="820"></a>
+</p>
+<p align="center"><em>Aperçu des dix corrections proposées ; aucune modification avant Apply.</em></p>
 
 Aperçu des dix corrections proposées ; aucune modification avant Apply.
 
@@ -137,7 +143,10 @@ Après validation de la conception et de sa simulation statique, choisir **Simul
 
 Après **Apply**, tous les flotteurs et instruments dont la profondeur est verrouillée (dont le flotteur de tête et les instruments clampés) deviennent des objectifs **Scientific target** bleus. Les cibles scientifiques existantes restent des cibles. Les instruments libres restent libres ; une tête libre utilisée uniquement comme référence de calcul n’est pas convertie. L’ancre conserve sa profondeur imposée. Les verrous de longueur des câbles sont distincts et ne créent pas de cible scientifique.
 
-![Ajustement des longueurs et conversion des verrous](images/adjust-target-conversion-rc17.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/adjust-target-conversion-rc17.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/adjust-target-conversion-rc17.png" alt="Ajustement des longueurs et conversion des verrous" width="900"></a>
+</p>
+<p align="center"><em>Ajustement des longueurs et conversion des verrous</em></p>
 
 1. Vérifier les câbles verrouillés puis choisir **Calculate / Recalculate**. L'assistant utilise le premier câble éligible déverrouillé depuis le haut de chaque intervalle entre les objectifs de la ligne principale ; les câbles ajustables sont exclus. Les longueurs automatiques restantes sont résolues avant les essais.
 2. Les lignes rouges indiquent les immersions non atteintes. Préparer le déverrouillage d'un câble puis recalculer. Verrouiller un autre câble permet de sélectionner le suivant. Les instruments ne sont jamais déverrouillés. Un clamp reste sur son support d'origine et les longueurs doivent rester positives.
@@ -163,17 +172,26 @@ Si **Apply** est indisponible, lire le motif sous les tableaux : composant hors 
 
 Laisser **Use current Design lengths for 'Initial reference'** décoché pour conserver les longueurs initiales dans les tableaux comparatifs. Cette case est inactive avant la première préparation. Pour une campagne suivante, la cocher fait remplacer cette référence de longueur par les longueurs de conception actuelles lors d'Apply. Les immersions scientifiques et la référence de tête ne changent pas.
 
-![Progression globale de préparation](images/rope-preparation-progress-unreleased.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-preparation-progress-unreleased.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-preparation-progress-unreleased.png" alt="Progression globale de préparation" width="434"></a>
+</p>
+<p align="center"><em>Progression globale de préparation</em></p>
 
 La fenêtre de calcul apparaît à zéro avant le traitement.
 
-![Preparation progress at zero](images/rope-preparation-progress-zero-unreleased.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-preparation-progress-zero-unreleased.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-preparation-progress-zero-unreleased.png" alt="Preparation progress at zero" width="434"></a>
+</p>
+<p align="center"><em>Preparation progress at zero</em></p>
 
 **Length step (m)** fixe le pas d’arrondi des câbles et **Immersion tolerance (m)** fixe l’écart absolu maximal sur les immersions après arrondi. Les deux valent **0,1 m (10 cm)** par défaut. Calculate mémorise ces choix entre projets et redémarrages ; modifier un champ efface la proposition précédente et exige un recalcul. La case de renouvellement de référence de campagne reste un choix explicite non mémorisé. Les mentions PDF reprennent les valeurs réellement utilisées.
 
 Après une préparation valide, la **Deployment Sheet** affiche les immersions atteintes du scénario de préparation enregistré avec les longueurs corrigées, au lieu des profondeurs nominales avant allongement. Cet affichage est indépendant de l’onglet de simulation actif. Choisir Design pour une fiche nominale. Une Preparation à recalculer ne peut pas être sélectionnée pour l’export.
 
-![Deployment Sheet avec immersions préparées](images/report-library-sheet.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-library-sheet.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-library-sheet.png" alt="Deployment Sheet avec immersions préparées" width="900"></a>
+</p>
+<p align="center"><em>Deployment Sheet avec immersions préparées</em></p>
 
 Valider une préparation recalcule **No current** et tous les scénarios **Current** ouverts avec les longueurs de câbles et les positions de clamps préparées. Chaque onglet Current conserve son propre profil de courant. Les tableaux, graphiques et plans simulés utilisent cette même géométrie enregistrée ; **Source** l’identifie au-dessus des résultats. Design adopte ces longueurs préparées et positions de clamps comme nouvelle base de travail modifiable. Les objectifs scientifiques et les comparaisons aux longueurs initiales sont conservés. Les longueurs adoptées sont hors allongement ; l’allongement élastique est calculé uniquement en simulation. Les simulations suivantes utilisent la Preparation valide ; en son absence, elles utilisent Design. Design depth et Δz se rapportent à la géométrie nominale de la source affichée. L’inclinaison sous courant peut éloigner les instruments de leurs objectifs scientifiques. En cas d’échec du recalcul, les résultats périmés sont effacés et la préparation enregistrée est conservée.
 
@@ -196,9 +214,15 @@ Ouvrir **Configuration > Rope counter calibration…**, ou **Edit measurement pr
 
 $`L_{\mathrm{compteur}}=L_{\mathrm{Design}}\,k`$, où $`k`$ est le ratio d’étalonnage du compteur. Par exemple, −2,5 % correspond à 0,9750 : un câble de 100 m donne une lecture de 97,5 m. Les distances de marquage depuis le haut et le bas utilisent le même ratio ; la marge de queue reste distincte.
 
-![Profils de mesure du compteur](images/rope-counter-profiles.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-profiles.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-profiles.png" alt="Profils de mesure du compteur" width="870"></a>
+</p>
+<p align="center"><em>Profils de mesure du compteur</em></p>
 
-![Association explicite des câbles aux profils](images/rope-counter-assignments.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-assignments.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-assignments.png" alt="Association explicite des câbles aux profils" width="870"></a>
+</p>
+<p align="center"><em>Association explicite des câbles aux profils</em></p>
 
 Voir aussi [Modélisation : étalonnage du compteur](Modelisation-fr#étalonnage-du-compteur-par-type-de-câble).
 
@@ -219,7 +243,10 @@ Une Preparation valide est proposée par défaut, avec son scénario indiqué da
 
 Les deux documents utilisent les images de la librairie chargée, même si la préparation conserve un ancien chemin de librairie. La géométrie et le scénario enregistrés ne changent pas.
 
-![la source du rapport détermine la géométrie ; aucune case séparée ne choisit l’allongement.](images/report-source-and-chapters.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-source-and-chapters.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-source-and-chapters.png" alt="La source du rapport détermine la géométrie ; aucune case séparée ne choisit l’allongement." width="470"></a>
+</p>
+<p align="center"><em>La source du rapport détermine la géométrie ; aucune case séparée ne choisit l’allongement.</em></p>
 
 ### Figures, profils et pagination du rapport
 
@@ -227,11 +254,20 @@ Les deux documents utilisent les images de la librairie chargée, même si la pr
 
 La mention de validation de préparation reste uniquement sur la page 1 du rapport et de la **Deployment Sheet**. Les pages suivantes de la fiche récupèrent l’espace de l’en-tête de terrain et de cette mention, sans changer l’échelle des composants ni couper les groupes support/instruments. Dans **Summary**, un saut de page sépare la préparation des câbles de **Deployment** ; **Deployment** et **Recovery** restent sur la même page lorsque les informations de récupération sont disponibles.
 
-![Figure du rapport avec immersions simulées](images/report-prepared-immersions-unreleased.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-prepared-immersions-unreleased.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-prepared-immersions-unreleased.png" alt="Figure du rapport avec immersions simulées" width="900"></a>
+</p>
+<p align="center"><em>Figure du rapport avec immersions simulées</em></p>
 
-![Profils du mouillage et du courant](images/report-current-charts-unreleased.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-current-charts-unreleased.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-current-charts-unreleased.png" alt="Profils du mouillage et du courant" width="900"></a>
+</p>
+<p align="center"><em>Profils du mouillage et du courant</em></p>
 
-![Page de suite de la Deployment Sheet](images/deployment-continuation-unreleased.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/deployment-continuation-unreleased.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/deployment-continuation-unreleased.png" alt="Page de suite de la Deployment Sheet" width="900"></a>
+</p>
+<p align="center"><em>Page de suite de la Deployment Sheet</em></p>
 
 ## Colonnes du tableau Segments dans le PDF
 
@@ -251,7 +287,10 @@ La mention de validation de préparation reste uniquement sur la page 1 du rappo
 
 Un tiret indique une valeur indisponible ou sans objet.
 
-![Segments et légende](images/report-segment-legend-rc17.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-segment-legend-rc17.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-segment-legend-rc17.png" alt="Segments et légende" width="893"></a>
+</p>
+<p align="center"><em>Segments et légende</em></p>
 
 ## Cache et reprise de session
 
@@ -261,6 +300,15 @@ Un tiret indique une valeur indisponible ou sans objet.
 
 Les nouvelles configurations laissent l’auteur du projet vide ; le renseigner via **Configuration > Define project**.
 
-![Nettoyage du cache](images/cache-cleanup-unreleased.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/cache-cleanup-unreleased.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/cache-cleanup-unreleased.png" alt="Nettoyage du cache" width="400"></a>
+</p>
+<p align="center"><em>Nettoyage du cache</em></p>
 
 À la fermeture, les anciens paramètres et journaux sont archivés dans Log/legacy-storage ; l’ancien dossier dupliqué est supprimé uniquement s’il est vide. Les fichiers inconnus et les bases de récupération sont conservés.
+
+<!-- wiki-navigation -->
+
+---
+
+[← Précédent : Utilisation](UseApplication-fr) · [Sommaire](Home-fr#choisir-un-guide) · [Suivant : Modélisation →](Modelisation-fr)

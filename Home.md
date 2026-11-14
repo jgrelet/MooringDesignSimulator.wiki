@@ -5,10 +5,16 @@ Mooring Design Simulator originated from the work of Arnaud Le Fur, then an engi
 In the late 1990s, the calculations needed to design a mooring were generally performed using MATLAB routines. Mooring diagrams could still be drawn by hand, as illustrated by the historical document below.
 
 <p align="center">
-  <a href="images/Pirata_10w.jpg"><img src="images/Pirata_10w.jpg" alt="Historical example of a PIRATA mooring deployment plan." width="420"></a>
+  <a href="images/Pirata_10w.jpg"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/Pirata_10w.jpg" alt="Historical example of a PIRATA mooring deployment plan." width="420"></a>
 </p>
 
 <p align="center"><em>Historical example of a PIRATA mooring deployment plan.</em></p>
+
+## Two cross-platform applications
+
+Both **Python / PySide6** and **Rust / mds-gui** are cross-platform applications for **Windows, Linux and macOS**. Available binaries depend on platform and architecture; macOS builds are made on request.
+
+The Rust application follows the simulator’s interface and calculations in a native application. It uses the same component library and SQLite `*.mooring.sqlite3` projects. To try it in an existing installation, add its binary beside the `library/` folder; neither Rust nor Python needs to be installed. See [Installation](Installation#rust-application) and [What’s new](Whats-new) for validation status. Detailed workflows in this guide describe the Python interface; some Rust controls may differ.
 
 ## Choose a guide
 
@@ -27,3 +33,9 @@ Start with Installation, then How to use. Advanced features covers calculations 
 | Author and licence | [Author](Author), [License](License) |
 
 [Documentation française](Home-fr).
+
+<!-- wiki-navigation -->
+
+---
+
+[← Previous : License](License) · [Contents](Home#choose-a-guide) · [Next : What’s new →](Whats-new)

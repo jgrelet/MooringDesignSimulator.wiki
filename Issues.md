@@ -40,3 +40,9 @@
 Include the version shown by **Help > About**, exact steps, current scenario, a reproducible project and a screenshot of the affected window. Use **Help > View Logs** and remove sensitive information before sharing logs. Report through the [public repository issues](https://github.com/jgrelet/MooringDesignSimulator/issues).
 
 See [Use the Application](UseApplication), [Advanced features](Interface), [Modelisation](Modelisation) and [Component library guide](Component-library).
+
+<!-- wiki-navigation -->
+
+---
+
+[← Previous : Component library](Component-library) · [Contents](Home#choose-a-guide) · [Next : Author →](Author)

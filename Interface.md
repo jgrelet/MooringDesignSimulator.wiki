@@ -37,9 +37,15 @@ Nominal Design corrections use a **0.1 m** length step. Residuals up to **0.05 m
 
 Keep **Apply correction to segment …** for an individual change, or choose **Correct all rope lengths…** to review the complete batch. The preview lists current and corrected lengths at 0.1 m precision. **Apply** commits the whole batch in one Undo/Redo step; **Cancel** leaves the design unchanged. A blocked interval, an invalid attachment or an intervening design edit prevents the complete batch from being applied. Cable locks, imposed depths and the direction of compensation after a manual length edit remain respected. This nominal Design correction is separate from simulation-based **Adjust rope lengths**.
 
-![Individual and global correction buttons in the Component editor.](images/correction-buttons-rc17.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/correction-buttons-rc17.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/correction-buttons-rc17.png" alt="Individual and global correction buttons in the Component editor." width="280"></a>
+</p>
+<p align="center"><em>Individual and global correction buttons in the Component editor.</em></p>
 
-![Preview of ten proposed corrections; no changes before Apply.](images/rope-correction-batch-rc17.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-correction-batch-rc17.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-correction-batch-rc17.png" alt="Preview of ten proposed corrections; no changes before Apply." width="820"></a>
+</p>
+<p align="center"><em>Preview of ten proposed corrections; no changes before Apply.</em></p>
 
 Preview of ten proposed corrections; no changes before Apply.
 
@@ -138,7 +144,10 @@ After validating the design and its static simulation, choose **Simulate > Adjus
 
 After **Apply**, all floats and instruments with a depth lock (including the head float and clamped instruments) become blue **Scientific target** objectives. Existing scientific targets remain targets. Free instruments remain free; a free head used only as a calculation reference is not converted. The anchor retains its imposed depth. Cable length locks are separate and do not create scientific targets.
 
-![Length adjustment and depth-lock conversion](images/adjust-target-conversion-rc17.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/adjust-target-conversion-rc17.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/adjust-target-conversion-rc17.png" alt="Length adjustment and depth-lock conversion" width="900"></a>
+</p>
+<p align="center"><em>Length adjustment and depth-lock conversion</em></p>
 
 1. Review the cable locks and select **Calculate / Recalculate**. The first eligible unlocked rope from the top of each interval between main-line targets is used; adjusted ropes are excluded. Remaining auto lengths are resolved before the trials.
 2. Red target rows show where the requested immersions cannot be reached. Stage a rope unlock and calculate again. Locking another cable lets the assistant select the next eligible one. Instruments are never unlocked. A clamp cannot leave its original support, and rope lengths must stay positive.
@@ -164,17 +173,26 @@ If **Apply** is unavailable, read the reason below the tables: a component outsi
 
 Leave **Use current Design lengths for 'Initial reference'** unchecked to preserve the initial lengths in comparison tables. It is disabled before the first preparation. On a later cruise, checking it makes Apply replace that length reference with the current design lengths. Scientific immersion targets and the retained head reference do not change.
 
-![Overall preparation progress](images/rope-preparation-progress-unreleased.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-preparation-progress-unreleased.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-preparation-progress-unreleased.png" alt="Overall preparation progress" width="434"></a>
+</p>
+<p align="center"><em>Overall preparation progress</em></p>
 
 The calculation window appears at zero before processing.
 
-![Preparation progress at zero](images/rope-preparation-progress-zero-unreleased.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-preparation-progress-zero-unreleased.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-preparation-progress-zero-unreleased.png" alt="Preparation progress at zero" width="434"></a>
+</p>
+<p align="center"><em>Preparation progress at zero</em></p>
 
 **Length step (m)** controls cable rounding and **Immersion tolerance (m)** controls the maximum absolute immersion error after rounding. Both default to **0.1 m (10 cm)**. Calculate saves these choices across projects and restarts; editing either field clears the previous proposal and requires recalculation. The cruise reference checkbox remains an explicit, unsaved choice. The PDF captions report the values actually used.
 
 After valid preparation, the **Deployment Sheet** displays the achieved immersions of the saved preparation scenario with the corrected cable lengths, rather than the nominal depths before stretch. This is independent of the active simulation tab. Choose Design for a nominal sheet. A stale Preparation cannot be selected for export until recalculated.
 
-![Deployment Sheet with prepared immersions](images/report-library-sheet.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-library-sheet.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-library-sheet.png" alt="Deployment Sheet with prepared immersions" width="900"></a>
+</p>
+<p align="center"><em>Deployment Sheet with prepared immersions</em></p>
 
 Validating a preparation recalculates **No current** and all open **Current** scenarios using the prepared cable lengths and clamp positions. Each Current tab retains its own current profile. Tables, charts and simulated plans use that same saved geometry; **Source** identifies it above the results. Design adopts those prepared lengths and clamp positions as the new editable working base. Scientific targets and initial-length comparisons are retained. Adopted lengths are unstretched; elastic elongation is calculated only in simulation. Subsequent simulations use the valid Preparation; without one they use Design. Design depth and Δz refer to the nominal geometry of the displayed source. Current-induced inclination can move instruments away from their scientific targets. If recalculation fails, outdated results are cleared while the saved preparation is retained.
 
@@ -197,9 +215,15 @@ Open **Configuration > Rope counter calibration…**, or **Edit measurement prof
 
 $`L_{\mathrm{counter}}=L_{\mathrm{Design}}\,k`$, where $`k`$ is the counter-calibration ratio. For example, −2.5% is 0.9750: a 100 m cable gives a 97.5 m counter reading. Marking distances from the top and bottom use the same ratio; the marking tail remains separate.
 
-![Counter measurement profiles](images/rope-counter-profiles.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-profiles.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-profiles.png" alt="Counter measurement profiles" width="870"></a>
+</p>
+<p align="center"><em>Counter measurement profiles</em></p>
 
-![Explicit cable-to-profile assignments](images/rope-counter-assignments.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-assignments.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-assignments.png" alt="Explicit cable-to-profile assignments" width="870"></a>
+</p>
+<p align="center"><em>Explicit cable-to-profile assignments</em></p>
 
 See also [Modelisation: counter calibration](Modelisation#counter-calibration-by-cable-type).
 
@@ -220,7 +244,10 @@ A valid Preparation is offered by default, with its scenario identified in the l
 
 Both documents use images from the loaded library, even when preparation retains an old library path. Saved geometry and scenario remain unchanged.
 
-![report source determines the geometry; there is no separate elongation checkbox.](images/report-source-and-chapters.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-source-and-chapters.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-source-and-chapters.png" alt="Report source determines the geometry; there is no separate elongation checkbox." width="470"></a>
+</p>
+<p align="center"><em>Report source determines the geometry; there is no separate elongation checkbox.</em></p>
 
 ### Report figures, profiles and pagination
 
@@ -228,11 +255,20 @@ Both documents use images from the loaded library, even when preparation retains
 
 The preparation validation caption appears only on page 1 of the report and the **Deployment Sheet**. Later sheet pages reuse the space of the fieldwork header and preparation caption without changing the component scale or splitting support groups. In **Summary**, a page break separates rope preparation from **Deployment** and keeps **Deployment** and **Recovery** together when recovery information is available.
 
-![Simulated report figure](images/report-prepared-immersions-unreleased.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-prepared-immersions-unreleased.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-prepared-immersions-unreleased.png" alt="Simulated report figure" width="900"></a>
+</p>
+<p align="center"><em>Simulated report figure</em></p>
 
-![Mooring and current profiles](images/report-current-charts-unreleased.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-current-charts-unreleased.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-current-charts-unreleased.png" alt="Mooring and current profiles" width="900"></a>
+</p>
+<p align="center"><em>Mooring and current profiles</em></p>
 
-![Deployment Sheet continuation page](images/deployment-continuation-unreleased.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/deployment-continuation-unreleased.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/deployment-continuation-unreleased.png" alt="Deployment Sheet continuation page" width="900"></a>
+</p>
+<p align="center"><em>Deployment Sheet continuation page</em></p>
 
 ## PDF segment columns
 
@@ -252,7 +288,10 @@ The preparation validation caption appears only on page 1 of the report and the 
 
 A dash means unavailable or not applicable.
 
-![Segments and column legend](images/report-segment-legend-rc17.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-segment-legend-rc17.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-segment-legend-rc17.png" alt="Segments and column legend" width="893"></a>
+</p>
+<p align="center"><em>Segments and column legend</em></p>
 
 ## Cache and session recovery
 
@@ -262,6 +301,15 @@ Normal shutdown removes temporary histories and saved-mooring working copies; fi
 
 New configurations leave the project author blank; enter it through **Configuration > Define project**.
 
-![Cache cleanup](images/cache-cleanup-unreleased.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/cache-cleanup-unreleased.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/cache-cleanup-unreleased.png" alt="Cache cleanup" width="400"></a>
+</p>
+<p align="center"><em>Cache cleanup</em></p>
 
 On shutdown, old settings and logs are archived under Log/legacy-storage; the duplicated old directory is removed only when empty. Unknown files and recovery databases are kept.
+
+<!-- wiki-navigation -->
+
+---
+
+[← Previous : How to use](UseApplication) · [Contents](Home#choose-a-guide) · [Next : Modelisation →](Modelisation)

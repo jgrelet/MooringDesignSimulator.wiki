@@ -16,11 +16,17 @@ Ce guide suit le parcours courant, depuis un projet vide jusqu’au rapport. Com
 | **Design / No current / Current / Preparation** | Choisir la conception modifiable, un résultat simulé ou la préparation enregistrée. Les plans calculés sont en lecture seule. |
 | Tableaux et graphiques | Lire les résultats et sélectionner un composant pour le retrouver sur le dessin. |
 
-![Vue d’ensemble : plan Design à gauche, librairie et éditeur à droite](images/design-overview.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/design-overview.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/design-overview.png" alt="Vue d’ensemble : plan Design à gauche, librairie et éditeur à droite" width="900"></a>
+</p>
+<p align="center"><em>Vue d’ensemble : plan Design à gauche, librairie et éditeur à droite</em></p>
 
 Vue Design : les menus et outils sont en haut, le plan à gauche, la palette et l’éditeur à droite. La fenêtre mémorise sa taille et sa position ; l’ajuster avec ses bordures. Zoom et affichage sont partagés entre les vues du mouillage actif ; les autres mouillages gardent leurs réglages.
 
-![Librairie de composants avec catégories et filtre](images/component-library-browser.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/component-library-browser.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/component-library-browser.png" alt="Librairie de composants avec catégories et filtre" width="900"></a>
+</p>
+<p align="center"><em>Librairie de composants avec catégories et filtre</em></p>
 
 La librairie tabulaire s’ouvre avec **Library > Show library**. Son filtre recherche dans les noms et propriétés ; le panneau reste en lecture seule. Redimensionner ses colonnes ou son séparateur pour afficher les valeurs utiles.
 
@@ -70,7 +76,19 @@ Sélectionner les câbles avec Ctrl+clic, choisir une manille ou un autre termin
 
 Sans terminal sélectionné, le dernier choix de la session est réutilisé ; sans choix antérieur, une liste est proposée. Pour deux câbles sélectionnés contigus, choisir un terminal partagé ou deux terminaux ; cette réponse est mémorisée pour la session. Annuler ne change rien ; Undo retire tout l’ajout groupé. Les instruments clampés restent sur leur support.
 
-![Sélection des câbles après ajout groupé des terminaux](images/f4-selection-aligned-rc17.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/f4-selection-aligned-rc17.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/f4-selection-aligned-rc17.png" alt="Sélection des câbles après ajout groupé des terminaux" width="900"></a>
+</p>
+<p align="center"><em>Sélection des câbles après ajout groupé des terminaux</em></p>
+
+### Lire le plan du mouillage
+
+Le dessin est un schéma de la ligne, avec les composants de haut en bas et leur numéro. Les profondeurs annotées portent les valeurs physiques ; les câbles sont raccourcis graphiquement pour garder le plan lisible. Les instruments clampés sont dessinés sur leur câble porteur. Utiliser **Zoom** et **Display: 1 column / 2 columns** pour adapter la vue.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/mooring-plan.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/mooring-plan.png" alt="Plan complet de FC1 en deux colonnes, avec composants, profondeurs et instruments clampés" width="900"></a>
+</p>
+<p align="center"><em>Plan complet de FC1 en deux colonnes, avec composants, profondeurs et instruments clampés</em></p>
 
 ## 3. Définir longueurs et contraintes
 
@@ -86,7 +104,10 @@ En référence `surface`, la profondeur est positive vers le bas ; en référenc
 
 Pour les câbles, saisir une longueur **fixed** connue. **auto** résout une longueur provisoire entre deux positions connues, puis devient fixed ; un seul câble auto est admis par intervalle. **ajustable** réserve un câble au réglage de la profondeur du lest. **Lock this length** protège une longueur fixe contre les corrections automatiques. Voir [Contraintes et corrections](Interface-fr#contraintes-et-corrections) pour les propositions individuelles ou globales.
 
-![Sélecteur de contrainte de profondeur](images/depth-selector-immediate-rc17.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/depth-selector-immediate-rc17.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/depth-selector-immediate-rc17.png" alt="Sélecteur de contrainte de profondeur" width="464"></a>
+</p>
+<p align="center"><em>Sélecteur de contrainte de profondeur</em></p>
 
 ### Instruments clampés
 
@@ -96,7 +117,10 @@ Les corrections de géométrie conservent les profondeurs nominales imposées en
 
 Cliquer sur l’instrument ou sa ligne dans Segments encadre sa propre ligne en bleu et fait défiler le plan vers lui ; sélectionner le câble encadre le support entier. Les tableaux et le PDF rangent les instruments sous leur support, du haut vers le bas, en conservant leurs numéros. **Unclamp** supprime l’instrument comme Delete, en conservant le câble ; Undo restaure l’instrument et son attache.
 
-![Cadre de sélection propre à l’instrument clampé](images/clamp-focus-post-rc17.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/clamped-instrument-focus.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/clamped-instrument-focus.png" alt="Cadre de sélection propre à l’instrument clampé" width="781"></a>
+</p>
+<p align="center"><em>Cadre de sélection propre à l’instrument clampé</em></p>
 
 ## 4. Simuler et consulter les résultats
 
@@ -130,7 +154,10 @@ Dans l’aperçu, utiliser **Save PDF…** ou **Print…**. Les champs de terrai
 
 **Help > Keyboard shortcuts…** présente la liste complète. Les raccourcis suivent les conditions d’activation des menus. Les commandes Ctrl existantes restent disponibles.
 
-![Résumé des raccourcis clavier](images/keyboard-shortcuts-rc17.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/keyboard-shortcuts-rc17.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/keyboard-shortcuts-rc17.png" alt="Résumé des raccourcis clavier" width="800"></a>
+</p>
+<p align="center"><em>Résumé des raccourcis clavier</em></p>
 
 ## Import V1
 
@@ -157,3 +184,9 @@ L’export privilégie les noms exacts, puis les correspondances uniques en igno
 Une librairie V1 personnalisée peut différer de la référence : ce contrôle est une aide, pas une garantie. Conserver `Library-v1.xls` pour la compatibilité V1 ; ne pas la charger comme librairie V2.
 
 L’export exige une bathymétrie positive et un lest en dernier sur la ligne principale. Le format V1 accepte au maximum un instrument clampé par support : diviser le support avant export si nécessaire. Une longueur auto non résolue, une position hors de l’eau ou une densité de lest invalide entraîne un refus expliqué. Le profil de courant exporté est limité à la colonne d’eau, avec interpolation au fond ou prolongement de la vitesse la plus proche.
+
+<!-- wiki-navigation -->
+
+---
+
+[← Précédent : Installation](Installation-fr) · [Sommaire](Home-fr#choisir-un-guide) · [Suivant : Fonctions avancées →](Interface-fr)

@@ -2,6 +2,8 @@
 
 French version: [Installation (français)](Installation-fr).
 
+Both **Python / PySide6** and **Rust / mds-gui** are cross-platform: **Windows, Linux and macOS**. Download availability is separate from this compatibility; macOS binaries are built on request.
+
 ## Binary installation
 
 Download the latest available version from GitHub or the OneDrive mirror:
@@ -24,6 +26,16 @@ Keep the executable together with the `library/` and `examples/` folders.
 For an existing Windows installation, the release also provides **mooringDesignSimulator.exe** separately: close the application, verify its SHA-256, then replace the executable in the installed folder. Keep the existing library and resources; extracting the ZIP is unnecessary for this update. Use the complete archive for a first installation.
 
 **Examples** : open `examples/demo/FC1.mooring.sqlite3` or import the V1 text projects `examples/demo/Luckyscale.py` / `examples/demo/Microrio.py` (see [How to use the application](UseApplication)).
+
+## Rust application
+
+With an existing Python installation, simply **copy the Rust binary into the same folder**, beside `library/`. It uses the same `library/Library-v2.xls`, images in `library/Pictures/` and SQLite `*.mooring.sqlite3` projects; no project conversion is required. Keep a project copy when comparing the two applications to avoid overwriting your work.
+
+1. Download the matching Rust binary: [Windows amd64](https://github.com/jgrelet/MooringDesignSimulator/releases/download/v2.1.0-RC16/mds-gui-windows-amd64.exe), [Linux amd64](https://github.com/jgrelet/MooringDesignSimulator/releases/download/v2.1.0-RC16/mds-gui-linux-amd64) or [Linux arm64](https://github.com/jgrelet/MooringDesignSimulator/releases/download/v2.1.0-RC16/mds-gui-linux-arm64). macOS binaries are supplied on request.
+2. Close the application before replacing its binary. Keep the complete `library/` folder; for a first installation, also obtain the library and images from the distribution.
+3. Start the Rust binary, then open an existing SQLite project. On Linux or macOS, make the file executable if necessary with `chmod +x <binary>`.
+
+Neither Rust, Python nor Conda needs to be installed. The applications have separate executables; see [What’s new](Whats-new) for Rust validation status. File compatibility does not imply identical controls and features in both interfaces.
 
 ## Installation and first use
 
@@ -52,3 +64,9 @@ download all listed files or compare only the line for your archive. The GitHub
 manifest covers the platform archives, standalone executable and delivery documents.
 
 Obtain the checksums from the official release. A SHA-256 digest verifies file integrity against that reference; it is not a digital publisher signature.
+
+<!-- wiki-navigation -->
+
+---
+
+[← Previous : Prerequisites](Prequisites) · [Contents](Home#choose-a-guide) · [Next : How to use →](UseApplication)

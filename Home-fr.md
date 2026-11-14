@@ -5,10 +5,16 @@ Mooring Design Simulator est issu du travail d’Arnaud Le Fur, alors élève in
 À la fin des années 1990, les calculs nécessaires à la conception d’un mouillage étaient généralement réalisés à l’aide de routines MATLAB. Le dessin du plan pouvait toutefois encore être réalisé à la main, comme l’illustre le document ci-dessous.
 
 <p align="center">
-  <a href="images/Pirata_10w.jpg"><img src="images/Pirata_10w.jpg" alt="Exemple historique de plan de mouillage PIRATA." width="420"></a>
+  <a href="images/Pirata_10w.jpg"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/Pirata_10w.jpg" alt="Exemple historique de plan de mouillage PIRATA." width="420"></a>
 </p>
 
 <p align="center"><em>Exemple historique de plan de mouillage PIRATA.</em></p>
+
+## Deux applications multiplateformes
+
+Les applications **Python / PySide6** et **Rust / mds-gui** sont multiplateformes : **Windows, Linux et macOS**. Les binaires proposés dépendent de la plateforme et de l’architecture ; les compilations macOS sont réalisées sur demande.
+
+La version Rust reprend l’interface et le calcul du simulateur avec une application native. Elle utilise la même librairie de composants et les mêmes projets SQLite `*.mooring.sqlite3`. Pour l’essayer dans une installation existante, il suffit d’ajouter son binaire à côté du dossier `library/` ; aucune installation de Rust ni de Python n’est nécessaire. Voir [Installation](Installation-fr#application-rust) et [Nouveautés](Whats-new-fr) pour son statut de validation. Les parcours détaillés de ce guide décrivent l’interface Python ; certains contrôles Rust peuvent différer.
 
 ## Choisir un guide
 
@@ -27,3 +33,9 @@ Commencer par Installation puis Utilisation. Fonctions avancées approfondit les
 | Auteur et licence | [Auteur](Author-fr), [Licence](License-fr) |
 
 [English documentation](Home).
+
+<!-- wiki-navigation -->
+
+---
+
+[← Précédent : Licence](License-fr) · [Sommaire](Home-fr#choisir-un-guide) · [Suivant : Nouveautés →](Whats-new-fr)

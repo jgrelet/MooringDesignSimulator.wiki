@@ -116,3 +116,9 @@ Chaque référence de câble utilise un profil explicitement associé, ou Defaul
 Les profils sont propres au projet ; les modèles réutilisables initialisent les nouveaux projets sans modifier les copies existantes. Voir [Fonctions avancées : étalonnage](Interface-fr#étalonnage-du-compteur) pour la saisie, les associations, la sauvegarde et les exemples d’écran.
 
 Voir [Correction du signe des efforts tangentiels](Evolutions-fr#correction-du-signe-des-efforts-tangentiels) : la traînée utilise la composante signée multipliée par sa valeur absolue, et non son carré.
+
+<!-- wiki-navigation -->
+
+---
+
+[← Précédent : Fonctions avancées](Interface-fr) · [Sommaire](Home-fr#choisir-un-guide) · [Suivant : Comparaison V1/V2 →](Evolutions-fr)

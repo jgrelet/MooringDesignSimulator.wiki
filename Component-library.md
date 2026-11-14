@@ -9,9 +9,12 @@
 5. The application validates the data and creates or updates its SQLite cache: `Library-v2.xls.sqlite3` or `Library-v2.xlsx.sqlite3`. These are generated application files; edit the source workbook, never the cache. XLS and XLSX have separate caches.
 6. Check the new instrument in the palette or **Library > Show library**, including its picture and properties. Reload also resynchronizes components in open moorings: review their geometry and rerun affected simulations.
 
-![Browsing the reloaded component library](images/component-library-browser.png)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/component-library-browser.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/component-library-browser.png" alt="Browsing the reloaded component library" width="900"></a>
+</p>
+<p align="center"><em>Browsing the reloaded component library</em></p>
 
-[Use the Application](UseApplication) · [History](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md)
+[Use the Application](UseApplication) · [History](Whats-new#history)
 
 
 Open either **.xls** or **.xlsx** with **Library > Load new library**. Both use the same V2 metadata, component rules and physical-value normalization. The chosen source is never rewritten. Same-stem workbooks have separate `.xls.sqlite3` and `.xlsx.sqlite3` caches. Formula results must already be saved by Excel or LibreOffice; unresolved calculations and Excel error cells are rejected. The default stays `Library-v2.xls`. Explicit conversion of an older library creates a separate `.xls` V2 copy.
@@ -249,3 +252,9 @@ W_{\text{apparent}} = m_{\text{dry}} \left(1 - \frac{\rho_e}{\rho_m}\right)
 ---
 
 [Version française](Component-library-fr).
+
+<!-- wiki-navigation -->
+
+---
+
+[← Previous : V1/V2 comparison](Evolutions) · [Contents](Home#choose-a-guide) · [Next : Known issues →](Issues)

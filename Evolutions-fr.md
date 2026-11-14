@@ -237,5 +237,11 @@ Les résultats dépendent du projet, de la librairie et des réglages. Pour les 
 ## Pages associées
 
 - [Modélisation](Modelisation-fr) — concepts fonctionnels
-- [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md)
+- [Historique des révisions](Whats-new-fr#historique)
 - [Problèmes connus](Issues-fr)
+
+<!-- wiki-navigation -->
+
+---
+
+[← Précédent : Modélisation](Modelisation-fr) · [Sommaire](Home-fr#choisir-un-guide) · [Suivant : Librairie →](Component-library-fr)

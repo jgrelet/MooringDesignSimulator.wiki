@@ -239,3 +239,9 @@ Results depend on the project, library and settings. See [model conventions](Mod
 - [Modelisation](Modelisation) — functional concepts and workflow ([FR](Modelisation-fr))
 - [Changelog](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md)
 - [Known issues](Issues) ([FR](Issues-fr))
+
+<!-- wiki-navigation -->
+
+---
+
+[← Previous : Modelisation](Modelisation) · [Contents](Home#choose-a-guide) · [Next : Component library →](Component-library)

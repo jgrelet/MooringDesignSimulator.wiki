@@ -26,8 +26,18 @@ This summary presents distributed features and links to practical instructions. 
 
 ## Another interface: mds-gui
 
-An experimental Rust rewrite, **mds-gui**, is available for Windows and Linux. It aims to accelerate calculations and simplify installation. Its interface follows Python V2, but validation is ongoing and features may differ. Place its binary in the same folder to reuse library and example files. This wiki describes the Python application.
+An experimental Rust rewrite, **mds-gui**, supports Windows, Linux and macOS. It aims to accelerate calculations and simplify installation. Its interface follows Python V2, but validation is ongoing and features may differ. Place its binary in the same folder to reuse library and example files. This wiki describes the Python application.
+
+## History
+
+The functional summary above and its guide links remain within the wiki and its contents navigation. The [complete changelog](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) retains the detailed history in the public repository; that link leaves the wiki.
 
 ## Next versions
 
 Features not yet distributed will be announced here with their status. Guides describe available behaviour; see also [Unreleased in the changelog](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md#unreleased).
+
+<!-- wiki-navigation -->
+
+---
+
+[← Previous : Home](Home) · [Contents](Home#choose-a-guide) · [Next : Prerequisites →](Prequisites)

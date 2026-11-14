@@ -40,3 +40,9 @@
 Joindre la version indiquée par **Help > About**, les étapes exactes, le scénario de courant, un projet reproductible et une capture de la fenêtre concernée. Consulter **Help > View Logs** et retirer les informations sensibles avant de partager les journaux. Utiliser les [issues du dépôt public](https://github.com/jgrelet/MooringDesignSimulator/issues).
 
 Voir [Utilisation](UseApplication-fr), [Fonctions avancées](Interface-fr), [Modélisation](Modelisation-fr) et [Guide de la librairie](Component-library-fr).
+
+<!-- wiki-navigation -->
+
+---
+
+[← Précédent : Librairie](Component-library-fr) · [Sommaire](Home-fr#choisir-un-guide) · [Suivant : Auteur →](Author-fr)
