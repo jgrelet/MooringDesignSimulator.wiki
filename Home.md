@@ -10,37 +10,20 @@ In the late 1990s, the calculations needed to design a mooring were generally pe
 
 <p align="center"><em>Historical example of a PIRATA mooring deployment plan.</em></p>
 
-### News
+## Choose a guide
 
-An experimental rewrite in Rust, **mds-gui**, is available for Windows and Linux. It aims to speed up calculations and simplify installation through a native application that runs without a Python environment.
-
-This version is still undergoing validation; the user interface (UI) is modeled after the Python V2, but some features may differ from those of the Python version.
-
-Simply copy the binary to the same folder as Python v2, and it will use the same library and example files.
-
-## Documentation
-
-This wiki covers changes through **v2.1.0-RC17**.
-
-Start with [Installation](Installation), then follow [Use the Application](UseApplication). The [interface guide](Interface) details constraints and views; [Modelisation](Modelisation) explains physical conventions and result interpretation.
-
-![Design and scientific target on an FC4 instrument](images/design-scientific-target.png)
-
-## Guides
+Start with Installation, then How to use. Advanced features covers calculations and documents; Modelisation explains physical conventions.
 
 | Need | Page |
 | --- | --- |
-| Requirements and installation | [Prerequisites](Prequisites), [Installation](Installation) |
-| Build, simulate and prepare a mooring | [Use the Application](UseApplication) |
-| Controls, constraints and scenarios | [Interface guide](Interface) |
-| Extend the Excel library and its images | [Component library guide](Component-library) |
-| Understand calculations and outputs | [Modelisation](Modelisation) |
-| Compare V1 and V2 models | [V1 to V2 evolution](Evolutions) |
-| Limitations and diagnosis | [Known issues](Issues) |
-| Author and license | [Author](Author), [License](License) |
+| Discover additions and the covered version | [What’s new](Whats-new) |
+| Install or replace the binary | [Prerequisites](Prequisites), [Installation](Installation) |
+| Learn the interface and build a line | [How to use](UseApplication) |
+| Configure the solver, adjust cables and read results | [Advanced features](Interface) |
+| Edit components and their images | [Component library guide](Component-library) |
+| Understand physical conventions | [Modelisation](Modelisation) |
+| Compare V1/V2 models and formats | [V1 to V2 evolution](Evolutions) |
+| Diagnose a difficulty | [Known issues](Issues) |
+| Author and licence | [Author](Author), [License](License) |
 
-## History
-
-Changes by version are recorded in the public MDS [CHANGELOG.md](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md).
-
-[Version française](Home-fr).
+[Documentation française](Home-fr).

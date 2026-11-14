@@ -1,10 +1,11 @@
 ## English
 
 - [Home](Home)
+- [What’s new](Whats-new)
 - [Prerequisites](Prequisites)
 - [Installation](Installation)
 - [How to use the application](UseApplication)
-- [Interface guide](Interface)
+- [Advanced features](Interface)
 - [Modelisation](Modelisation)
 - [V1 to V2 evolution](Evolutions)
 - [Component library Excel guide](Component-library)
@@ -16,10 +17,11 @@
 ## Français
 
 - [Accueil](Home-fr)
+- [Nouveautés](Whats-new-fr)
 - [Prérequis](Prequisites-fr)
 - [Installation](Installation-fr)
 - [Utilisation](UseApplication-fr)
-- [Guide de l'interface](Interface-fr)
+- [Fonctions avancées](Interface-fr)
 - [Modélisation](Modelisation-fr)
 - [Évolutions V1→V2](Evolutions-fr)
 - [Guide de la librairie Excel](Component-library-fr)

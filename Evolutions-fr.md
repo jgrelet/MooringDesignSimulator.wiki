@@ -1,7 +1,5 @@
 # Évolutions V1 → V2
 
-> la marge de queue par défaut passe à 1 m pour les nouvelles configurations. Les longueurs de queue enregistrées, y compris les anciennes valeurs de 2,6 m, sont conservées.
-
 
 Cette page décrit comment **Mooring Design Simulator v2** prolonge l'application V1 originale : architecture, modèle de simulation, restitution et sorties opérationnelles. Elle s'adresse aux contributeurs et aux utilisateurs avancés qui doivent comprendre ce qui a changé dans la chaîne de traitement physique et dans les résultats affichés.
 
@@ -24,7 +22,7 @@ La V2 s'organise en quatre couches :
 
 ```text
 main.py
-  → mooring_simulator.main()
+  → mooring.app.mooring_design_simulator.main()
       → MainAppWindow
            → WorkspaceWidget
            → ProjectRepository
@@ -35,7 +33,7 @@ main.py
                 → SimulationResultsWidget / report_service
 ```
 
-Points d'entrée principaux : `main.py`, `mooring_simulator.py`, `main_app_window.py`, `simulation_service.run_project_simulation()`.
+Points d'entrée principaux : `main.py`, `mooring/app/mooring_design_simulator.py`, `main_app_window.py`, `simulation_service.run_project_simulation()`.
 
 ## Modèle de simulation
 
@@ -205,11 +203,7 @@ La V2 conserve ainsi le principe d’une charge portée par le support, tout en 
 
 ## Reporting
 
-L'onglet Segments et le tableau PDF reprennent les onze colonnes V1 :
-
-Component, Static Length, Depth, Tension, Angle, Dx, Dz, Buoy, Weight, Launch Tension %, Length Stretched.
-
-le PDF remplace Dz cumulé par la variation d’immersion signée **Δz**, cohérente avec les résultats à l’écran, et explique chaque colonne sur une ligne distincte. Voir les [colonnes du rapport](UseApplication-fr#colonnes-du-tableau-segments-dans-le-pdf).
+Le tableau PDF conserve les principales grandeurs du rapport V1, mais **Δz** représente une variation d’immersion signée plutôt que l’ancien Dz cumulé. Le tableau à l’écran distingue aussi Design depth et Simulated depth et conserve Vertical distance from top comme grandeur séparée. Voir les [colonnes du rapport](Interface-fr#colonnes-du-tableau-segments-dans-le-pdf) et les [colonnes à l’écran](Interface-fr#colonnes-du-tableau-segments).
 
 Le rapport inclut aussi l'inventaire, les graphes principaux, les lignes de synthèse déploiement / récupération et le marquage des câbles et cordages.
 

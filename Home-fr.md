@@ -10,37 +10,20 @@ Mooring Design Simulator est issu du travail d’Arnaud Le Fur, alors élève in
 
 <p align="center"><em>Exemple historique de plan de mouillage PIRATA.</em></p>
 
-### Actualités
+## Choisir un guide
 
-Une réécriture expérimentale en Rust, **mds-gui**, est disponible pour Windows et Linux. Elle vise à accélérer les calculs et à simplifier l’installation grâce à une application native qui fonctionne sans environnement Python.
-
-Cette version est encore en cours de validation ; son interface utilisateur (UI) reprend celle de Python V2, mais certaines fonctionnalités peuvent différer de celles de la version Python.
-
-Il suffit de copier le binaire dans le même dossier que Python v2 pour qu’il utilise les mêmes fichiers de librairie et d’exemples.
-
-## Documentation
-
-Ce wiki décrit le fonctionnement de la version **v2.1.0-RC17**.
-
-Commencer par [Installation](Installation-fr), puis suivre [Utilisation](UseApplication-fr). Le [guide de l’interface](Interface-fr) détaille les contraintes et les vues ; la [modélisation](Modelisation-fr) explique les conventions physiques et l’interprétation des résultats.
-
-![Design et objectif scientifique sur un instrument de FC4](images/design-scientific-target.png)
-
-## Guides
+Commencer par Installation puis Utilisation. Fonctions avancées approfondit les calculs et les documents ; Modélisation explique les conventions physiques.
 
 | Besoin | Page |
 | --- | --- |
-| Prérequis et installation | [Prérequis](Prequisites-fr), [Installation](Installation-fr) |
-| Construire, simuler et préparer un mouillage | [Utilisation](UseApplication-fr) |
-| Commandes, contraintes et scénarios | [Guide de l’interface](Interface-fr) |
-| Compléter la librairie Excel et ses images | [Guide de la librairie](Component-library-fr) |
-| Comprendre le calcul et les sorties | [Modélisation](Modelisation-fr) |
-| Comparer les modèles V1 et V2 | [Évolutions V1→V2](Evolutions-fr) |
-| Limites et diagnostic | [Problèmes connus](Issues-fr) |
+| Découvrir les ajouts et la version couverte | [Nouveautés](Whats-new-fr) |
+| Installer ou remplacer le binaire | [Prérequis](Prequisites-fr), [Installation](Installation-fr) |
+| Prendre en main l’interface et construire une ligne | [Utilisation](UseApplication-fr) |
+| Régler le solveur, ajuster les câbles et lire les résultats | [Fonctions avancées](Interface-fr) |
+| Modifier les composants et leurs images | [Guide de la librairie](Component-library-fr) |
+| Comprendre les conventions physiques | [Modélisation](Modelisation-fr) |
+| Comparer les modèles et formats V1/V2 | [Évolutions V1→V2](Evolutions-fr) |
+| Diagnostiquer une difficulté | [Problèmes connus](Issues-fr) |
 | Auteur et licence | [Auteur](Author-fr), [Licence](License-fr) |
-
-## Historique
-
-Les changements par version sont regroupés dans le [CHANGELOG.md du dépôt public MDS](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md).
 
 [English documentation](Home).

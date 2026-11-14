@@ -50,7 +50,7 @@ Some segments are discrete components, while ropes and cables carry a length and
 - `ajustable`: one rope above the anchor retains its role of adapting to anchor depth, after simulation and saving.
 - `none`: no editable length.
 
-**Impose this depth** maintains a position during design. Each constraint is independent; it does not immobilize the component under simulated current. A free position follows the line. Resolve inconsistencies before simulation; see the [interface guide](Interface).
+**Impose this depth** maintains a position during design. Each constraint is independent; it does not immobilize the component under simulated current. A free position follows the line. Resolve inconsistencies before simulation; see the [advanced features](Interface).
 
 ### Clamped instruments
 
@@ -116,18 +116,10 @@ The recommended anchor calculation uses the vertical load and the **magnitude** 
 
 ## Counter calibration by cable type
 
-Changing Default applies its correction to every profile. Editing an individual profile resets Default to 0% and clears the other named corrections: enter each one explicitly, including 0%, before OK becomes available. New profiles inherit Default in global mode, or require a value in individual mode. Enter commits the field without closing the dialog. After Add profile, name it and choose it beside the exact cable reference in Cable assignments; the Excel library is unchanged.
+Calibration corrects workshop measurements independently of mechanical properties: $`L_{\mathrm{counter}}=L_{\mathrm{Design}}\,k`$. A −2.5% correction gives $`k=0.9750`$: 100 physical metres read 97.5 m on the counter.
 
-Open **Configuration > Rope counter calibration…**, or **Edit measurement profiles…** in global configuration. The **Measurement profiles** tab provides **Parafil Kevlar**, **Rilsan-coated steel**, **Nylon** and **Dyneema**, plus **Default (unassigned)**. Add and rename profiles to accommodate other materials or measurement conditions; measure the coefficient with the actual cable and counter wheel. These are measurement profiles, not mechanical material properties.
+Each cable reference uses an explicitly assigned profile, or Default if unassigned. The same ratio corrects marking distances from both ends; the tail margin remains separate. Calibration changes neither physical lengths, simulation nor scientific targets.
 
-Percentage and ratio stay synchronized: $`-2.5\%\;\Rightarrow\;k=0.9750`$. In global mode, new profiles inherit Default. In **Cable assignments**, explicitly associate each exact cable reference with its profile. No material is inferred from a name. Unassigned cables use the labelled Default profile.
-
-**OK** stores a project copy and updates reusable templates for new projects. Existing snapshots are independent: changing templates never changes another open or saved project's ratios. Projects without a snapshot receive the current templates on first opening; save them to retain that copy. **Load saved calibration** explicitly replaces the dialog draft, while **Cancel** discards the draft. Reassign cables before removing a profile they use. Project calibration supports **Undo/Redo** and SQLite/JSON saves; undoing a project edit leaves reusable templates unchanged.
-
-In report **Rope Markings**, each cable shows its profile and ratio. $`L_{\mathrm{counter}}=L_{\mathrm{Design}}\,k`$, where $`k`$ is the profile ratio, including cables without instruments. Counter marking distances from top/bottom use the same ratio; the tail rules remain unchanged. Calibration changes neither the simulation nor the scientific immersion targets.
-
-![Counter measurement profiles](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-profiles.png)
-
-![Cable assignments](https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/rope-counter-assignments.png)
+Profiles belong to each project; reusable templates initialise new projects without changing existing copies. See [Advanced features: calibration](Interface#rope-counter-calibration) for editing, assignments, saving and screen examples.
 
 See [Tangential-force sign correction](Evolutions#tangential-force-sign-correction): drag uses each signed component multiplied by its absolute value, rather than its square.

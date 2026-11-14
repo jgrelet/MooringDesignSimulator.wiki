@@ -1,0 +1,33 @@
+# What’s new
+
+[Français](Whats-new-fr) · [Home](Home) · [How to use](UseApplication) · [Advanced features](Interface)
+
+## Covered version: 2.1.0-RC17
+
+This summary presents distributed features and links to practical instructions. The [full history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) remains in the changelog.
+
+### Build and edit faster
+
+- F1, F2 and F4–F8 open help, save, terminals, simulation, adjustment and documents. **Help > Keyboard shortcuts…** summarises them. See [commands](UseApplication#main-keyboard-shortcuts).
+- **F4** completes selected cable ends, remembers the terminal and junction choice for the session, and avoids duplicate connections. See [terminal insertion](UseApplication#complete-cable-ends).
+- The context menu provides Move up/down and group flip, visual scale, replacement and locking. Mixed selections retain appropriate copying and deletion actions. See [selection and group actions](UseApplication#selection-and-group-actions).
+
+### Clarify constraints and prepare cables
+
+- **Depth constraint** distinguishes Free, Impose this depth and Scientific target; mode changes apply directly. Lengths and depths display one decimal without reducing calculation precision. See [constraints](UseApplication#3-define-lengths-and-constraints).
+- Individual and global nominal corrections respect locks and compensation direction, with a batch preview and Undo/Redo. See [corrections](Interface#constraints-and-corrections).
+- Preparation searches neighbouring lengths after rounding, validates complete equilibrium and explains conversion of depth locks into blue scientific targets. See [adjustment](Interface#adjust-rope-lengths).
+
+### Identify instruments and read documents
+
+- **(clamped)** identifies attached instruments. Imposed depths stay synchronised with their support; selection frames each instrument individually. Unclamp removes it like Delete and remains undoable. See [clamped instruments](UseApplication#clamped-instruments).
+- Tables and reports order clamps from top to bottom below their support. Preparation and document images use the loaded library. See [results](Interface#solver-settings-and-reading-results) and [reports](Interface#reports-and-deployment-sheet).
+- The report legend explains each column on its own line, including **Δz**, distinct from vertical distance from the top.
+
+## Another interface: mds-gui
+
+An experimental Rust rewrite, **mds-gui**, is available for Windows and Linux. It aims to accelerate calculations and simplify installation. Its interface follows Python V2, but validation is ongoing and features may differ. Place its binary in the same folder to reuse library and example files. This wiki describes the Python application.
+
+## Next versions
+
+Features not yet distributed will be announced here with their status. Guides describe available behaviour; see also [Unreleased in the changelog](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md#unreleased).

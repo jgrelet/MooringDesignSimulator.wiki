@@ -14,7 +14,7 @@
 [Use the Application](UseApplication) · [History](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md)
 
 
-> Open either **.xls** or **.xlsx** with **Library > Load new library**. Both use the same V2 metadata, component rules and physical-value normalization. The chosen source is never rewritten. Same-stem workbooks have separate `.xls.sqlite3` and `.xlsx.sqlite3` caches. Formula results must already be saved by Excel or LibreOffice; unresolved calculations and Excel error cells are rejected. The default stays `Library-v2.xls`. Explicit conversion of an older library creates a separate `.xls` V2 copy. Maintainer scripts that rewrite XLS sources are not XLSX editors.
+Open either **.xls** or **.xlsx** with **Library > Load new library**. Both use the same V2 metadata, component rules and physical-value normalization. The chosen source is never rewritten. Same-stem workbooks have separate `.xls.sqlite3` and `.xlsx.sqlite3` caches. Formula results must already be saved by Excel or LibreOffice; unresolved calculations and Excel error cells are rejected. The default stays `Library-v2.xls`. Explicit conversion of an older library creates a separate `.xls` V2 copy.
 
 This document explains how to fill the columns in `library/Library-v2.xls`, worksheet
 by worksheet. These values feed the SQLite cache, tooltips, the static simulation,
@@ -143,6 +143,7 @@ Coefficients $`C_n`$ and $`C_t`$ come from the library. Current $`u`$ is signed,
 | `Flip vertical` | 0 / 1 | default vertical sprite flip |
 | `Visual scale` | number or empty | pictogram scale factor |
 | `Image file` | `\Pictures\…` | path relative to `library/` |
+| `Serial number labels` | names separated by `\|` | A3 S/N field labels; empty: no field |
 
 ---
 
@@ -242,7 +243,7 @@ W_{\text{apparent}} = m_{\text{dry}} \left(1 - \frac{\rho_e}{\rho_m}\right)
 2. Projected area convention (§1.5).
 3. Anchor dry mass, density, and volume consistency.
 4. Rope linear mass and $`A \approx D`$ per metre.
-5. BMP images under `library/Pictures/…`.
+5. PNG or BMP images under `library/Pictures/…`.
 6. Reload library and run a reference simulation.
 
 ---

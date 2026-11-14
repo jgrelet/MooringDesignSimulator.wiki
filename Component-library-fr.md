@@ -14,7 +14,7 @@
 [Utilisation](UseApplication-fr) · [Historique](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md)
 
 
-> Ouvrir au choix un fichier **.xls** ou **.xlsx** avec **Library > Load new library**. Les deux utilisent les mêmes métadonnées V2, règles de composants et normalisations des valeurs physiques. Le fichier choisi n’est jamais réécrit. Les classeurs de même nom ont des caches distincts `.xls.sqlite3` et `.xlsx.sqlite3`. Les résultats des formules doivent être enregistrés par Excel ou LibreOffice ; les calculs non enregistrés et cellules en erreur sont refusés. Le fichier par défaut reste `Library-v2.xls`. La conversion explicite d’une ancienne librairie produit une copie V2 distincte en `.xls`. Les outils de maintenance qui réécrivent les fichiers XLS ne sont pas des éditeurs XLSX.
+Ouvrir au choix un fichier **.xls** ou **.xlsx** avec **Library > Load new library**. Les deux utilisent les mêmes métadonnées V2, règles de composants et normalisations des valeurs physiques. Le fichier choisi n’est jamais réécrit. Les classeurs de même nom ont des caches distincts `.xls.sqlite3` et `.xlsx.sqlite3`. Les résultats des formules doivent être enregistrés par Excel ou LibreOffice ; les calculs non enregistrés et cellules en erreur sont refusés. Le fichier par défaut reste `Library-v2.xls`. La conversion explicite d’une ancienne librairie produit une copie V2 distincte en `.xls`.
 
 Ce document décrit comment remplir correctement les colonnes du classeur Excel
 `library/Library-v2.xls`, feuille par feuille. Ces valeurs alimentent le cache
@@ -97,7 +97,7 @@ positives**. Le libellé de colonne indique la nature physique :
 | `Ropes`, `Terminals`, `Instruments`, `Releases` | `Mass (kg, Wet)` / `Mass (Wet, kg per meter)` | masse immergée (**valeur positive**) |
 | `Anchors` | `Mass (kg, dry)` | masse mesurée dans l'air ; **vide** si le lest est calculé par la simulation |
 
-L'import vers `Library-v2.sqlite3` calcule alors les champs internes `mass_solver_kg`
+L'import vers `Library-v2.xls.sqlite3` calcule alors les champs internes `mass_solver_kg`
 (signe solveur), `mass_submerged_kg` et, pour les lests, `mass_dry_kg`. L'utilisateur
 ne manipule pas ces conventions internes.
 
@@ -155,6 +155,7 @@ Les coefficients $`C_n`$ et $`C_t`$ sont ceux de la librairie. Le courant $`u`$ 
 | `Flip vertical` | 0 / 1 | retournement vertical par défaut du sprite |
 | `Visual scale` | nombre ou vide | facteur d'échelle du pictogramme |
 | `Image file` | `\Pictures\…` | chemin relatif sous `library/` |
+| `Serial number labels` | noms séparés par `\|` | étiquettes des cases S/N A3 ; vide : aucune case |
 
 ---
 
@@ -309,7 +310,7 @@ W_{\text{apparent}} = m_{\text{sec}} \left(1 - \frac{\rho_e}{\rho_m}\right)
    la formule de masse immergée.
 4. **Câbles** : $`A \approx D`$ par mètre ; masse linéaire cohérente avec le
    diamètre et le matériau.
-5. **Images** : fichier BMP présent sous `library/Pictures/…`.
+5. **Images** : fichier image PNG ou BMP présent sous `library/Pictures/…`.
 6. **Rechargement** : `Reload current library`, puis contrôler infobulles et une
    simulation de référence.
 

@@ -1,96 +1,26 @@
-# Guide de l'interface
+# Fonctions avancées
 
-## Améliorations Design de RC17
+[English](Interface) · [Utilisation](UseApplication-fr) · [Nouveautés](Whats-new-fr)
 
-Ces fonctions concernent la version en développement et ne sont pas encore distribuées. Les instructions et captures RC16 ci-dessous décrivent la version publiée.
+Ce guide regroupe les réglages et les diagnostics nécessaires après la prise en main. Les conventions physiques et les équations sont dans [Modélisation](Modelisation-fr) et la [comparaison V1/V2](Evolutions-fr).
 
-| Touche | Action |
-| --- | --- |
-| F1 | Aide |
-| F2 | Sauvegarder le mouillage actif |
-| F4 | Ajouter les terminaux aux extrémités des câbles sélectionnés |
-| F5 | Lancer la simulation |
-| F6 | Adjust rope lengths |
-| F7 | Deployment Sheet |
-| F8 | Generate report |
+## Accès direct
 
-Ouvrir **Help > Keyboard shortcuts…** pour consulter les touches des menus et les commandes de sélection propres à Design. Les commandes suivent les conditions d’activation de leur menu. Dans les champs de texte, Ctrl+A/C/X/V conservent leur fonction d’édition du texte.
+- [Contraintes et corrections](#contraintes-et-corrections)
+- [Profils et scénarios de courant](#profil-de-courant-environnemental)
+- [Réglages du solveur et tableaux](#réglages-du-solveur-et-lecture-des-résultats)
+- [Ajuster les longueurs](#ajuster-les-longueurs)
+- [Étalonnage du compteur](#étalonnage-du-compteur)
+- [Rapports et fiche de déploiement](#rapports-et-fiche-de-déploiement)
+- [Cache et reprise de session](#cache-et-reprise-de-session)
 
-![Keyboard shortcuts](images/keyboard-shortcuts-rc17.png)
-
-*Raccourcis clavier : touches de fonction, commandes des menus et sélection dans Design.*
-
-Les raccourcis Ctrl existants restent disponibles. **Move up / Move down** sont aussi proposés dans le menu contextuel Design, avec le comportement des boutons.
-
-Pour équiper une esquisse, sélectionner les câbles avec **Ctrl+clic**, choisir un terminal dans la librairie, puis appuyer sur **F4** ou utiliser **Edit > Add rope terminals**. Les composants sélectionnés autres que les câbles sont ignorés. Les extrémités déjà équipées ne sont pas doublonnées. **Chain + Ring** est un assemblage : F4 ajoute un connecteur distinct entre lui et le câble. Les connecteurs existants sont conservés, dont la manille côté ancre ; un nouvel appui sur F4 ne crée pas de doublon. Sans terminal sélectionné, le dernier sélectionné est repris ; sans choix antérieur, un dialogue propose les terminaux de la librairie. Entre deux câbles sélectionnés contigus, choisir **One shared terminal** ou **Two terminals**. Le type de terminal et le choix de jonction sont mémorisés pour la session, puis oubliés à la fermeture. Annuler ne modifie rien ; **Undo** annule tout l’ajout groupé. Les instruments clampés restent sur leurs supports.
-
-**Report** et **File > Print** partagent les mêmes actions **Deployment Sheet (F7)** et **Generate report (F8)**. Help ne liste chaque raccourci qu’une fois. Après l’ajout groupé F4, les surbrillances des câbles suivent les positions finales de la grille, y compris après redimensionnement ou changement de zoom.
-
-![Surbrillances des câbles sélectionnés après l’ajout groupé F4, avant correction des longueurs.](images/f4-selection-aligned-rc17.png)
-
-*Surbrillances des câbles sélectionnés après l’ajout groupé F4, avant correction des longueurs.*
-
-![Une manille distincte relie Chain + Ring au nylon ; une autre manille reste présente côté ancre.](images/nylon-end-connectors-rc17.png)
-
-*Une manille distincte relie Chain + Ring au nylon ; une autre manille reste présente côté ancre.*
-
-Le sélecteur **Depth constraint** remplace la case de profondeur : **Free** suit la ligne, **Impose this depth** impose une position nominale dans Design et **Scientific target** conserve un objectif d’immersion sous tension pour un flotteur ou instrument. Le choix du mode s’applique immédiatement. Les valeurs numériques sont enregistrées avec **Entrée** ou en quittant le champ ; aucun clic Apply supplémentaire n’est nécessaire. **Depth constraint** est l’unique sélecteur de cible scientifique ; le bouton redondant **Use as scientific target** est supprimé. On peut ainsi revenir d’une cible scientifique à une profondeur imposée après préparation. En mode Free, la position calculée reste en lecture seule.
-
-Les instruments clampés portent **(clamped)** dans Design, le rapport de simulation et la fiche de déploiement A3.
-
-Après une modification manuelle de longueur, le câble modifié est exclu de la compensation. Une diminution recherche un autre câble non verrouillé **au-dessus** ; une augmentation recherche **en dessous**, dans le même intervalle entre profondeurs imposées. Le plus proche admissible est proposé : sa longueur corrigée doit rester positive et ses attaches imposées doivent tenir dans son support. **Choose another rope** applique les mêmes restrictions. Sans candidat, un message d’erreur remplace les boutons de correction ; la longueur saisie est conservée. La compensation reste à valider, avec Undo/Redo.
-
-![Compensation directionnelle après modification de longueur](images/directional-correction-rc17.png)
-
-*Version en développement : #18 reste à 20 m et la proposition ajoute 134,3 m à #16 au-dessus. Capture hors écran d’une copie temporaire reconstruisant la configuration fournie par le mainteneur.*
-
-Après l’ajout des terminaux, les corrections successives de longueur conservent les profondeurs imposées des instruments clampés, y compris lorsqu’une correction déplace un autre câble qui leur sert de support. Le ratio d’attache et la référence du support sont actualisés ensemble : une cible de **900 m** ne doit pas être ressaisie à l’identique pour supprimer une alerte orange. Les instruments libres et les cibles scientifiques gardent leur ratio. Une position réellement hors support reste signalée.
-
-La synchronisation intervient aussi après **F4 avec une tête en cible scientifique**, avant toute éventuelle correction de longueur, et après les autres modifications validées dans Design. Les cibles nominales imposées situées dans leur câble d’origine sont conservées en recalculant les ratios d’attache ; aucune ressaisie identique n’est nécessaire. À l’ouverture, la copie de travail réconcilie les anciennes géométries d’attache encore valides. Les cibles réellement hors support restent signalées ; les attaches scientifiques et libres conservent leurs ratios.
-
-![Profondeur imposée conservée après les corrections](images/scientific-head-clamps-rc17.png)
-
-*Après F4 avec la tête en cible scientifique, le Microcat #4 reste à 600 m et le #13 à 900 m, sans demande de révision en orange.*
-
-![Sélecteur explicite de contrainte de profondeur](images/depth-selector-immediate-rc17.png)
-
-*Version en développement : le flotteur de tête est une cible scientifique ; le mode choisi s’applique immédiatement.*
-
-![Libellés des instruments clampés dans Design](images/f4-selection-aligned-rc17.png)
-
-*Version en développement : Microcat est identifié par (clamped), sans changer son nom dans la librairie.*
-
-
-> **Use current Design lengths for 'Initial reference'** choisit la référence de comparaison. Laisser la case décochée pour les recalculs habituels conserve les valeurs enregistrées. Avec une référence de 100 m et un Design de 98 m, décochée conserve 100 m ; cochée utilise 98 m, avant le nouveau calcul. Les deux choix calculent les mêmes longueurs préparées et conservent les mêmes objectifs d’immersion. Seul **Apply** enregistre ce changement ; Cancel conserve les valeurs enregistrées. La première préparation utilise automatiquement les longueurs de Design ; la case est donc grisée dans ce cas.
-
-> Une cible de la ligne principale hors tolérance sans câble disponible avant la référence suivante produit un diagnostic **Locked interval**. Il nomme les deux bornes et sélectionne le premier câble éligible verrouillé dans la table et Design. Décocher son verrou proposé **Locked** si ce câble peut être ajusté, puis recalculer. Modifier un câble au-dessus de cette cible ne fournit pas de réglage indépendant en dessous ; l’allongement peut exiger des corrections dans les deux intervalles, même sans courant. Les verrous restent sous le contrôle de l’utilisateur. Si l’intervalle ne contient que des câbles réservés à l’ajustement de bathymétrie, **Adjustment role** explique le verrou grisé et demande de revoir le rôle dans Design ou de rendre un autre câble éligible disponible, sans proposer un déverrouillage impossible.
-
-> Dans **Adjust rope lengths**, un câble sélectionné arrivé à la borne numérique minimale sans respecter les cibles est signalé par **Minimum reached**, révélé par défilement et sélectionné dans Design. Le diagnostic nomme le câble bloquant et le suivant qui serait sélectionné en cochant **Locked** pour celui-ci. Modifier les verrous proposés et recalculer ; le projet ne change qu’après **Apply**. Une borne numérique n’est pas une longueur de chaîne ou d’élingue validée. Les écarts individuels restent dans la table et le message les résume.
-
-> **Design** est la géométrie de travail modifiable. **Design depth** dans Segments reste la profondeur nominale de début de segment (ou de fixation d’un instrument clampé), capturée dans la géométrie choisie au lancement du calcul ; **Simulated depth** inclut l’allongement et l’inclinaison sous courant. Une Preparation validée est adoptée dans Design.
-
-> Les info-bulles des composants n’affichent pas de masse sèche, sauf pour les lests dont la masse sèche sert à calculer le poids immergé. Les masses immergées restent disponibles pour la simulation.
-
-> Les instruments clampés affichent toujours leur libellé numéroté, même sans profondeur imposée. Après une modification de structure, ils sont numérotés juste après leur support, sans changer l’ordre de la ligne principale, les positions de clampage ni les longueurs des câbles.
-
-> L’icône de simulation représente un mouillage avec une flèche verte de lancement. Le raccourci câble et règle **Adjust rope lengths** se trouve juste après, avant **Deployment Sheet** et **Generate report**. Il ouvre le même assistant que **Simulate > Adjust rope lengths…**.
-
-> Le message de lecture seule propose **Cancel** ou **Go to Design**. Un raccourci avec une icône de flottabilité ouvre **Deployment Sheet**, également dans **File > Print**. Les vitesses du courant sont affichées avec trois décimales sans modifier la précision du calcul.
-
-> Edit aligne les raccourcis à droite ; File > Export regroupe JSON et Mooring Simulator V1 ; File > Print propose la fiche de préparation et Generate report. Global configuration ajuste sa taille aux champs et aux boutons OK/Cancel. La queue de marquage vaut 1 m dans une nouvelle configuration ; les valeurs enregistrées sont conservées. Les anciennes captures restent étiquetées selon leur version.
-
-
-English version: [Interface guide](Interface).
-
-Cette page explique les parcours de conception et de comparaison de la version documentée sur l'[accueil](Home-fr). Les libellés en gras reprennent ceux de l'application. Pour les autres fonctions, voir [Utilisation](UseApplication-fr) et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md).
-
-## Contraintes : choisir ce qui doit rester imposé
+## Contraintes et corrections
 
 L'éditeur affiche la **Depth reference** du projet : `surface` pour une immersion positive depuis la surface, `bottom` pour une hauteur positive au-dessus du fond. Dans ce dernier cas, le champ devient **Height above seabed**. Le changement de référence convertit les positions lorsque la bathymétrie est renseignée et valide ; les longueurs des cordages sont conservées.
 
 | Commande ou repère | Signification | Utilisation |
 | --- | --- | --- |
-| **Impose this depth** | Impose la position de ce composant pendant la conception. | Cocher pour maintenir une profondeur ou une hauteur ; décocher pour suivre la ligne et afficher la position calculée en lecture seule. |
+| **Impose this depth** | Impose la position de ce composant pendant la conception. | Choisir ce mode dans Depth constraint ; Free suit la ligne et Scientific target conserve un objectif d’immersion. |
 | Cadenas après le nom, dans la colonne de droite | Position imposée, y compris pour un instrument clampé. | Repérer les positions à vérifier avant un changement de bathymétrie. |
 | **Lock this length** ; longueur avec cadenas | Longueur de cordage ou d'élingue préparée, exclue des corrections automatiques. | Déverrouiller explicitement avant de modifier la longueur ou son mode. |
 | `auto` | Longueur provisoire calculable entre deux positions connues. | Un seul cordage auto par intervalle ; une fois résolu, il devient `fixed`. |
@@ -103,69 +33,42 @@ Une profondeur imposée est une **contrainte de conception** : sous courant, l'i
 
 En cas d'écart entre deux positions imposées, l'éditeur propose la longueur finale nécessaire. **Apply correction to segment …** l'applique directement ; **Choose another rope** permet de cliquer sur un autre cordage admissible du même intervalle. La correction est immédiate et annulable. Un cordage verrouillé, trop court ou situé dans un autre intervalle est refusé avec une explication ; **Échap** annule le choix.
 
-les corrections nominales dans Design utilisent un pas de **0,1 m**. Les écarts jusqu’à **0,05 m** sont acceptés ; les longueurs finales proposées sont arrondies à 0,1 m. Un écart de 3 cm ne demande donc aucune correction. La tolérance d’immersion dans **Adjust rope lengths** reste réglable séparément.
+Les corrections nominales dans Design utilisent un pas de **0,1 m**. Les écarts jusqu’à **0,05 m** sont acceptés ; les longueurs finales proposées sont arrondies à 0,1 m. Un écart de 3 cm ne demande donc aucune correction. La tolérance d’immersion dans **Adjust rope lengths** reste réglable séparément.
 
 Conserver **Apply correction to segment …** pour une correction individuelle, ou choisir **Correct all rope lengths…** pour examiner le lot complet. L’aperçu présente les longueurs actuelles et corrigées à 0,1 m. **Apply** applique le lot en une seule étape Undo/Redo ; **Cancel** laisse la conception inchangée. Un intervalle bloqué, une attache invalide ou une modification de la conception après l’aperçu empêche l’application du lot entier. Les verrous des câbles, les profondeurs imposées et le sens de compensation après une modification manuelle restent respectés. Cette correction nominale dans Design est distincte de **Adjust rope lengths**, qui utilise la simulation.
 
 ![Boutons de correction individuelle et globale dans l’éditeur de composants.](images/correction-buttons-rc17.png)
 
-Boutons de correction individuelle et globale dans l’éditeur de composants.
+![Aperçu des dix corrections proposées ; aucune modification avant Apply.](images/rope-correction-batch-rc17.png)
 
-![Aperçu réel hors écran sur une conception synthétique de dix intervalles de câbles. Aucune modification avant Apply.](images/rope-correction-batch-rc17.png)
-
-Aperçu réel hors écran sur une conception synthétique de dix intervalles de câbles. Aucune modification avant Apply.
+Aperçu des dix corrections proposées ; aucune modification avant Apply.
 
 Les contraintes incompatibles, longueurs invalides, câbles auto non résolus, clamps hors support et composants hors de l’eau bloquent la simulation.
 
-après une modification de géométrie d’un composant, les instruments à profondeur nominale imposée glissent sur leur câble support d’origine pour conserver leur immersion. Une confirmation informative présente un instrument par ligne. **OK** conserve les changements sans revalidation individuelle des profondeurs ; **Cancel** annule toute la modification, comme Annuler. Seules les cibles hors du support d’origine déclenchent un avertissement, avec leur profondeur et les limites du support ; corriger ces attaches avant simulation. Les attaches libres et les ratios issus d’une préparation de câbles validée conservent leurs règles distinctes.
+Après une modification de géométrie d’un composant, les instruments à profondeur nominale imposée glissent sur leur câble support d’origine pour conserver leur immersion. Une confirmation informative présente un instrument par ligne. **OK** conserve les changements sans revalidation individuelle des profondeurs ; **Cancel** annule toute la modification, comme Annuler. Seules les cibles hors du support d’origine déclenchent un avertissement, avec leur profondeur et les limites du support ; corriger ces attaches avant simulation. Les attaches libres et les ratios issus d’une préparation de câbles validée conservent leurs règles distinctes.
 
-## Deux niveaux d'onglets
+Après modification manuelle d’une longueur, le câble modifié est exclu de la compensation : un raccourcissement recherche un câble non verrouillé au-dessus, un allongement en dessous, dans le même intervalle entre contraintes. La proposition conserve une longueur positive et les attaches imposées dans leur support. Sans câble admissible, un message explique le blocage ; la valeur saisie est conservée.
 
-| Niveau | Contenu | Ce qui est conservé |
-| --- | --- | --- |
-| Onglets de mouillages, au-dessus du concepteur | Un mouillage ou une variante par onglet. | Configuration, courant, sélection, historique Annuler/Rétablir et simulations propres au projet. |
-| **Design**, **No current**, **Current 1**, etc. | Design éditable et résultats des différents calculs du mouillage actif. | Un plan simulé associé à chaque résultat ; les plans simulés sont en lecture seule. |
+## Profil de courant environnemental
 
-**File > New mooring** et **Open mooring** ajoutent un onglet. Ouvrir un fichier déjà ouvert retrouve son onglet. Faire glisser les onglets pour les réordonner ; leur ordre et l'onglet actif sont restaurés au prochain lancement. Les simulations doivent alors être relancées.
+Le courant est une composante horizontale **signée**, en m/s, selon un axe fixe. Les valeurs positives et négatives représentent des sens opposés ; un profil peut changer de signe avec la profondeur. Le modèle plan ne définit pas un cap géographique. Vérifier les unités et le sens du profil importé.
 
-Le nom d'un mouillage enregistré vient de son fichier ; l'infobulle donne le chemin complet et le nom interne du projet. Un astérisque `*` signale les modifications non enregistrées. Un clic droit propose **Rename mooring…** et **Duplicate mooring** pour l'onglet cliqué. Renommer un mouillage enregistré sauvegarde aussi les modifications et renomme le fichier dans son répertoire.
+Menu : `Configuration > Set environmental conditions`.
 
-La sauvegarde et le rapport concernent le mouillage actif. Fermer un onglet ou l'application propose d'enregistrer les projets modifiés ; annuler conserve le projet ouvert. **Save As** protège les fichiers déjà ouverts dans un autre onglet.
+Workflows :
 
-## Remplacer un composant
+- saisie manuelle profondeur / vitesse ;
+- import `CSV/TXT` ;
+- export `CSV/TXT` (fichier réimportable) ;
+- import `NetCDF` ;
+- réinitialisation à un profil nul.
 
-Dans **Design**, faire un clic droit sur un composant, choisir **Replace component type...**, puis sélectionner son remplaçant dans la librairie. Seule la même famille de composants est proposée. Toutes les familles sont concernées, ainsi que les instruments clampés. Le segment conserve sa position et ses contraintes ; les cordages conservent aussi leurs longueurs et leurs instruments clampés compatibles. Un instrument clampé conserve son support et sa position de fixation. Le nouveau composant fournit ses propriétés physiques et son image. Une fixation incompatible est refusée. Appuyer sur **Échap** pour annuler ; le remplacement peut être annulé par **Undo**.
+Conventions :
 
-## Dupliquer un mouillage ou réutiliser une portion de ligne
+- profondeur positive vers le bas ;
+- vitesse en `m/s`.
 
-**Duplicate mooring** crée une copie complète dans un nouvel onglet non enregistré, avec courant, contraintes, cordages verrouillés, rôle ajustable et instruments clampés. Les résultats de simulation ne sont pas copiés.
-
-Parcours conseillé pour une campagne :
-
-1. Concevoir et enregistrer le mouillage de référence.
-2. Le dupliquer depuis **File** ou le menu contextuel de son onglet.
-3. Adapter la bathymétrie, vérifier les positions imposées et corriger les longueurs nécessaires.
-4. Enregistrer le nouveau mouillage dans son propre fichier, puis simuler ses courants.
-
-Pour transférer seulement une portion du mouillage, donner le focus au concepteur :
-
-| Geste ou raccourci | Action |
-| --- | --- |
-| **Ctrl+clic** sur un nom, une profondeur ou un segment | Ajouter ou retirer un segment de la sélection. |
-| **Shift+clic** | Sélectionner une plage consécutive. |
-| **Ctrl+A** | Sélectionner tout le mouillage, instruments clampés inclus. |
-| **Ctrl+C / Ctrl+X / Ctrl+V** | Copier / couper / coller le groupe sélectionné. |
-| **Échap** | Annuler la sélection multiple et retrouver le segment actif avant sa constitution. |
-
-L'éditeur décrit le dernier segment sélectionné, mais la copie porte sur **tout le groupe surligné**. Dans un champ de saisie, les raccourcis conservent leur fonction d'édition du texte.
-
-Le collage suit **Insert: Before / After**, ou insère dans la ligne vide. Un support et ses instruments clampés sont transférés ensemble ; sélectionner un instrument clampé inclut son support et les autres instruments qui y sont attachés. Longueurs, verrouillages, contraintes et ratios sont conservés. Les positions sont converties entre références surface/fond ou entre bathymétries différentes pour conserver leur immersion physique : les vérifier pour le nouveau mouillage.
-
-Le collage refuse un deuxième cordage `ajustable` ou plusieurs `auto` dans un même intervalle. Couper et coller peuvent être annulés séparément dans les projets source et destination.
-
-Dans **Design**, **Edit > Unlock instruments** libère toutes les profondeurs imposées des instruments, y compris ceux clampés, en conservant leurs attaches et ratios. **Edit > Unlock rope lengths** retire les verrous de longueur sans modifier les longueurs fixes ni les modes. Chaque action s’annule en une fois avec **Undo** ; les résultats deviennent périmés et doivent être recalculés. Les actions sont désactivées dans les plans simulés et lorsqu’aucun verrou concerné n’existe.
-
-Lors de la copie ou de la coupe d’un composant **Anchors**, sa profondeur de déploiement source et ses métadonnées de contrôle de position sont omises ; la masse du lest et les caractéristiques de l’équipement sont conservées. Définir ou vérifier la position du lest dans le mouillage destinataire au lieu d’hériter de la contrainte de fond du mouillage source.
+Un aperçu graphique permet de valider le profil avant confirmation.
 
 ## Comparer sans courant et avec plusieurs courants
 
@@ -200,25 +103,157 @@ Lorsque les résultats sont périmés, cliquer sur **Run simulation** sous l'ave
 
 La traction de mise à l’eau et **Max structural anchor wet** tiennent compte de la flottabilité qui s’ajoute à la traînée pendant la descente, tandis que le poids immergé dirigé vers le bas réduit la traction. **Launch Tension (%)** est un pourcentage de la résistance à la rupture au déploiement, y compris dans **No current** ; il se distingue de la sollicitation statique et de l’allongement des câbles. Relancer les anciennes simulations avant comparaison. Les valeurs peuvent différer de la V1, dont les hypothèses de lancement et la préparation de la traînée des câbles diffèrent. La limite structurelle du lest reste une estimation du modèle en descente stationnaire, pas une recommandation opérationnelle de masse de lest ; vérifier aussi les maxima transitoires de lancement calculés par rapport aux charges de rupture des composants.
 
-## Affichage, rapports et préparation
+## Réglages du solveur et lecture des résultats
 
-Passer entre Design, No current, Current et Preparation rétablit le segment courant dans le dessin et la ligne correspondante du tableau, y compris pour les instruments clampés et les résultats détachés. Revenir à Design fait défiler la vue jusqu’au segment sélectionné sans supprimer une sélection multiple.
+**Simulation max rope piece (m)** règle la discrétisation des câbles, avec 50 m par défaut. Les réglages enregistrés sont conservés. Comparer 50, 25 puis 10 m jusqu’à stabilisation des profondeurs et tensions utiles ; réduire le pas augmente le temps de calcul. **Summary** affiche la valeur utilisée et **Static convergence** indique la convergence. Vérifier également **Launch end**, qui décrit la fin réelle du calcul de mise à l’eau.
 
-Le dernier zoom choisi avec le curseur ou le champ numérique est partagé entre les vues Design, No current, Current et Preparation du mouillage en cours. Les plans recalculés et les résultats détachés conservent ce zoom ; les autres mouillages ouverts gardent leur propre zoom.
+Le lest **Selected anchor dry** est la masse sèche choisie ; **Selected anchor wet** est sa masse immergée. Les minima statique et de déploiement, la recommandation et la limite structurelle sont des résultats différents. La recommandation ne remplace pas une étude de tenue du fond. La règle pratique présentée avec le lest consiste généralement à doubler la masse sèche recommandée, jusqu’à environ 1,5 t de lest choisi après doublement ; au-delà, adapter le lest aux équipements et vérifier les charges de rupture. Cette marge supplémentaire n’est pas appliquée automatiquement au calcul.
 
-- **Display columns** : choisir **1 column** ou **2 columns** dans Design ; le choix est conservé au redémarrage.
+Les longueurs et distances affichent une décimale, sans arrondir les données du calcul. Le cumul de longueurs nominales affichées peut différer d’une position simulée : celle-ci utilise les valeurs exactes, l’allongement et l’inclinaison. Les instruments clampés ne sont pas des longueurs ajoutées à la ligne principale.
 
-Le dernier choix Display est partagé entre les vues Design, No current, Current et Preparation du mouillage en cours, y compris les résultats détachés, et reste conservé après recalcul. Les autres mouillages ouverts gardent leur propre mode d’affichage.
+### Colonnes du tableau Segments
 
-- Menu contextuel : remplacer tout composant, y compris un instrument clampé, par un composant de la même famille de la librairie ; les positions, contraintes et fixations compatibles sont conservées.
-- Valider les champs texte avec **Entrée** ; **Apply changes** est actif quand des modifications restent à valider. Les infobulles expliquent les unités et les références ; le curseur d'attente accompagne les traitements.
-- **Report > Generate report** ouvre l'aperçu intégré, avec **Save PDF…** et **Print…**. Le rapport liste les profils de courant ouverts sous forme de tableaux profondeur/vitesse.
-- **File > Print > Deployment Sheet…** prépare une fiche A3 avant simulation, avec noms d'instruments et champs S/N définis par la librairie.
-- L'import/export V1 dispose de contrôles de compatibilité ; vérifier les noms dans la librairie V1 pour éviter des composants omis lors de l'import dans V1.
+| Colonne | Signification |
+| --- | --- |
+| Component | Composant du projet ; les instruments clampés sont regroupés sous leur support dans l’ordre de leurs attaches. |
+| Static length (m) | Longueur nominale, avant allongement élastique ; les tronçons d’un câble sont regroupés. |
+| Design depth (m) | Position nominale du début du segment ou de l’attache, dans la référence sélectionnée. |
+| Simulated depth (m) | Position simulée du même point après allongement et inclinaison. |
+| Δz (m) | Immersion simulée moins nominale au début ou à l’attache ; positif vers le bas, même en référence fond. |
+| Tension (Kp) | Tension statique, maximale sur les tronçons regroupés ; 1 Kp = 9,81 N. |
+| Angle (deg) | Inclinaison signée depuis la verticale, pondérée par longueur pour les câbles ; sans objet pour l’ancre posée. |
+| Dx (m) | Distance horizontale non négative depuis le fond du mouillage, à l’extrémité basse ; non affichée ici pour les clamps. |
+| Vertical distance from top (m) | Distance verticale cumulée depuis le sommet du mouillage jusqu’à l’extrémité basse du segment ; pour un clamp, valeur du tronçon de support associé. |
+| Backup buoy (kg) | Flottabilité nette de ce composant jusqu’au dernier largueur, clamps inclus. |
+| Weight (kg) | Masse immergée signée, positive vers le bas ; le total du support inclut ses clamps. |
+| Launch tension (%) | Tension de mise à l’eau rapportée à la charge de rupture. |
+| Length stretched (m) | Longueur sous tension, accompagnée de l’allongement en pourcentage. |
 
-Voir [Utilisation](UseApplication-fr) pour les réglages détaillés et [Historique des révisions](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) pour l'historique.
+Un tiret indique une valeur indisponible ou sans objet. Le marquage d’un câble se mesure localement depuis ce câble ; il ne faut pas le confondre avec **Vertical distance from top**. La variation **Δz** est encore une autre grandeur.
 
-## cache et reprise de session
+## Ajuster les longueurs
+
+Après validation de la conception et de sa simulation statique, choisir **Simulate > Adjust rope lengths…**. Sélectionner **No current** par défaut ou un profil de courant. Les immersions scientifiques des instruments restent verrouillées. Les instruments clampés glissent sur leur câble support d'origine pour retrouver leur immersion ; ni leur ancien ratio ni leur distance depuis l'extrémité haute ne sont conservés.
+
+Après **Apply**, tous les flotteurs et instruments dont la profondeur est verrouillée (dont le flotteur de tête et les instruments clampés) deviennent des objectifs **Scientific target** bleus. Les cibles scientifiques existantes restent des cibles. Les instruments libres restent libres ; une tête libre utilisée uniquement comme référence de calcul n’est pas convertie. L’ancre conserve sa profondeur imposée. Les verrous de longueur des câbles sont distincts et ne créent pas de cible scientifique.
+
+![Ajustement des longueurs et conversion des verrous](images/adjust-target-conversion-rc17.png)
+
+1. Vérifier les câbles verrouillés puis choisir **Calculate / Recalculate**. L'assistant utilise le premier câble éligible déverrouillé depuis le haut de chaque intervalle entre les objectifs de la ligne principale ; les câbles ajustables sont exclus. Les longueurs automatiques restantes sont résolues avant les essais.
+2. Les lignes rouges indiquent les immersions non atteintes. Préparer le déverrouillage d'un câble puis recalculer. Verrouiller un autre câble permet de sélectionner le suivant. Les instruments ne sont jamais déverrouillés. Un clamp reste sur son support d'origine et les longueurs doivent rester positives.
+3. Vérifier les longueurs proposées et les écarts d'immersion. **Apply** exige que chaque objectif soit atteint dans la tolérance choisie après arrondi des longueurs au pas choisi. Chaque essai recalcule l'équilibre statique complet, dans une limite de 50 itérations ; changer une longueur peut modifier plusieurs immersions.
+
+Les essais et verrouillages préparés ne modifient pas le projet. **Cancel**, y compris pendant le calcul, ne change rien. Apply adopte la préparation validée comme base de travail modifiable, comme décrit ci-dessous.
+
+Apply adopte dans Design les longueurs de câbles, les positions de clamps et les verrouillages de câbles validés comme nouvelle base de travail modifiable, en conservant les objectifs scientifiques et les contraintes de profondeur des instruments. L’onglet Preparation en lecture seule conserve les longueurs préparées et les immersions calculées sous tension dans son scénario enregistré. Double-cliquer sur cet onglet pour le renommer. Les tableaux conservent les objectifs scientifiques, les immersions atteintes et les écarts du scénario enregistré. SQLite et JSON conservent la conception de travail et la référence de préparation. Annuler/Rétablir restaure en une seule étape la géométrie complète, la préparation et son nom. Modifier Design conserve la préparation mais la marque comme à recalculer. Rouvrir Adjust rope lengths pour la remplacer par une nouvelle préparation validée.
+
+Modifier une immersion scientifique conserve cet objectif et affiche sa nouvelle valeur avec un cadenas bleu dans le concepteur. Valider la saisie avec Entrée, puis choisir Adjust rope lengths pour examiner une nouvelle préparation. Les positions calculées restent distinctes des objectifs ; les longueurs des câbles et les positions des clamps restent inchangées jusqu’à validation d’une proposition.
+
+Tous les instruments figurent dans le tableau des immersions, y compris ceux sans profondeur imposée ; Target et Residual restent vides pour ces instruments libres. La référence de tête est également conservée. Le dessin et Achieved utilisent le même équilibre recalculé dans le scénario enregistré, avec allongement. Sélectionner un câble ou un instrument dans un tableau donne le focus à son dessin ; le sélectionner dans le dessin sélectionne et fait défiler sa ligne du tableau. La barre de statut suit ce segment, y compris lorsque les résultats sont détachés.
+
+### Lire les comparaisons de préparation
+
+**Target** est l'immersion demandée. **Before correction** est la simulation réelle de la conception actuelle ; **After correction** est celle de la proposition. Les deux utilisent le même scénario. Target et After doivent coïncider dans la tolérance choisie. L'immersion initiale de conception de la tête reste une référence même si sa profondeur n'est pas verrouillée : déplacer les clamps seuls ne doit pas masquer l'allongement de toute la ligne. Cette référence reste conservée lors des préparations suivantes, sans verrouiller la tête ni déverrouiller les instruments.
+
+**Design length** et **Prepared length** indiquent les longueurs des câbles avant et après correction ; **Change** et le total en dessous indiquent la longueur à retirer ou ajouter. Changer les verrouillages ou le scénario efface la proposition précédente. La fenêtre de progression compacte est affichée à 0 % avant le calcul ; la majeure partie de sa plage est réservée à la validation par simulation complète, et elle n'atteint 100 % qu'à la fin.
+
+Si **Apply** est indisponible, lire le motif sous les tableaux : composant hors de la colonne d'eau, écart d'immersion ou défaut de convergence. En référence surface, la profondeur imposée du lest définit le fond pour la validation de préparation, comme pour la conception ; une bathymétrie enregistrée différente ne doit pas provoquer un faux refus.
+
+**Project current** désigne les conditions environnementales enregistrées dans le projet. **Current N** reprend le profil de cette simulation ouverte. Les profils identiques sont regroupés avec leurs deux origines ; **No current** reste le choix par défaut.
+
+Laisser **Use current Design lengths for 'Initial reference'** décoché pour conserver les longueurs initiales dans les tableaux comparatifs. Cette case est inactive avant la première préparation. Pour une campagne suivante, la cocher fait remplacer cette référence de longueur par les longueurs de conception actuelles lors d'Apply. Les immersions scientifiques et la référence de tête ne changent pas.
+
+![Progression globale de préparation](images/rope-preparation-progress-unreleased.png)
+
+La fenêtre de calcul apparaît à zéro avant le traitement.
+
+![Preparation progress at zero](images/rope-preparation-progress-zero-unreleased.png)
+
+**Length step (m)** fixe le pas d’arrondi des câbles et **Immersion tolerance (m)** fixe l’écart absolu maximal sur les immersions après arrondi. Les deux valent **0,1 m (10 cm)** par défaut. Calculate mémorise ces choix entre projets et redémarrages ; modifier un champ efface la proposition précédente et exige un recalcul. La case de renouvellement de référence de campagne reste un choix explicite non mémorisé. Les mentions PDF reprennent les valeurs réellement utilisées.
+
+Après une préparation valide, la **Deployment Sheet** affiche les immersions atteintes du scénario de préparation enregistré avec les longueurs corrigées, au lieu des profondeurs nominales avant allongement. Cet affichage est indépendant de l’onglet de simulation actif. Choisir Design pour une fiche nominale. Une Preparation à recalculer ne peut pas être sélectionnée pour l’export.
+
+![Deployment Sheet avec immersions préparées](images/report-library-sheet.png)
+
+Valider une préparation recalcule **No current** et tous les scénarios **Current** ouverts avec les longueurs de câbles et les positions de clamps préparées. Chaque onglet Current conserve son propre profil de courant. Les tableaux, graphiques et plans simulés utilisent cette même géométrie enregistrée ; **Source** l’identifie au-dessus des résultats. Design adopte ces longueurs préparées et positions de clamps comme nouvelle base de travail modifiable. Les objectifs scientifiques et les comparaisons aux longueurs initiales sont conservés. Les longueurs adoptées sont hors allongement ; l’allongement élastique est calculé uniquement en simulation. Les simulations suivantes utilisent la Preparation valide ; en son absence, elles utilisent Design. Design depth et Δz se rapportent à la géométrie nominale de la source affichée. L’inclinaison sous courant peut éloigner les instruments de leurs objectifs scientifiques. En cas d’échec du recalcul, les résultats périmés sont effacés et la préparation enregistrée est conservée.
+
+### Diagnostics
+
+Une cible de la ligne principale hors tolérance sans câble disponible avant la référence suivante produit un diagnostic **Locked interval**. Il nomme les deux bornes et sélectionne le premier câble éligible verrouillé dans la table et Design. Décocher son verrou proposé **Locked** si ce câble peut être ajusté, puis recalculer. Modifier un câble au-dessus de cette cible ne fournit pas de réglage indépendant en dessous ; l’allongement peut exiger des corrections dans les deux intervalles, même sans courant. Les verrous restent sous le contrôle de l’utilisateur. Si l’intervalle ne contient que des câbles réservés à l’ajustement de bathymétrie, **Adjustment role** explique le verrou grisé et demande de revoir le rôle dans Design ou de rendre un autre câble éligible disponible, sans proposer un déverrouillage impossible.
+
+Dans **Adjust rope lengths**, un câble sélectionné arrivé à la borne numérique minimale sans respecter les cibles est signalé par **Minimum reached**, révélé par défilement et sélectionné dans Design. Le diagnostic nomme le câble bloquant et le suivant qui serait sélectionné en cochant **Locked** pour celui-ci. Modifier les verrous proposés et recalculer ; le projet ne change qu’après **Apply**. Une borne numérique n’est pas une longueur de chaîne ou d’élingue validée. Les écarts individuels restent dans la table et le message les résume.
+
+Après arrondi au pas demandé, la recherche essaie des combinaisons voisines si une cible sort de la tolérance ; chaque essai recalcule l’équilibre complet. Les verrous, supports d’origine et tolérance demandée sont conservés. Une absence de solution admissible ne doit pas être contournée en augmentant la tolérance.
+
+## Étalonnage du compteur
+
+Ouvrir **Configuration > Rope counter calibration…**, ou **Edit measurement profiles…** dans la configuration globale. Cet étalonnage concerne les mesures atelier et le marquage PDF ; il ne change ni les longueurs physiques, ni le calcul d’allongement, ni les cibles scientifiques.
+
+- Pour une correction commune, saisir **Default (unassigned)** : sa valeur est appliquée à tous les profils.
+- Pour des corrections par câble, modifier un profil particulier : Default revient à 0 % et les autres corrections doivent toutes être renseignées explicitement, y compris 0 %, avant **OK**. **Entrée** valide un champ sans fermer la boîte.
+- **Add profile** ajoute un profil de mesure. Le nommer puis l’associer aux références exactes de câbles dans **Cable assignments** ; aucun matériau n’est déduit du nom et la librairie Excel reste inchangée.
+- **Load saved calibration** remplace le brouillon par l’étalonnage réutilisable enregistré. **OK** enregistre la copie du projet et les modèles pour les nouveaux projets ; les autres projets gardent leur propre copie. **Cancel** abandonne le brouillon.
+
+$`L_{\mathrm{compteur}}=L_{\mathrm{Design}}\,k`$, où $`k`$ est le ratio d’étalonnage du compteur. Par exemple, −2,5 % correspond à 0,9750 : un câble de 100 m donne une lecture de 97,5 m. Les distances de marquage depuis le haut et le bas utilisent le même ratio ; la marge de queue reste distincte.
+
+![Profils de mesure du compteur](images/rope-counter-profiles.png)
+
+![Association explicite des câbles aux profils](images/rope-counter-assignments.png)
+
+Voir aussi [Modélisation : étalonnage du compteur](Modelisation-fr#étalonnage-du-compteur-par-type-de-câble).
+
+## Rapports et fiche de déploiement
+
+**Report > Generate report** et **Deployment Sheet**, également disponibles dans **File > Print**, ouvrent un aperçu avec **Save PDF…** et **Print…**. Choisir au moins un chapitre pour le rapport ; les choix acceptés sont mémorisés entre projets et redémarrages. Cancel ne modifie pas les préférences. La table des matières à gauche sert à naviguer et ne s’imprime pas ; le PDF conserve les signets.
+
+La première page des deux documents contient neuf champs PDF de terrain : latitude et longitude des positions cible, finale et triangulée, date, heure et opérateur. Les remplir dans un lecteur PDF compatible après enregistrement ; l’aperçu ne les édite pas. Les cases S/N de la fiche A3 viennent uniquement des étiquettes `serial_number_labels` de la librairie : `RBR|Microcat` crée deux cases ; un champ vide n’en crée aucune.
+
+La liste **Diagram source** détermine la géométrie ; il n’y a pas de case d’allongement indépendante.
+
+| Source | Figure et calcul |
+| --- | --- |
+| **Design** | Figure nominale sans allongement ; fiche A3 disponible sans simulation. Les chapitres de résultats du rapport utilisent le courant du projet sans allongement et peuvent différer du dessin par inclinaison. |
+| **Preparation** | Longueurs préparées au repos et attaches enregistrées ; équilibre recalculé dans le scénario sauvegardé avec allongement. Les immersions sont celles de ce scénario, indépendamment de l’onglet de simulation actif. |
+
+Une Preparation valide est proposée par défaut, avec son scénario indiqué dans la liste. Choisir Design explicitement pour la conception courante. Une préparation périmée reste consultable, mais l’export exige son recalcul. L’export ne modifie ni Design ni la préparation enregistrée. La couverture du rapport et le pied de page A3 précisent la source, la géométrie et le scénario.
+
+Les deux documents utilisent les images de la librairie chargée, même si la préparation conserve un ancien chemin de librairie. La géométrie et le scénario enregistrés ne changent pas.
+
+![la source du rapport détermine la géométrie ; aucune case séparée ne choisit l’allongement.](images/report-source-and-chapters.png)
+
+### Figures, profils et pagination du rapport
+
+**Mooring Figure** suit la source choisie : géométrie nominale de Design ou immersions simulées du scénario enregistré de Preparation. Les profondeurs désignent les extrémités hautes de la ligne principale et les points d’attache des instruments clampés. Les proportions des composants et les longueurs préparées restent conservées. **Charts** comprend **Mooring Profile** pour chaque scénario ouvert distinct et **Current Profile** pour chaque courant non nul. Les légendes No current et Current profile N identifient les scénarios ; les profils identiques ne sont pas répétés. Backup Profile, Launch Tension et Launch Speed correspondent à la simulation principale du rapport.
+
+La mention de validation de préparation reste uniquement sur la page 1 du rapport et de la **Deployment Sheet**. Les pages suivantes de la fiche récupèrent l’espace de l’en-tête de terrain et de cette mention, sans changer l’échelle des composants ni couper les groupes support/instruments. Dans **Summary**, un saut de page sépare la préparation des câbles de **Deployment** ; **Deployment** et **Recovery** restent sur la même page lorsque les informations de récupération sont disponibles.
+
+![Figure du rapport avec immersions simulées](images/report-prepared-immersions-unreleased.png)
+
+![Profils du mouillage et du courant](images/report-current-charts-unreleased.png)
+
+![Page de suite de la Deployment Sheet](images/deployment-continuation-unreleased.png)
+
+## Colonnes du tableau Segments dans le PDF
+
+| Colonne | Signification |
+| --- | --- |
+| Component | Nom du composant ; les lignes décalées identifient les instruments clampés et leur support. |
+| Static Length (m) | Longueur nominale avant allongement élastique ; les morceaux d’un câble scindé sont additionnés. |
+| Depth (m) | Profondeur simulée sous la surface au début du segment ou à la fixation clampée. |
+| Tension (Kp) | Tension statique sous le courant choisi ; maximum des morceaux scindés (1 Kp = 9,81 N). |
+| Angle (deg) | Inclinaison signée par rapport à la verticale, pondérée par la longueur des morceaux ; sans objet pour l’ancre au fond. |
+| Dx (m) | Distance horizontale depuis le bas du mouillage à l’extrémité inférieure du segment ; pour un clamp, valeur du morceau support. |
+| Δz (m) | Immersion simulée moins immersion nominale au début du segment ou à la fixation ; positif vers le bas, négatif vers le haut. |
+| Backup buoy (kg) | Flottabilité nette de ce composant entier au dernier largueur, clamps inclus ; voir Rupture recovery pour les ruptures. |
+| Weight (kg) | Masse immergée signée : positive vers le bas, négative flottante ; le total du support inclut les clamps ; une masse manquante empêche le total. |
+| Launch Tension (%) | Tension au lancement en pourcentage de la résistance à la rupture du composant. |
+| Length Stretched (m) | Longueur sous tension suivie de l’allongement élastique en pourcentage de la longueur nominale. |
+
+Un tiret indique une valeur indisponible ou sans objet.
+
+![Segments et légende](images/report-segment-legend-rc17.png)
+
+## Cache et reprise de session
 
 **Configuration > Clean cache…** affiche le nombre et la taille des fichiers temporaires inutilisés et demande confirmation. Les mouillages ouverts, leur historique Annuler/Rétablir, les fichiers enregistrés, la configuration, les journaux et les copies référencées pour la reprise de session sont conservés. Les anciennes copies de récupération non référencées peuvent contenir du travail non enregistré et seront supprimées définitivement si vous confirmez. Fermer les autres instances, y compris les anciennes versions. Un fichier verrouillé ou inaccessible est signalé.
 
@@ -229,55 +264,3 @@ Les nouvelles configurations laissent l’auteur du projet vide ; le renseigner 
 ![Nettoyage du cache](images/cache-cleanup-unreleased.png)
 
 À la fermeture, les anciens paramètres et journaux sont archivés dans Log/legacy-storage ; l’ancien dossier dupliqué est supprimé uniquement s’il est vide. Les fichiers inconnus et les bases de récupération sont conservés.
-
-la sélection est réciproque entre Segments et Design ou le plan simulé actif, sans changement d'onglet ; toute la ligne sélectionnée est en gras. Un clic droit sur un instrument ou un câble fixe éligible dans Design donne accès à Lock/Unlock avec Undo/Redo ; les longueurs verrouillées conservent un cadenas avec une couleur de texte normale.
-
-## déplacer directement un composant
-
-Dans **Design**, faire glisser un composant de la ligne principale par son image ou son nom, puis le déposer sur la ligne bleue d'insertion. Le curseur détermine la position, indépendamment de **After | Before**, qui reste utilisé pour les ajouts depuis la librairie. Maintenir le curseur près du bord supérieur ou inférieur pour faire défiler un long mouillage ; les deux colonnes acceptent les déplacements.
-
-Un câble support se déplace avec ses instruments clampés. Leurs supports et immersions demandées sont conservés ; la confirmation habituelle apparaît si la géométrie change, et son annulation restaure la conception précédente. Ce geste ne détache pas un instrument clampé et ne change pas son support. Le composant déplacé reste sélectionné. **Undo/Redo** annule ou rétablit tout le déplacement en une opération ; les résultats deviennent périmés. Les plans simulés restent en lecture seule.
-
-choisir **Depth constraint > Scientific target** adopte immédiatement la profondeur affichée. Les valeurs numériques sont enregistrées avec Entrée ou en quittant le champ ; **Adjust rope lengths** enregistre aussi une cible en cours de saisie avant d’ouvrir la préparation.
-
-Glisser les onglets Design, No current, Current et Preparation pour les réorganiser. Les résultats peuvent aussi être réorganisés dans la fenêtre détachée. Les nouveaux scénarios Current apparaissent avant Preparation. Seuls les scénarios Current supplémentaires ont un bouton de fermeture : Design et No current sont des vues de base, et Preparation reste liée à la préparation enregistrée. L’ordre choisi est conservé lors du réancrage des résultats et de l’actualisation de Preparation ; il n’est pas enregistré pour la réouverture du projet.
-
-## Affichage des distances et verrou courant
-
-Les longueurs, profondeurs et distances de fixation du mouillage sont affichées avec **une décimale** dans l’éditeur, les messages, les résultats et les tables de préparation. Les calculs et les valeurs enregistrées conservent toute leur précision. Choisir **Impose this depth** sur une position calculée inchangée verrouille sa valeur exacte : cela ne déplace ni l’instrument ni les clamps en aval. Une valeur explicitement modifiée reste un véritable changement de géométrie et peut demander confirmation des déplacements d’attaches.
-
-![Design sans déplacement des clamps](images/current-depth-lock-rc17.png)
-
-La profondeur de l’ADCP est verrouillée sans déplacer les clamps à 600/900 m ; la position exacte de 774,842 m est affichée à 774,8 m. Les longueurs et profondeurs des résultats utilisent une décimale.
-
-![Segments](images/results-one-decimal-rc17.png)
-
-## Actions contextuelles sur une sélection
-
-Sélectionner plusieurs segments avec **Ctrl**, puis faire un clic droit sur l’un d’eux. Les actions contextuelles **Flip vertically**, **Visual scale...** et **Replace component type...** utilisent le groupe. Flip inverse chaque composant sélectionné réversible ; les autres composants sélectionnés sont ignorés. Visual scale applique une même valeur uniquement aux segments sélectionnés, même pour une sélection simple. Le remplacement exige une seule catégorie. Choisir un remplaçant dans cette catégorie ; le groupe entier est validé avant application. Les longueurs des câbles, verrous, cibles scientifiques et attaches clampées compatibles sont conservés. Annuler/Échap ne change rien ; chaque action groupée a une seule étape Undo/Redo. **Insert selected component** est regroupé avec **Delete segment**.
-
-![Menu contextuel de composants réversibles sélectionnés](images/mixed-selection-menu-rc17.png)
-
-![Replace component](images/group-replacement-rc17.png)
-
-La sélection mixte conserve Copy/Cut/Paste et Delete disponibles ; les actions propres à une catégorie et celles exigeant un seul segment sont désactivées. La bannière de remplacement montre deux ADCP sélectionnés et uniquement Instruments dans la librairie.
-
-Lock/Unlock s’applique à tous les câbles ou instruments sélectionnés. Si leurs états de verrouillage diffèrent, choisir Lock ou Unlock pour toute la sélection ; Annuler ne change rien. Les longueurs des câbles et les cibles scientifiques existantes conservent toute leur précision. Chaque modification groupée des contraintes a une seule étape Undo/Redo. Pour des catégories différentes, Flip, Visual scale et Replace component sont désactivés ; Lock/Unlock exige également une seule catégorie. Copy/Cut/Paste gardent leurs conditions habituelles de disponibilité. Insert est désactivé en sélection multiple. Move up/down, Clamp et Unclamp sont également désactivés en sélection multiple. Delete supprime le groupe sélectionné avec une seule étape Undo/Redo ; supprimer des composants attachés non sélectionnés demande confirmation. Supprimer uniquement les instruments clampés sélectionnés conserve leurs supports non sélectionnés.
-
-![Lock / Unlock](images/group-lock-menu-rc17.png)
-
-Des câbles aux états de verrouillage différents proposent un choix explicite Lock/Unlock pour la sélection.
-
-Assets RC17 reconstruits : Préparation retrouve les images dans la librairie chargée, même si son instantané conserve un ancien chemin. Dans Segments, la table des cibles de préparation et le PDF, les instruments clampés sont regroupés sous leur support, du haut vers le bas ; leurs numéros d’origine sont conservés. Unclamp supprime l’instrument clampé comme Delete, en conservant son support ; Undo restaure l’instrument et son attache.
-
-![Préparation avec images des composants](images/preparation-images-post-rc17.png)
-
-![Lignes clampées dans l’ordre physique](images/clamp-order-post-rc17.png)
-
-Assets RC17 reconstruits, capturées depuis les vrais widgets hors écran avec une copie temporaire de la fixture C1 et une librairie isolée. Deux Microcat supplémentaires ont été insérés dans l’ordre inverse de leurs positions : la table affiche #42, #4 puis #41 du haut vers le bas en conservant leurs numéros. Les instruments libres restent sans cible scientifique. L’instantané contient volontairement un chemin de librairie obsolète ; les images proviennent de la librairie chargée. Son état demandant un recalcul reste visible.
-
-Assets RC17 reconstruits : Sélectionner un instrument clampé dans Design ou depuis un tableau Segments encadre toute sa ligne avec le même cadre bleu qu’un segment classique et fait défiler le plan vers sa position. Sélectionner le câble porteur met en évidence le support entier.
-
-![Clamp focus](images/clamp-focus-post-rc17.png)
-
-Exemple synthétique hors écran : le capteur clampé inférieur a un cadre bleu sur toute sa ligne ; le câble porteur reste sans cadre de sélection.

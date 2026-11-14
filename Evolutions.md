@@ -1,7 +1,5 @@
 # V1 to V2 evolution
 
-> the default tail margin becomes 1 m for new configurations. Saved tail lengths, including former 2.6 m settings, are preserved.
-
 
 This page describes how **Mooring Design Simulator v2** extends the legacy V1 application: architecture, simulation model, reporting, and operational outputs. It is written for contributors and advanced users who need to understand what changed in the physics pipeline and in the user-facing results.
 
@@ -24,7 +22,7 @@ V2 is organised around four layers:
 
 ```text
 main.py
-  → mooring_simulator.main()
+  → mooring.app.mooring_design_simulator.main()
       → MainAppWindow
            → WorkspaceWidget
            → ProjectRepository
@@ -35,7 +33,7 @@ main.py
                 → SimulationResultsWidget / report_service
 ```
 
-Main entry points: `main.py`, `mooring_simulator.py`, `main_app_window.py`, `simulation_service.run_project_simulation()`.
+Main entry points: `main.py`, `mooring/app/mooring_design_simulator.py`, `main_app_window.py`, `simulation_service.run_project_simulation()`.
 
 ## Simulation model
 
@@ -205,11 +203,7 @@ V2 therefore retains the principle of a load carried by its support, while addin
 
 ## Reporting
 
-The Segments tab and the PDF segment table expose the same eleven columns as V1:
-
-Component, Static Length, Depth, Tension, Angle, Dx, Dz, Buoy, Weight, Launch Tension %, Length Stretched.
-
-the PDF replaces cumulative Dz with signed immersion change **Δz**, consistent with the results screen, and explains each column on a separate line. See [report columns](UseApplication#pdf-segment-columns).
+The PDF retains the main quantities from the V1 report, but **Δz** is signed immersion change rather than the former cumulative Dz. The screen table also distinguishes Design depth and Simulated depth and keeps Vertical distance from top as a separate quantity. See [report columns](Interface#pdf-segment-columns) and [screen columns](Interface#segments-table-columns).
 
 Reports also include inventory, primary charts (mooring profile, backup, launch tension, launch speed), deployment/recovery summary rows, and rope marking tables.
 

@@ -11,11 +11,19 @@ Download the latest available version from GitHub or the OneDrive mirror:
 
 Download the archive for the target operating system, extract it into a working folder, then run the supplied executable.
 
+| System | Distributed archive |
+| --- | --- |
+| Windows amd64 | `mooringDesignSimulator-windows-amd64.zip` |
+| Linux amd64 | `mooringDesignSimulator-linux-amd64.tar.gz` |
+| Linux arm64 | `mooringDesignSimulator-linux-arm64.tar.gz` |
+
+Current downloads do not include a macOS binary. Match the machine architecture as well as the operating system.
+
 Keep the executable together with the `library/` and `examples/` folders.
 
 For an existing Windows installation, the release also provides **mooringDesignSimulator.exe** separately: close the application, verify its SHA-256, then replace the executable in the installed folder. Keep the existing library and resources; extracting the ZIP is unnecessary for this update. Use the complete archive for a first installation.
 
-**Examples** : open `examples/demo/FC1.mooring.sqlite3` or import the V1 scripts `examples/demo/Luckyscale.py` / `examples/demo/Microrio.py` (see [How to use the application](UseApplication)).
+**Examples** : open `examples/demo/FC1.mooring.sqlite3` or import the V1 text projects `examples/demo/Luckyscale.py` / `examples/demo/Microrio.py` (see [How to use the application](UseApplication)).
 
 ## Installation and first use
 

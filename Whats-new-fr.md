@@ -1,0 +1,33 @@
+# Nouveautés
+
+[English](Whats-new) · [Accueil](Home-fr) · [Utilisation](UseApplication-fr) · [Fonctions avancées](Interface-fr)
+
+## Version couverte : 2.1.0-RC17
+
+Cette synthèse présente les fonctions distribuées et leurs guides pratiques. L’[historique complet](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) reste dans le changelog.
+
+### Construire et modifier plus rapidement
+
+- Les raccourcis F1, F2 et F4 à F8 donnent accès à l’aide, la sauvegarde, les terminaux, la simulation, l’ajustement et les documents. **Help > Keyboard shortcuts…** les récapitule. Voir [les commandes](UseApplication-fr#raccourcis-principaux).
+- **F4** complète les extrémités des câbles sélectionnés, mémorise le terminal et le choix aux jonctions pour la session, sans doublonner les connexions. Voir [l’ajout de terminaux](UseApplication-fr#compléter-les-extrémités-des-câbles).
+- Le menu contextuel propose Move up/down et des actions groupées : retournement, échelle visuelle, remplacement et verrouillage. Les sélections mixtes gardent les actions de copie et suppression adaptées. Voir [sélection et actions groupées](UseApplication-fr#sélection-et-actions-groupées).
+
+### Clarifier les contraintes et préparer les câbles
+
+- **Depth constraint** distingue Free, Impose this depth et Scientific target ; les changements de mode s’appliquent directement. Les longueurs et profondeurs s’affichent avec une décimale, sans réduire la précision des calculs. Voir [contraintes](UseApplication-fr#3-définir-longueurs-et-contraintes).
+- Les corrections nominales individuelles ou globales respectent les verrous et la direction de compensation, avec aperçu groupé et Undo/Redo. Voir [corrections](Interface-fr#contraintes-et-corrections).
+- La préparation recherche des longueurs voisines après arrondi, valide l’équilibre complet et explique la conversion des profondeurs verrouillées en cibles scientifiques bleues. Voir [ajustement](Interface-fr#ajuster-les-longueurs).
+
+### Mieux repérer les instruments et lire les documents
+
+- **(clamped)** identifie les instruments attachés. Leurs profondeurs imposées restent synchronisées avec leur support ; la sélection encadre individuellement l’instrument. Unclamp le supprime comme Delete et reste annulable. Voir [instruments clampés](UseApplication-fr#instruments-clampés).
+- Les tableaux et rapports rangent les clamps du haut vers le bas sous leur support. Les images de Preparation et des documents utilisent la librairie chargée. Voir [résultats](Interface-fr#réglages-du-solveur-et-lecture-des-résultats) et [rapports](Interface-fr#rapports-et-fiche-de-déploiement).
+- La légende du rapport explique chaque colonne séparément, notamment **Δz**, distinct de la distance verticale depuis le sommet.
+
+## Autre interface : mds-gui
+
+Une réécriture expérimentale en Rust, **mds-gui**, est proposée pour Windows et Linux. Elle vise à accélérer les calculs et simplifier l’installation. Son interface reprend celle de Python V2, mais sa validation est en cours et des fonctionnalités peuvent différer. Le binaire peut être placé dans le même dossier pour utiliser les mêmes fichiers de librairie et d’exemples. Ce wiki décrit l’application Python.
+
+## Prochaines versions
+
+Les fonctions non encore distribuées seront annoncées ici avec leur statut. Les guides décrivent le comportement disponible ; consulter aussi [Unreleased dans le changelog](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md#unreleased).
