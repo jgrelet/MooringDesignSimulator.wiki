@@ -2,9 +2,19 @@
 
 [Français](Whats-new-fr) · [Home](Home) · [How to use](UseApplication) · [Advanced features](Interface)
 
-## Covered version: 2.1.0-RC17
+## Covered version: 2.1.0-RC18
 
 This summary presents distributed features and links to practical instructions. The [full history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) remains in the changelog.
+
+## 2.1.0-RC18
+
+- **Help > About** identifies the selected numerical engine and the embedded Rust build. See [solver engine](Interface#solver-engine).
+- Optional **Rust (experimental)** numerical engine in the Python interface, included in packaged binaries. Python remains the default. The choice covers simulation, reports and cable preparation. See [solver engine](Interface#solver-engine).
+- Reports explicitly identify the absence of a non-zero environmental current profile. See [reports](Interface#reports-and-deployment-sheet).
+
+[Download the test candidate](https://github.com/jgrelet/MooringDesignSimulator/releases/tag/v2.1.0-RC18). Python remains the default; select Rust explicitly in Global configuration.
+
+## Previously distributed features — 2.1.0-RC17
 
 ### Build and edit faster
 
@@ -35,6 +45,7 @@ The functional summary above and its guide links remain within the wiki and its 
 ## Next versions
 
 Features not yet distributed will be announced here with their status. Guides describe available behaviour; see also [Unreleased in the changelog](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md#unreleased).
+
 
 <!-- wiki-navigation -->
 

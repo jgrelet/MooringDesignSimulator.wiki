@@ -2,9 +2,19 @@
 
 [English](Whats-new) · [Accueil](Home-fr) · [Utilisation](UseApplication-fr) · [Fonctions avancées](Interface-fr)
 
-## Version couverte : 2.1.0-RC17
+## Version couverte : 2.1.0-RC18
 
-Cette synthèse présente les fonctions distribuées et leurs guides pratiques. L’[historique complet](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) reste dans le changelog.
+Cette synthèse présente les fonctions distribuées et renvoie vers leurs guides pratiques. L’[historique complet](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) reste dans le changelog.
+
+## 2.1.0-RC18
+
+- **Help > About** identifie le moteur numérique sélectionné et la construction Rust embarquée. Voir [moteur de calcul](Interface-fr#moteur-de-calcul).
+- Moteur numérique **Rust (experimental)** optionnel dans l’interface Python, inclus dans les binaires distribués. Python reste le choix par défaut. Le moteur choisi traite simulations, rapports et préparation des câbles. Voir [moteur de calcul](Interface-fr#moteur-de-calcul).
+- Le rapport indique explicitement l’absence de profil de courant non nul. Voir [rapports](Interface-fr#rapports-et-fiche-de-déploiement).
+
+[Télécharger la préversion de test](https://github.com/jgrelet/MooringDesignSimulator/releases/tag/v2.1.0-RC18). Python reste le choix par défaut ; sélectionner Rust explicitement dans la configuration globale.
+
+## Fonctions déjà distribuées — 2.1.0-RC17
 
 ### Construire et modifier plus rapidement
 
@@ -35,6 +45,7 @@ La synthèse fonctionnelle ci-dessus et ses liens vers les guides restent access
 ## Prochaines versions
 
 Les fonctions non encore distribuées seront annoncées ici avec leur statut. Les guides décrivent le comportement disponible ; consulter aussi [Unreleased dans le changelog](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md#unreleased).
+
 
 <!-- wiki-navigation -->
 

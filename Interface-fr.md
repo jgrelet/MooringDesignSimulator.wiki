@@ -14,6 +14,20 @@ Ce guide regroupe les réglages et les diagnostics nécessaires après la prise 
 - [Rapports et fiche de déploiement](#rapports-et-fiche-de-déploiement)
 - [Cache et reprise de session](#cache-et-reprise-de-session)
 
+## Moteur de calcul
+
+**Configuration > Set global configuration > Simulation engine** sélectionne **Python** (référence par défaut) ou **Rust (experimental)**. Les binaires distribués incluent le moteur natif ; aucune installation de Rust n’est nécessaire. L’application mémorise ce choix hors des fichiers de projet. Il concerne les simulations, les calculs des rapports et la préparation des longueurs, avec la même discrétisation et la même précision numérique. Choisir Python pour comparer les résultats ou revenir au moteur de référence. Ce moteur est distinct de l’interface Rust autonome.
+
+Une extension native absente ou incompatible produit une erreur explicite ; un échec de calcul natif ne provoque jamais de retour silencieux à Python.
+
+<p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/solver-engine.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/solver-engine.png" alt="Simulation engine" width="620"></a></p>
+<p align="center"><em>Configuration globale avec le moteur numérique Rust optionnel sélectionné.</em></p>
+
+**Help > About** indique le moteur sélectionné et l’extension Rust installée : version, compilateur de construction et plateforme cible. Ces valeurs décrivent l’extension embarquée, indépendamment d’une éventuelle installation de Rust sur la machine. Une extension indisponible est signalée explicitement.
+
+<p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/about-runtime.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/about-runtime.png" alt="Help About native solver information" width="440"></a></p>
+<p align="center"><em>Help > About avec le moteur sélectionné et les informations de construction du moteur natif.</em></p>
+
 ## Contraintes et corrections
 
 L'éditeur affiche la **Depth reference** du projet : `surface` pour une immersion positive depuis la surface, `bottom` pour une hauteur positive au-dessus du fond. Dans ce dernier cas, le champ devient **Height above seabed**. Le changement de référence convertit les positions lorsque la bathymétrie est renseignée et valide ; les longueurs des cordages sont conservées.
@@ -268,6 +282,8 @@ La mention de validation de préparation reste uniquement sur la page 1 du rappo
   <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/deployment-continuation-unreleased.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/deployment-continuation-unreleased.png" alt="Page de suite de la Deployment Sheet" width="900"></a>
 </p>
 <p align="center"><em>Page de suite de la Deployment Sheet</em></p>
+
+Le chapitre **Environmental current profiles** présente les profils non nuls utilisés par les simulations du rapport. Si aucun n’est défini, il indique explicitement **No current** au lieu de laisser le chapitre vide.
 
 ## Colonnes du tableau Segments dans le PDF
 

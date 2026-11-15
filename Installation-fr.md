@@ -27,6 +27,8 @@ Pour une installation Windows existante, la release fournit aussi **mooringDesig
 
 **Exemples** : ouvrir `examples/demo/FC1.mooring.sqlite3` ou importer les projets texte V1 `examples/demo/Luckyscale.py` / `examples/demo/Microrio.py` (voir [Utilisation](UseApplication-fr)).
 
+L’application Python inclut aussi un moteur numérique natif optionnel. Sélectionner **Rust (experimental)** dans la configuration globale pour l’utiliser ; Python reste le choix par défaut. Aucune installation séparée de Rust n’est nécessaire, avec la même librairie et les mêmes projets SQLite.
+
 ## Application Rust
 
 Pour une installation Python existante, il suffit de **copier le binaire Rust dans le même dossier**, à côté de `library/`. Il utilise la même librairie `library/Library-v2.xls`, ses images dans `library/Pictures/` et les projets SQLite `*.mooring.sqlite3` ; il n’est pas nécessaire de convertir les projets. Conserver une copie du projet pour comparer les deux applications sans écraser son travail.

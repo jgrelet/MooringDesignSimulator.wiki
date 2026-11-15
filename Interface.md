@@ -14,6 +14,20 @@ This guide groups settings and diagnostics used after the first steps. Physical 
 - [Reports and Deployment Sheet](#reports-and-deployment-sheet)
 - [Cache and recovery](#cache-and-session-recovery)
 
+## Solver engine
+
+**Configuration > Set global configuration > Simulation engine** selects **Python** (the default reference) or **Rust (experimental)**. Distributed binaries include the native engine; no Rust installation is needed. The application remembers this choice outside project files. It applies to simulations, report calculations and rope-length preparation, with unchanged discretization and numerical precision. Choose Python to compare results or return to the reference engine. This is distinct from the standalone Rust interface.
+
+An unavailable or incompatible native extension produces an explicit error; a failed native calculation never switches silently to Python.
+
+<p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/solver-engine.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/solver-engine.png" alt="Simulation engine" width="620"></a></p>
+<p align="center"><em>Global configuration with the optional Rust numerical engine selected.</em></p>
+
+**Help > About** identifies the selected engine and the installed Rust extension, including its version, build compiler and target platform. These values describe the embedded extension, independently of any Rust toolchain on the computer. Unavailable native support is stated explicitly.
+
+<p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/about-runtime.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/about-runtime.png" alt="Help About native solver information" width="440"></a></p>
+<p align="center"><em>Help > About with the selected solver and the embedded native build.</em></p>
+
 ## Constraints and corrections
 
 The editor shows the project **Depth reference**: `surface` means positive immersion below the surface; `bottom` means positive height above the seabed, with the field labelled **Height above seabed**. Switching references converts positions when valid bathymetry is available and preserves rope lengths.
@@ -269,6 +283,8 @@ The preparation validation caption appears only on page 1 of the report and the 
   <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/deployment-continuation-unreleased.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/deployment-continuation-unreleased.png" alt="Deployment Sheet continuation page" width="900"></a>
 </p>
 <p align="center"><em>Deployment Sheet continuation page</em></p>
+
+The **Environmental current profiles** chapter lists the non-zero profiles used by the reported simulations. When none is defined, it explicitly states **No current** rather than leaving the chapter empty.
 
 ## PDF segment columns
 
