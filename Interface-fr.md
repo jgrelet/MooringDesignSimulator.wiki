@@ -242,6 +242,8 @@ Voir aussi [Modélisation : étalonnage du compteur](Modelisation-fr#étalonnage
 
 ## Rapports et fiche de déploiement
 
+Dans la prochaine mise à jour, le **Summary** du PDF conserve les résultats physiques, sans les cinq lignes de diagnostics de convergence. **Launch end** donne la raison de l’arrêt et la distance atteinte / la distance cible (m).
+
 **Report > Generate report** et **Deployment Sheet**, également disponibles dans **File > Print**, ouvrent un aperçu avec **Save PDF…** et **Print…**. Choisir au moins un chapitre pour le rapport ; les choix acceptés sont mémorisés entre projets et redémarrages. Cancel ne modifie pas les préférences. La table des matières à gauche sert à naviguer et ne s’imprime pas ; le PDF conserve les signets.
 
 La première page des deux documents contient neuf champs PDF de terrain : latitude et longitude des positions cible, finale et triangulée, date, heure et opérateur. Les remplir dans un lecteur PDF compatible après enregistrement ; l’aperçu ne les édite pas. Les cases S/N de la fiche A3 viennent uniquement des étiquettes `serial_number_labels` de la librairie : `RBR|Microcat` crée deux cases ; un champ vide n’en crée aucune.

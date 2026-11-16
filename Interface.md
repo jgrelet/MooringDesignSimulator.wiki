@@ -243,6 +243,8 @@ See also [Modelisation: counter calibration](Modelisation#counter-calibration-by
 
 ## Reports and Deployment Sheet
 
+In the next update, the PDF **Summary** keeps physical results without the five numerical convergence diagnostic rows. **Launch end** gives the stopping reason and the reached / target distance (m).
+
 **Report > Generate report** and **Deployment Sheet**, also available under **File > Print**, open a preview with **Save PDF…** and **Print…**. Select at least one report chapter; accepted choices are remembered across projects and restarts. Cancel leaves preferences unchanged. The left-hand Contents sidebar navigates the document and is not printed; the PDF retains bookmarks.
 
 The first page of both documents has nine fillable field-work fields: latitude and longitude for target, final and triangulated positions, date, time and operator. Fill them in a compatible PDF reader after saving; the preview does not edit them. A3 S/N boxes come only from library `serial_number_labels`: `RBR|Microcat` creates two boxes; an empty field creates none.

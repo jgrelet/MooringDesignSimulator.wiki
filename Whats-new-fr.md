@@ -4,6 +4,9 @@
 
 ## Corrections à venir
 
+- Choisir le haut ou le bas du câble pour les distances des instruments clampés dans Design. Voir [les instruments clampés](UseApplication-fr#instruments-clampés).
+- Avertissement à l’ajout d’un lest sans masse sèche positive et résumé PDF limité aux résultats physiques.
+
 - Les résultats du rapport Design incluent l’allongement élastique des câbles, comme en simulation ; le dessin Design reste nominal. Voir les [rapports](Interface-fr#rapports-et-fiche-de-déploiement).
 
 ## Version couverte : 2.1.0-RC18

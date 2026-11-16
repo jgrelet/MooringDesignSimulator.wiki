@@ -111,6 +111,13 @@ Pour les câbles, saisir une longueur **fixed** connue. **auto** résout une lon
 
 ### Instruments clampés
 
+Dans la prochaine mise à jour, **Clamp distance**, à droite de **Display**, permet de lire la distance entre parenthèses depuis le haut (**from top**, choix initial) ou le bas (**from bottom**) du câble. Seul l’affichage change : profondeur, attache et calculs restent identiques.
+
+À l’ajout d’un lest, une masse sèche nulle ou non définie déclenche un avertissement ; le lest reste modifiable dans l’éditeur.
+
+<p align="center"><img src="images/clamp-distance-reference.png" alt="Exemple nominal : câble de 100,0 m, instrument à 25,0 m du haut ou 75,0 m du bas." width="900"></p>
+<p align="center"><em>Exemple nominal : câble de 100,0 m, instrument à 25,0 m du haut ou 75,0 m du bas.</em></p>
+
 Glisser un instrument clampable sur un support compatible, puis définir **Target depth** ou **Clamp ratio**. Ces champs sont liés ; le dernier modifié détermine la fixation. Le libellé **(clamped)** identifie l’instrument dans Design et les documents, sans changer son nom dans la librairie.
 
 Les corrections de géométrie conservent les profondeurs nominales imposées en ajustant les attaches sur leur support d’origine. Une cible encore valide dans ce support ne demande pas de ressaisie identique. Une position réellement hors support reste signalée et doit être corrigée avant simulation. Les attaches libres et les cibles scientifiques suivent leurs règles distinctes.

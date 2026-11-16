@@ -111,6 +111,13 @@ For cables, enter a known **fixed** length. **auto** resolves a provisional leng
 
 ### Clamped instruments
 
+In the next update, **Clamp distance**, to the right of **Display**, selects the cable end for the distance in parentheses: **from top** (initial choice) or **from bottom**. Only the display changes; depth, attachment and calculations stay unchanged.
+
+Inserting an anchor with an undefined or zero dry mass triggers a warning; the anchor remains editable.
+
+<p align="center"><img src="images/clamp-distance-reference.png" alt="Nominal example: 100.0 m cable, instrument 25.0 m from the top or 75.0 m from the bottom." width="900"></p>
+<p align="center"><em>Nominal example: 100.0 m cable, instrument 25.0 m from the top or 75.0 m from the bottom.</em></p>
+
 Drag a clampable instrument onto a compatible support, then enter **Target depth** or **Clamp ratio**. These fields are linked; the last edited determines the attachment. **(clamped)** identifies the instrument in Design and documents without changing its library name.
 
 Geometry corrections retain imposed nominal depths by adjusting attachments on their original support. A valid target within that support does not need identical re-entry. A position genuinely outside the support remains flagged and must be corrected before simulation. Free attachments and scientific targets follow their distinct rules.
