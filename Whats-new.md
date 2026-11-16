@@ -2,6 +2,10 @@
 
 [Français](Whats-new-fr) · [Home](Home) · [How to use](UseApplication) · [Advanced features](Interface)
 
+## Upcoming corrections
+
+- Design report results include elastic cable elongation, as in simulation; the Design diagram remains nominal. See [reports](Interface#reports-and-deployment-sheet).
+
 ## Covered version: 2.1.0-RC18
 
 This summary presents distributed features and links to practical instructions. The [full history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) remains in the changelog.

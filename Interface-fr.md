@@ -250,7 +250,7 @@ La liste **Diagram source** détermine la géométrie ; il n’y a pas de case d
 
 | Source | Figure et calcul |
 | --- | --- |
-| **Design** | Figure nominale sans allongement ; fiche A3 disponible sans simulation. Les chapitres de résultats du rapport utilisent le courant du projet sans allongement et peuvent différer du dessin par inclinaison. |
+| **Design** | Figure nominale sans allongement ; fiche A3 disponible sans simulation. Dans la prochaine mise à jour, les chapitres de résultats du rapport utilisent le courant du projet avec allongement élastique, comme en simulation et peuvent différer du dessin par inclinaison. |
 | **Preparation** | Longueurs préparées au repos et attaches enregistrées ; équilibre recalculé dans le scénario sauvegardé avec allongement. Les immersions sont celles de ce scénario, indépendamment de l’onglet de simulation actif. |
 
 Une Preparation valide est proposée par défaut, avec son scénario indiqué dans la liste. Choisir Design explicitement pour la conception courante. Une préparation périmée reste consultable, mais l’export exige son recalcul. L’export ne modifie ni Design ni la préparation enregistrée. La couverture du rapport et le pied de page A3 précisent la source, la géométrie et le scénario.

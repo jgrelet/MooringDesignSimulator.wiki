@@ -251,7 +251,7 @@ The first page of both documents has nine fillable field-work fields: latitude a
 
 | Source | Diagram and calculation |
 | --- | --- |
-| **Design** | Nominal diagram without elongation; the A3 sheet needs no simulation. Report result chapters use the project current without elongation and may differ from the diagram through inclination. |
+| **Design** | Nominal diagram without elongation; the A3 sheet needs no simulation. In the next update, report result chapters use the project current including elastic elongation, as in simulation and may differ from the diagram through inclination. |
 | **Preparation** | Prepared unstretched lengths and saved attachments; equilibrium recalculated in the saved scenario with elongation. Immersions belong to that scenario, independently of the active simulation tab. |
 
 A valid Preparation is offered by default, with its scenario identified in the list. Select Design explicitly for the current working geometry. Stale preparation remains inspectable but requires recalculation before export. Export changes neither Design nor saved preparation. The report cover and A3 footer identify source, geometry and scenario.

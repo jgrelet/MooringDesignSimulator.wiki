@@ -2,6 +2,10 @@
 
 [English](Whats-new) · [Accueil](Home-fr) · [Utilisation](UseApplication-fr) · [Fonctions avancées](Interface-fr)
 
+## Corrections à venir
+
+- Les résultats du rapport Design incluent l’allongement élastique des câbles, comme en simulation ; le dessin Design reste nominal. Voir les [rapports](Interface-fr#rapports-et-fiche-de-déploiement).
+
 ## Version couverte : 2.1.0-RC18
 
 Cette synthèse présente les fonctions distribuées et renvoie vers leurs guides pratiques. L’[historique complet](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) reste dans le changelog.
