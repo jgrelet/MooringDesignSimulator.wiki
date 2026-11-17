@@ -10,11 +10,16 @@ Mooring Design Simulator est issu du travail d’Arnaud Le Fur, alors élève in
 
 <p align="center"><em>Exemple historique de plan de mouillage PIRATA.</em></p>
 
-## Deux applications multiplateformes
+## Deux applications et un cœur de solveur partagé
 
-Les applications **Python / PySide6** et **Rust / mds-gui** sont multiplateformes : **Windows, Linux et macOS**. Les binaires proposés dépendent de la plateforme et de l’architecture ; les compilations macOS sont réalisées sur demande.
+Mooring Design Simulator comprend deux applications distinctes, toutes deux multiplateformes (**Windows, Linux et macOS**) :
 
-La version Rust reprend l’interface et le calcul du simulateur avec une application native. Elle utilise la même librairie de composants et les mêmes projets SQLite `*.mooring.sqlite3`. Pour l’essayer dans une installation existante, il suffit d’ajouter son binaire à côté du dossier `library/` ; aucune installation de Rust ni de Python n’est nécessaire. Voir [Installation](Installation-fr#application-rust) et [Nouveautés](Whats-new-fr) pour son statut de validation. Les parcours détaillés de ce guide décrivent l’interface Python ; certains contrôles Rust peuvent différer.
+- **L’application Python / PySide6**, qui sert de référence pour les fonctionnalités et les parcours décrits dans ce guide.
+- **Le portage Rust / mds-gui**, une application native qui suit l’évolution de la version Python. Il utilise la même librairie de composants et les mêmes fichiers de projet SQLite `*.mooring.sqlite3` ; certains contrôles de l’interface peuvent différer.
+
+**mds-core** est le cœur de solveur expérimental écrit en Rust et partagé entre ces deux applications. C’est un *crate*, l’équivalent d’une librairie dans l’écosystème Rust : il effectue les calculs numériques et ne constitue pas une troisième application. L’application Python peut utiliser ce moteur en remplacement de son solveur Python. Voir [Nouveautés](Whats-new-fr) pour sa disponibilité et [Fonctions avancées](Interface-fr) pour le choix du moteur.
+
+Pour essayer l’application Rust dans une installation existante, il suffit d’ajouter son binaire à côté du dossier `library/` ; aucune installation de Rust ni de Python n’est nécessaire. Les binaires proposés dépendent de la plateforme et de l’architecture ; les compilations macOS sont réalisées sur demande. Voir [Installation](Installation-fr#application-rust).
 
 ## Choisir un guide
 

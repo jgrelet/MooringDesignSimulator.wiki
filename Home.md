@@ -10,11 +10,16 @@ In the late 1990s, the calculations needed to design a mooring were generally pe
 
 <p align="center"><em>Historical example of a PIRATA mooring deployment plan.</em></p>
 
-## Two cross-platform applications
+## Two applications and a shared solver core
 
-Both **Python / PySide6** and **Rust / mds-gui** are cross-platform applications for **Windows, Linux and macOS**. Available binaries depend on platform and architecture; macOS builds are made on request.
+Mooring Design Simulator comprises two distinct applications, both cross-platform (**Windows, Linux and macOS**):
 
-The Rust application follows the simulator’s interface and calculations in a native application. It uses the same component library and SQLite `*.mooring.sqlite3` projects. To try it in an existing installation, add its binary beside the `library/` folder; neither Rust nor Python needs to be installed. See [Installation](Installation#rust-application) and [What’s new](Whats-new) for validation status. Detailed workflows in this guide describe the Python interface; some Rust controls may differ.
+- **The Python / PySide6 application**, which provides the reference for the features and workflows described in this guide.
+- **The Rust / mds-gui port**, a native application that follows the evolution of the Python version. It uses the same component library and SQLite `*.mooring.sqlite3` project files; some interface controls may differ.
+
+**mds-core** is the experimental solver core written in Rust and shared by both applications. It is a *crate*, the Rust equivalent of a library: it performs numerical calculations and is not a third application. The Python application can use this engine in place of its Python solver. See [What’s new](Whats-new) for availability and [Advanced features](Interface) for engine selection.
+
+To try the Rust application in an existing installation, add its binary beside the `library/` folder; neither Rust nor Python needs to be installed. Available binaries depend on platform and architecture; macOS builds are made on request. See [Installation](Installation#rust-application).
 
 ## Choose a guide
 
