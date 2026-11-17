@@ -12,14 +12,14 @@ In the late 1990s, the calculations needed to design a mooring were generally pe
 
 ## Two applications and a shared solver core
 
-Mooring Design Simulator comprises two distinct applications, both cross-platform (**Windows, Linux and macOS**):
+Mooring Design Simulator includes two separate applications, both of which are cross-platform (**Windows, Linux and macOS**):
 
-- **The Python / PySide6 application**, which provides the reference for the features and workflows described in this guide.
-- **The Rust / mds-gui port**, a native application that follows the evolution of the Python version. It uses the same component library and SQLite `*.mooring.sqlite3` project files; some interface controls may differ.
+- **The Python / PySide6 application**, which serves as the reference for the features and workflows described in this guide.
+- **The Rust / mds-gui port**, a native application that tracks changes in the Python version. It uses the same component library and SQLite `*.mooring.sqlite3` project files; however some interface elements and controls may differ.
 
-**mds-core** is the experimental solver core written in Rust and shared by both applications. It is a *crate*, the Rust equivalent of a library: it performs numerical calculations and is not a third application. The Python application can use this engine in place of its Python solver. See [What’s new](Whats-new) for availability and [Advanced features](Interface) for engine selection.
+**mds-core** is the experimental solver (computation engine) written in Rust and shared by both applications. It is a *crate*, the Rust equivalent of a library: it performs numerical calculations and is not a third application. The Python application can use this engine instead of its own Python solver. See [What’s new](Whats-new) for availability and [Advanced features](Section) for engine selection.
 
-To try the Rust application in an existing installation, add its binary beside the `library/` folder; neither Rust nor Python needs to be installed. Available binaries depend on platform and architecture; macOS builds are made on request. See [Installation](Installation#rust-application).
+To test the Rust application in an existing installation, add its binary beside the `library/` folder; neither Rust nor Python needs to be installed. Available binaries depend on platform and architecture; macOS builds are made on request. See [Installation](Installation#rust-application).
 
 ## Choose a guide
 
