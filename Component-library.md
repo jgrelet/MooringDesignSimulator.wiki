@@ -2,7 +2,7 @@
 
 ## Add an instrument and reload the library
 
-In the next update, the **Show library** panel title identifies the active file. Hover over **Open Excel library** to see which workbook and folder it will open. The last workbook successfully selected with **Load new library** becomes the startup default. Reopened moorings use their own library.
+In the next update, the **Show library** panel title shows the full path to the active file. Hover over **Open Excel library** to see which workbook and folder it will open. The **Reload current library** tooltip names the workbook it reloads. The last workbook successfully selected with **Load new library** becomes the startup default. Reopened moorings use their own library.
 
 1. Back up the workbook you use, then open it in Excel or LibreOffice. In **Instruments**, duplicate a comparable row and assign a unique **Name**. Enter dimensions, submerged mass, drag coefficients and clamp capabilities from verified data; do not infer dry mass from an approximate volume.
 2. Copy the instrument's PNG into the appropriate subdirectory, for example `library/Pictures/Instruments/`. Set **Image file** to a library-relative path such as `\Pictures\Instruments\SBE56.png`. Match the filename and extension exactly; retain the images beside the workbook when moving the library.

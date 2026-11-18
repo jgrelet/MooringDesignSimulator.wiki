@@ -4,7 +4,7 @@
 
 ## Upcoming corrections
 
-- Show the active library filename and use the last workbook selected successfully as the startup default. See the [component library guide](Component-library).
+- Show the full path to the active library and use the last workbook selected successfully as the startup default. See the [component library guide](Component-library).
 - Choose the cable end for Design clamp distances. **FT** means From Top and **FB** means From Bottom. Report and Deployment Sheet diagrams spell out the reference. See [clamped instruments](UseApplication#clamped-instruments).
 - Warn when inserting an anchor without a positive dry mass and keep the PDF summary focused on physical results.
 

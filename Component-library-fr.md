@@ -2,7 +2,7 @@
 
 ## Ajouter un instrument et recharger la librairie
 
-Dans la prochaine mise à jour, le titre du panneau **Show library** indique le nom du fichier actif. Survoler **Open Excel library** pour voir le nom et le dossier du classeur qui sera ouvert. Le dernier classeur chargé avec succès via **Load new library** devient le choix par défaut au démarrage. Les mouillages rouverts utilisent leur propre librairie.
+Dans la prochaine mise à jour, le titre du panneau **Show library** indique le chemin complet du fichier actif. Survoler **Open Excel library** pour voir le nom et le dossier du classeur qui sera ouvert. L’infobulle **Reload current library** indique le nom du classeur à recharger. Le dernier classeur chargé avec succès via **Load new library** devient le choix par défaut au démarrage. Les mouillages rouverts utilisent leur propre librairie.
 
 1. Faire une copie de sauvegarde du classeur utilisé, puis l’ouvrir dans Excel ou LibreOffice. Dans **Instruments**, dupliquer une ligne comparable et donner au nouvel instrument un **Name** unique. Renseigner ses dimensions, sa masse immergée, ses coefficients de traînée et ses possibilités de clampage à partir de données vérifiées ; ne pas déduire une masse sèche d’un volume approximatif.
 2. Copier son image PNG dans le sous-dossier approprié, par exemple `library/Pictures/Instruments/`. Dans **Image file**, saisir le chemin relatif à la librairie, par exemple `\Pictures\Instruments\SBE56.png`. Le nom et l’extension doivent correspondre au fichier ; conserver l’image avec le classeur lorsque la librairie est déplacée.

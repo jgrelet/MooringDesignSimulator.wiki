@@ -4,7 +4,7 @@
 
 ## Corrections à venir
 
-- Afficher le nom du fichier actif et utiliser le dernier classeur chargé avec succès comme choix par défaut au démarrage. Voir le [guide de la librairie](Component-library-fr).
+- Afficher le chemin complet du fichier actif et utiliser le dernier classeur chargé avec succès comme choix par défaut au démarrage. Voir le [guide de la librairie](Component-library-fr).
 - Choisir le repère des distances des instruments clampés dans Design. **FT** signifie From Top (depuis le haut) et **FB** signifie From Bottom (depuis le bas). Les schémas du rapport et de la fiche de déploiement écrivent le repère en toutes lettres. Voir [les instruments clampés](UseApplication-fr#instruments-clampés).
 - Avertissement à l’ajout d’un lest sans masse sèche positive et résumé PDF limité aux résultats physiques.
 
