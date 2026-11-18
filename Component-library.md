@@ -2,7 +2,7 @@
 
 ## Add an instrument and reload the library
 
-In the next update, the **Show library** panel title identifies the active file. Hover over **Open Excel library** to see which workbook and folder it will open.
+In the next update, the **Show library** panel title identifies the active file. Hover over **Open Excel library** to see which workbook and folder it will open. The last workbook successfully selected with **Load new library** becomes the startup default. Reopened moorings use their own library.
 
 1. Back up the workbook you use, then open it in Excel or LibreOffice. In **Instruments**, duplicate a comparable row and assign a unique **Name**. Enter dimensions, submerged mass, drag coefficients and clamp capabilities from verified data; do not infer dry mass from an approximate volume.
 2. Copy the instrument's PNG into the appropriate subdirectory, for example `library/Pictures/Instruments/`. Set **Image file** to a library-relative path such as `\Pictures\Instruments\SBE56.png`. Match the filename and extension exactly; retain the images beside the workbook when moving the library.
@@ -19,7 +19,7 @@ In the next update, the **Show library** panel title identifies the active file.
 [Use the Application](UseApplication) · [History](Whats-new#history)
 
 
-Open either **.xls** or **.xlsx** with **Library > Load new library**. Both use the same V2 metadata, component rules and physical-value normalization. The chosen source is never rewritten. Same-stem workbooks have separate `.xls.sqlite3` and `.xlsx.sqlite3` caches. Formula results must already be saved by Excel or LibreOffice; unresolved calculations and Excel error cells are rejected. The default stays `Library-v2.xls`. Explicit conversion of an older library creates a separate `.xls` V2 copy.
+Open either **.xls** or **.xlsx** with **Library > Load new library**. Both use the same V2 metadata, component rules and physical-value normalization. The chosen source is never rewritten. Same-stem workbooks have separate `.xls.sqlite3` and `.xlsx.sqlite3` caches. Formula results must already be saved by Excel or LibreOffice; unresolved calculations and Excel error cells are rejected. The bundled `Library-v2.xls` provides the initial library. Explicit conversion of an older library creates a separate `.xls` V2 copy.
 
 This document explains how to fill the columns in `library/Library-v2.xls`, worksheet
 by worksheet. These values feed the SQLite cache, tooltips, the static simulation,

@@ -2,7 +2,7 @@
 
 ## Ajouter un instrument et recharger la librairie
 
-Dans la prochaine mise à jour, le titre du panneau **Show library** indique le nom du fichier actif. Survoler **Open Excel library** pour voir le nom et le dossier du classeur qui sera ouvert.
+Dans la prochaine mise à jour, le titre du panneau **Show library** indique le nom du fichier actif. Survoler **Open Excel library** pour voir le nom et le dossier du classeur qui sera ouvert. Le dernier classeur chargé avec succès via **Load new library** devient le choix par défaut au démarrage. Les mouillages rouverts utilisent leur propre librairie.
 
 1. Faire une copie de sauvegarde du classeur utilisé, puis l’ouvrir dans Excel ou LibreOffice. Dans **Instruments**, dupliquer une ligne comparable et donner au nouvel instrument un **Name** unique. Renseigner ses dimensions, sa masse immergée, ses coefficients de traînée et ses possibilités de clampage à partir de données vérifiées ; ne pas déduire une masse sèche d’un volume approximatif.
 2. Copier son image PNG dans le sous-dossier approprié, par exemple `library/Pictures/Instruments/`. Dans **Image file**, saisir le chemin relatif à la librairie, par exemple `\Pictures\Instruments\SBE56.png`. Le nom et l’extension doivent correspondre au fichier ; conserver l’image avec le classeur lorsque la librairie est déplacée.
@@ -19,7 +19,7 @@ Dans la prochaine mise à jour, le titre du panneau **Show library** indique le 
 [Utilisation](UseApplication-fr) · [Historique](Whats-new-fr#historique)
 
 
-Ouvrir au choix un fichier **.xls** ou **.xlsx** avec **Library > Load new library**. Les deux utilisent les mêmes métadonnées V2, règles de composants et normalisations des valeurs physiques. Le fichier choisi n’est jamais réécrit. Les classeurs de même nom ont des caches distincts `.xls.sqlite3` et `.xlsx.sqlite3`. Les résultats des formules doivent être enregistrés par Excel ou LibreOffice ; les calculs non enregistrés et cellules en erreur sont refusés. Le fichier par défaut reste `Library-v2.xls`. La conversion explicite d’une ancienne librairie produit une copie V2 distincte en `.xls`.
+Ouvrir au choix un fichier **.xls** ou **.xlsx** avec **Library > Load new library**. Les deux utilisent les mêmes métadonnées V2, règles de composants et normalisations des valeurs physiques. Le fichier choisi n’est jamais réécrit. Les classeurs de même nom ont des caches distincts `.xls.sqlite3` et `.xlsx.sqlite3`. Les résultats des formules doivent être enregistrés par Excel ou LibreOffice ; les calculs non enregistrés et cellules en erreur sont refusés. Le fichier fourni `Library-v2.xls` sert au premier démarrage. La conversion explicite d’une ancienne librairie produit une copie V2 distincte en `.xls`.
 
 Ce document décrit comment remplir correctement les colonnes du classeur Excel
 `library/Library-v2.xls`, feuille par feuille. Ces valeurs alimentent le cache
