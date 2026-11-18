@@ -4,6 +4,7 @@
 
 ## Upcoming corrections
 
+- Show the active library filename in the library panel and identify the workbook before opening it in Excel. See the [component library guide](Component-library).
 - Choose the cable end for Design clamp distances. **FT** means From Top and **FB** means From Bottom. Report and Deployment Sheet diagrams spell out the reference. See [clamped instruments](UseApplication#clamped-instruments).
 - Warn when inserting an anchor without a positive dry mass and keep the PDF summary focused on physical results.
 
