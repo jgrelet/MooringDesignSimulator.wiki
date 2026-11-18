@@ -4,7 +4,7 @@
 
 ## Upcoming corrections
 
-- Choose the cable top or bottom for Design clamp distances. See [clamped instruments](UseApplication#clamped-instruments).
+- Choose the cable end for Design clamp distances. **FT** means From Top and **FB** means From Bottom. Report and Deployment Sheet diagrams spell out the reference. See [clamped instruments](UseApplication#clamped-instruments).
 - Warn when inserting an anchor without a positive dry mass and keep the PDF summary focused on physical results.
 
 - Design report results include elastic cable elongation, as in simulation; the Design diagram remains nominal. See [reports](Interface#reports-and-deployment-sheet).

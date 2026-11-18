@@ -111,7 +111,7 @@ Pour les câbles, saisir une longueur **fixed** connue. **auto** résout une lon
 
 ### Instruments clampés
 
-Dans la prochaine mise à jour, **Clamp distance**, à droite de **Display**, permet de lire la distance entre parenthèses depuis le haut (**from top**, choix initial) ou le bas (**from bottom**) du câble. Seul l’affichage change : profondeur, attache et calculs restent identiques.
+Dans la prochaine mise à jour, **Clamp distance**, à droite de **Display**, permet de lire la distance entre parenthèses depuis le haut (**from top**, choix initial, affiché **FT**) ou le bas (**from bottom**, affiché **FB**) du câble. Seul l’affichage change : profondeur, attache et calculs restent identiques.
 
 À l’ajout d’un lest, une masse sèche nulle ou non définie déclenche un avertissement ; le lest reste modifiable dans l’éditeur.
 

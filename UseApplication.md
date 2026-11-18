@@ -111,7 +111,7 @@ For cables, enter a known **fixed** length. **auto** resolves a provisional leng
 
 ### Clamped instruments
 
-In the next update, **Clamp distance**, to the right of **Display**, selects the cable end for the distance in parentheses: **from top** (initial choice) or **from bottom**. Only the display changes; depth, attachment and calculations stay unchanged.
+In the next update, **Clamp distance**, to the right of **Display**, selects the cable end for the distance in parentheses: **from top** (initial choice, shown as **FT**) or **from bottom** (shown as **FB**). Only the display changes; depth, attachment and calculations stay unchanged.
 
 Inserting an anchor with an undefined or zero dry mass triggers a warning; the anchor remains editable.
 
