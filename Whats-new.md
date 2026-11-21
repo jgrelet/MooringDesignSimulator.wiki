@@ -4,6 +4,8 @@
 
 ## Upcoming corrections
 
+- PDF export remembers the last folder across sessions and shares it between reports and A3 Deployment Sheets. On A3 sheets, short component images scale with the text rows to reduce gaps between segments.
+
 - Set the font, size and style of the A3 Deployment Sheet diagram. The sheet remembers these settings and prints depths in the same dark text as component names. The diagram shows operational depths and cable lengths without design locks or immersion target annotations.
 
 <p align="center">

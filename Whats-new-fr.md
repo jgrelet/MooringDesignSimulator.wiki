@@ -4,6 +4,8 @@
 
 ## Corrections à venir
 
+- L’export PDF mémorise le dernier dossier entre les sessions et le partage entre les rapports et les fiches A3. Sur les fiches A3, les images courtes s’adaptent à la hauteur du texte pour réduire les blancs entre segments.
+
 - Régler la police, la taille et le style du plan de la fiche de déploiement A3. La fiche mémorise les réglages et imprime les profondeurs dans le même texte foncé que les noms des composants. Le plan affiche les profondeurs et les longueurs de câble utiles au déploiement, sans cadenas de conception ni mentions des cibles d’immersion.
 
 <p align="center">
