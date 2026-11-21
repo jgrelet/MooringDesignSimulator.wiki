@@ -4,6 +4,14 @@
 
 ## Corrections à venir
 
+- Régler la police, la taille et le style du plan de la fiche de déploiement A3. La fiche mémorise les réglages et imprime les profondeurs dans le même texte foncé que les noms des composants. Le plan affiche les profondeurs et les longueurs de câble utiles au déploiement, sans cadenas de conception ni mentions des cibles d’immersion.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/deployment-sheet-font-options.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/deployment-sheet-font-options.png" alt="Boîte de dialogue de la fiche de déploiement avec les réglages de police, de taille et de style" width="490"></a>
+</p>
+<p align="center"><em>Boîte de dialogue de la fiche de déploiement avec les réglages de police, de taille et de style</em></p>
+
+
 - Afficher le chemin complet du fichier actif et utiliser le dernier classeur chargé avec succès comme choix par défaut au démarrage. Voir le [guide de la librairie](Component-library-fr).
 - Choisir le repère des distances des instruments clampés dans Design. **FT** signifie From Top (depuis le haut) et **FB** signifie From Bottom (depuis le bas). Les schémas du rapport et de la fiche de déploiement écrivent le repère en toutes lettres. Voir [les instruments clampés](UseApplication-fr#instruments-clampés).
 - Avertissement à l’ajout d’un lest sans masse sèche positive et résumé PDF limité aux résultats physiques.

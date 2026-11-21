@@ -4,6 +4,14 @@
 
 ## Upcoming corrections
 
+- Set the font, size and style of the A3 Deployment Sheet diagram. The sheet remembers these settings and prints depths in the same dark text as component names. The diagram shows operational depths and cable lengths without design locks or immersion target annotations.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/deployment-sheet-font-options.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/deployment-sheet-font-options.png" alt="Deployment Sheet dialog with font, size and style settings" width="490"></a>
+</p>
+<p align="center"><em>Deployment Sheet dialog with font, size and style settings</em></p>
+
+
 - Show the full path to the active library and use the last workbook selected successfully as the startup default. See the [component library guide](Component-library).
 - Choose the cable end for Design clamp distances. **FT** means From Top and **FB** means From Bottom. Report and Deployment Sheet diagrams spell out the reference. See [clamped instruments](UseApplication#clamped-instruments).
 - Warn when inserting an anchor without a positive dry mass and keep the PDF summary focused on physical results.
