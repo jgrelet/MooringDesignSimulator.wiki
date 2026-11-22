@@ -4,6 +4,11 @@
 
 ## Corrections à venir
 
+- Créer un composant personnel dans le panneau de librairie avec **New personal component**, préparer une copie avec **Duplicate to personal library**, puis modifier une fiche personnelle avec **Edit personal component**. Le formulaire affiche les unités physiques de la famille et un aperçu de l’image. **Save** valide le brouillon et copie son image dans la librairie personnelle. **Cancel** abandonne le brouillon. Les composants personnels restent disponibles avec les classeurs chargés et leur modification conserve les valeurs déjà enregistrées dans les projets. Le téléchargement du catalogue public et l’échange des contributions restent en développement.
+
+<p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/personal-component-editor.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/personal-component-editor.png" alt="Formulaire de composant personnel avec caractéristiques de l’instrument et aperçu de son image" width="570"></a></p>
+<p align="center"><em>Formulaire de composant personnel rempli depuis la fiche Microcat de la librairie, avec unités physiques et aperçu de l’image.</em></p>
+
 - L’export PDF mémorise le dernier dossier entre les sessions et le partage entre les rapports et les fiches A3. Sur les fiches A3, les images courtes s’adaptent à la hauteur du texte pour réduire les blancs entre segments.
 
 - Régler la police, la taille et le style du plan de la fiche de déploiement A3. La fiche mémorise les réglages et imprime les profondeurs dans le même texte foncé que les noms des composants. Le plan affiche les profondeurs et les longueurs de câble utiles au déploiement, sans cadenas de conception ni mentions des cibles d’immersion.

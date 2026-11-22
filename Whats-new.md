@@ -4,6 +4,11 @@
 
 ## Upcoming corrections
 
+- Create personal components from the library panel with **New personal component**, prepare a copy with **Duplicate to personal library**, and revise a personal row with **Edit personal component**. The form shows the family's physical units and an image preview. **Save** validates the draft and copies its image into the personal library. **Cancel** discards the draft. Personal components remain available alongside loaded workbooks, and editing them preserves values already saved in projects. Public catalogue downloading and contribution exchange remain under development.
+
+<p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/personal-component-editor.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/personal-component-editor.png" alt="Personal component form with instrument characteristics and image preview" width="570"></a></p>
+<p align="center"><em>Personal component form populated from the Microcat library entry, with physical units and image preview.</em></p>
+
 - PDF export remembers the last folder across sessions and shares it between reports and A3 Deployment Sheets. On A3 sheets, short component images scale with the text rows to reduce gaps between segments.
 
 - Set the font, size and style of the A3 Deployment Sheet diagram. The sheet remembers these settings and prints depths in the same dark text as component names. The diagram shows operational depths and cable lengths without design locks or immersion target annotations.

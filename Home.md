@@ -17,7 +17,7 @@ Mooring Design Simulator includes two separate applications, both of which are c
 - **The Python / PySide6 application**, which serves as the reference for the features and workflows described in this guide.
 - **The Rust / mds-gui port**, a native application that tracks changes in the Python version. It uses the same component library and SQLite `*.mooring.sqlite3` project files; however some interface elements and controls may differ.
 
-**mds-core** is the experimental solver (computation engine) written in Rust and shared by both applications. It is a *crate*, the Rust equivalent of a library: it performs numerical calculations and is not a third application. The Python application can use this engine instead of its own Python solver. See [What’s new](Whats-new) for availability and [Advanced features](Section) for engine selection.
+**mds-core** is the experimental solver (computation engine) written in Rust and shared by both applications. It is a *crate*, the Rust equivalent of a library: it performs numerical calculations and is not a third application. The Python application can use this engine instead of its own Python solver. See [What’s new](Whats-new) for availability and [Advanced features](Interface#solver-engine) for engine selection.
 
 To test the Rust application in an existing installation, add its binary beside the `library/` folder; neither Rust nor Python needs to be installed. Available binaries depend on platform and architecture; macOS builds are made on request. See [Installation](Installation#rust-application).
 
