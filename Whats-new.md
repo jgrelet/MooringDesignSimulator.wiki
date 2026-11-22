@@ -4,10 +4,13 @@
 
 ## Upcoming corrections
 
-- Create personal components from the library panel with **New personal component**, prepare a copy with **Duplicate to personal library**, and revise a personal row with **Edit personal component**. The form shows the family's physical units and an image preview. **Save** validates the draft and copies its image into the personal library. **Cancel** discards the draft. Personal components remain available alongside loaded workbooks, and editing them preserves values already saved in projects. Public catalogue downloading and contribution exchange remain under development.
+- Open **Library > Edit library** to add, duplicate or edit any loaded component in a dedicated window. **Show library** remains the browser for consultation and mooring insertion. The compact **Add new component**, **Duplicate component** and **Edit component** buttons open a form with physical units and image preview. **Save** stores the component revision and **Cancel** discards the draft. An Excel source first gets a separate editable SQLite copy. **Save library as…** saves all loaded components and images in native SQLite, retaining identities and history, or exports their current values to Excel `.xlsx`. Keep the sibling `images` folder with the saved file when sharing. Saved project values are preserved. Public catalogue downloading and contribution exchange remain under development.
 
-<p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/personal-component-editor.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/personal-component-editor.png" alt="Personal component form with instrument characteristics and image preview" width="570"></a></p>
-<p align="center"><em>Personal component form populated from the Microcat library entry, with physical units and image preview.</em></p>
+<p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-editor.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-editor.png" alt="Dedicated library editor with grouped component controls and native SQLite or Excel saving." width="1000"></a></p>
+<p align="center"><em>Dedicated library editor with grouped component controls and native SQLite or Excel saving.</em></p>
+
+<p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/personal-component-editor.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/personal-component-editor.png" alt="Component form with instrument characteristics and image preview" width="570"></a></p>
+<p align="center"><em>Component form populated from the Microcat library entry, with physical units and image preview.</em></p>
 
 - PDF export remembers the last folder across sessions and shares it between reports and A3 Deployment Sheets. On A3 sheets, short component images scale with the text rows to reduce gaps between segments.
 
