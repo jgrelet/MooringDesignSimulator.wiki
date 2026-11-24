@@ -243,6 +243,8 @@ See also [Modelisation: counter calibration](Modelisation#counter-calibration-by
 
 ## Reports and Deployment Sheet
 
+The diagram uses the clamp-distance reference selected in Design when the document is opened: FT means From Top and FB means From Bottom. Exports spell out the reference. Changing the Deployment Sheet column layout keeps this choice.
+
 In the next update, the PDF **Summary** keeps physical results without the five numerical convergence diagnostic rows. **Launch end** gives the stopping reason and the reached / target distance (m).
 
 **Report > Generate report** and **Deployment Sheet**, also available under **File > Print**, open a preview with **Save PDF…** and **Print…**. Select at least one report chapter; accepted choices are remembered across projects and restarts. Cancel leaves preferences unchanged. The left-hand Contents sidebar navigates the document and is not printed; the PDF retains bookmarks.

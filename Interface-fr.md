@@ -242,6 +242,8 @@ Voir aussi [Modélisation : étalonnage du compteur](Modelisation-fr#étalonnage
 
 ## Rapports et fiche de déploiement
 
+Le schéma reprend le repère des distances clampées choisi dans Design à l’ouverture du document : FT signifie From Top (depuis le haut), FB signifie From Bottom (depuis le bas). Les exports écrivent ce repère en toutes lettres. Le changement du nombre de colonnes de la fiche conserve ce choix.
+
 Dans la prochaine mise à jour, le **Summary** du PDF conserve les résultats physiques, sans les cinq lignes de diagnostics de convergence. **Launch end** donne la raison de l’arrêt et la distance atteinte / la distance cible (m).
 
 **Report > Generate report** et **Deployment Sheet**, également disponibles dans **File > Print**, ouvrent un aperçu avec **Save PDF…** et **Print…**. Choisir au moins un chapitre pour le rapport ; les choix acceptés sont mémorisés entre projets et redémarrages. Cancel ne modifie pas les préférences. La table des matières à gauche sert à naviguer et ne s’imprime pas ; le PDF conserve les signets.
