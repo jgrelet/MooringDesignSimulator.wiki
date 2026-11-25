@@ -8,7 +8,7 @@ Dans la prochaine mise à jour, le titre du panneau **Show library** indique le 
 2. Copier son image PNG dans le sous-dossier approprié, par exemple `library/Pictures/Instruments/`. Dans **Image file**, saisir le chemin relatif à la librairie, par exemple `\Pictures\Instruments\SBE56.png`. Le nom et l’extension doivent correspondre au fichier ; conserver l’image avec le classeur lorsque la librairie est déplacée.
 3. Enregistrer le classeur, y compris les résultats calculés des formules. Ne pas supprimer la feuille `_MooringMetadata` ni modifier ses identifiants de format.
 4. Dans l’application, choisir **Library > Reload current library** pour recharger le classeur courant, ou **Library > Load new library** pour sélectionner un autre `.xls` ou `.xlsx`.
-5. L’application valide les données et crée ou actualise son cache SQLite : `Library-v2.xls.sqlite3` ou `Library-v2.xlsx.sqlite3`. Ces fichiers sont générés pour l’application ; modifier le classeur source, jamais le cache. Les deux formats ont des caches distincts.
+5. L’application valide les données et crée ou actualise son cache SQLite dans les données locales de l’application, hors du dossier des classeurs. Ces fichiers sont générés pour l’application ; modifier le classeur source, jamais le cache. Les deux formats ont des caches distincts.
 6. Vérifier le nouvel instrument dans la palette ou **Library > Show library**, puis son image et ses propriétés. Le rechargement resynchronise aussi les composants des mouillages ouverts : vérifier leur géométrie et recalculer les simulations concernées.
 
 <p align="center">
@@ -19,7 +19,7 @@ Dans la prochaine mise à jour, le titre du panneau **Show library** indique le 
 [Utilisation](UseApplication-fr) · [Historique](Whats-new-fr#historique)
 
 
-Ouvrir au choix un fichier **.xls** ou **.xlsx** avec **Library > Load new library**. Les deux utilisent les mêmes métadonnées V2, règles de composants et normalisations des valeurs physiques. Le fichier choisi n’est jamais réécrit. Les classeurs de même nom ont des caches distincts `.xls.sqlite3` et `.xlsx.sqlite3`. Les résultats des formules doivent être enregistrés par Excel ou LibreOffice ; les calculs non enregistrés et cellules en erreur sont refusés. Le fichier fourni `Library-v2.xls` sert au premier démarrage. La conversion explicite d’une ancienne librairie produit une copie V2 distincte en `.xls`.
+Ouvrir au choix un fichier **.xls** ou **.xlsx** avec **Library > Load new library**. Les deux utilisent les mêmes métadonnées V2, règles de composants et normalisations des valeurs physiques. Le fichier choisi n’est jamais réécrit. Chaque chemin source et chaque format disposent d’un cache local distinct : les classeurs de même nom restent indépendants. Partager le classeur et son dossier d’images ; le destinataire reconstruit son propre cache. Les bases déjà présentes à côté du classeur restent intactes. Les résultats des formules doivent être enregistrés par Excel ou LibreOffice ; les calculs non enregistrés et cellules en erreur sont refusés. Le fichier fourni `Library-v2.xls` sert au premier démarrage. La conversion explicite d’une ancienne librairie produit une copie V2 distincte en `.xls`.
 
 Ce document décrit comment remplir correctement les colonnes du classeur Excel
 `library/Library-v2.xls`, feuille par feuille. Ces valeurs alimentent le cache

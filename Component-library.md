@@ -8,7 +8,7 @@ In the next update, the **Show library** panel title shows the full path to the 
 2. Copy the instrument's PNG into the appropriate subdirectory, for example `library/Pictures/Instruments/`. Set **Image file** to a library-relative path such as `\Pictures\Instruments\SBE56.png`. Match the filename and extension exactly; retain the images beside the workbook when moving the library.
 3. Save the workbook, including evaluated formula results. Preserve `_MooringMetadata` and its format identifiers.
 4. In the application, choose **Library > Reload current library** for the current workbook, or **Library > Load new library** to select another `.xls` or `.xlsx`.
-5. The application validates the data and creates or updates its SQLite cache: `Library-v2.xls.sqlite3` or `Library-v2.xlsx.sqlite3`. These are generated application files; edit the source workbook, never the cache. XLS and XLSX have separate caches.
+5. The application validates the data and creates or updates its SQLite cache in local application storage, outside the workbook folder. These are generated application files; edit the source workbook, never the cache. XLS and XLSX have separate caches.
 6. Check the new instrument in the palette or **Library > Show library**, including its picture and properties. Reload also resynchronizes components in open moorings: review their geometry and rerun affected simulations.
 
 <p align="center">
@@ -19,7 +19,7 @@ In the next update, the **Show library** panel title shows the full path to the 
 [Use the Application](UseApplication) · [History](Whats-new#history)
 
 
-Open either **.xls** or **.xlsx** with **Library > Load new library**. Both use the same V2 metadata, component rules and physical-value normalization. The chosen source is never rewritten. Same-stem workbooks have separate `.xls.sqlite3` and `.xlsx.sqlite3` caches. Formula results must already be saved by Excel or LibreOffice; unresolved calculations and Excel error cells are rejected. The bundled `Library-v2.xls` provides the initial library. Explicit conversion of an older library creates a separate `.xls` V2 copy.
+Open either **.xls** or **.xlsx** with **Library > Load new library**. Both use the same V2 metadata, component rules and physical-value normalization. The chosen source is never rewritten. Each source path and format has a separate local cache, so same-name workbooks remain independent. Share the workbook and its image folder; the recipient rebuilds their own cache. Existing databases beside the workbook are left untouched. Formula results must already be saved by Excel or LibreOffice; unresolved calculations and Excel error cells are rejected. The bundled `Library-v2.xls` provides the initial library. Explicit conversion of an older library creates a separate `.xls` V2 copy.
 
 This document explains how to fill the columns in `library/Library-v2.xls`, worksheet
 by worksheet. These values feed the SQLite cache, tooltips, the static simulation,
