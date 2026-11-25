@@ -168,6 +168,8 @@ Use **Save PDF…** or **Print…** in the preview. Fill field-work forms later 
 
 ## Legacy V1 import
 
+If a catalogue component is missing or ambiguous, import continues with the recognized segments. The final warning lists original segment positions, names and reasons for each omission. Instruments on a missing support are skipped too; an unknown instrument does not remove its known support. A missing bottom does not transfer its constraint or ballast to the preceding component. The status bar identifies a partial import. Review the incomplete geometry and ballast before simulation. The source V1 file remains unchanged. Malformed data and unsafe wet-to-dry ballast conversion still stop the import.
+
 The historical anchor name **1 Rain train** can resolve to **Rain train** in the current library if the original entry is absent. Import requires a unique renamed anchor and keeps its density for the wet-to-dry ballast conversion. Numbers in other component names remain significant. V1 export restores **1 Rain train** when the reference library requires it.
 
 Historical V1 project files can still be imported from Python source files.

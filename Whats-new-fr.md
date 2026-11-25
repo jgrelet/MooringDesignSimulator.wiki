@@ -4,6 +4,8 @@
 
 ## Corrections à venir
 
+- Poursuivre l’import V1 malgré les noms absents ou ambigus dans la librairie, puis lister les segments ignorés avec leur position d’origine et la raison. Les supports manquants entraînent aussi l’omission de leurs instruments clampés ; un composant inférieur absent ne reporte pas son lest sur les segments précédents. Vérifier le mouillage incomplet avant simulation.
+
 - Rétablir l’import des anciens mouillages V1 utilisant le nom historique de lest **1 Rain train**, reconnu dans l’entrée actuelle **Rain train**. L’export V1 utilise le nom historique requis. Les autres noms numériques et les composants réellement absents conservent leurs contrôles.
 
 - La librairie fournie devient **Library-v2.xlsx** par défaut ; le chargement explicite de XLS reste disponible. Les quatre démos SQLite fournies référencent ce classeur de façon portable, sans chemin de cache propre au poste du développeur. Leur conception, préparation et résultats enregistrés sont conservés.

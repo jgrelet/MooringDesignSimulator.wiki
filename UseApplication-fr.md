@@ -168,6 +168,8 @@ Dans l’aperçu, utiliser **Save PDF…** ou **Print…**. Les champs de terrai
 
 ## Import V1
 
+Si un composant est absent ou ambigu dans la librairie, l’import continue avec les segments reconnus. Le bilan final donne les positions et noms d’origine, ainsi que la raison de chaque omission. Les instruments d’un support absent sont aussi ignorés ; un instrument inconnu ne supprime pas son support reconnu. Un bas de mouillage manquant ne reporte ni sa contrainte ni son lest sur le composant précédent. La barre d’état indique un import partiel. Vérifier la géométrie incomplète et le lest avant simulation. Le fichier V1 d’origine reste intact. Les données mal formées et une conversion dangereuse du poids immergé en masse sèche bloquent toujours l’import.
+
 Le nom historique du lest **1 Rain train** peut correspondre à **Rain train** dans la librairie actuelle si l’entrée originale est absente. L’import exige un unique lest renommé et conserve sa densité pour convertir le poids immergé en masse sèche. Les chiffres des autres noms de composants restent significatifs. L’export V1 rétablit **1 Rain train** lorsque la librairie de référence l’exige.
 
 Les projets V1 s’importent depuis des fichiers texte `.py` avec File > Import ; ne pas les exécuter comme programmes Python.

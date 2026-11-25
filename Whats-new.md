@@ -4,6 +4,8 @@
 
 ## Upcoming corrections
 
+- Continue V1 imports despite missing or ambiguous catalogue names, then list skipped segments by original position and reason. Missing supports also skip their clamps, and missing bottom components do not transfer ballast to earlier segments. Review the incomplete design before simulation.
+
 - Restore import of old V1 moorings using the historical **1 Rain train** anchor name with the current **Rain train** entry. V1 export uses the required historical name. Other numeric names and genuinely missing components retain their existing checks.
 
 - The supplied component library now defaults to **Library-v2.xlsx**; explicit XLS loading remains available. The four supplied SQLite demos reference that workbook portably, without a developer-specific cache path. Their design, preparation and saved results are preserved.
