@@ -168,6 +168,8 @@ Dans l’aperçu, utiliser **Save PDF…** ou **Print…**. Les champs de terrai
 
 ## Import V1
 
+Le nom historique du lest **1 Rain train** peut correspondre à **Rain train** dans la librairie actuelle si l’entrée originale est absente. L’import exige un unique lest renommé et conserve sa densité pour convertir le poids immergé en masse sèche. Les chiffres des autres noms de composants restent significatifs. L’export V1 rétablit **1 Rain train** lorsque la librairie de référence l’exige.
+
 Les projets V1 s’importent depuis des fichiers texte `.py` avec File > Import ; ne pas les exécuter comme programmes Python.
 
 L'importeur gère :

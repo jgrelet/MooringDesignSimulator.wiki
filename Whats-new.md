@@ -4,6 +4,8 @@
 
 ## Upcoming corrections
 
+- Restore import of old V1 moorings using the historical **1 Rain train** anchor name with the current **Rain train** entry. V1 export uses the required historical name. Other numeric names and genuinely missing components retain their existing checks.
+
 - The supplied component library now defaults to **Library-v2.xlsx**; explicit XLS loading remains available. The four supplied SQLite demos reference that workbook portably, without a developer-specific cache path. Their design, preparation and saved results are preserved.
 
 - Generated Excel library caches move to local application storage. Excel remains the reference; share the workbook and its images without SQLite caches. Existing adjacent databases are preserved. See the [component library guide](Component-library).
