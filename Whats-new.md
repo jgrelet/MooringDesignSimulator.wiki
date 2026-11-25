@@ -4,6 +4,8 @@
 
 ## Upcoming corrections
 
+- The supplied component library now defaults to **Library-v2.xlsx**; explicit XLS loading remains available. The four supplied SQLite demos reference that workbook portably, without a developer-specific cache path. Their design, preparation and saved results are preserved.
+
 - Generated Excel library caches move to local application storage. Excel remains the reference; share the workbook and its images without SQLite caches. Existing adjacent databases are preserved. See the [component library guide](Component-library).
 
 - Open **Library > Edit library** to add, duplicate or edit any loaded component in a dedicated window. **Show library** remains the browser for consultation and mooring insertion. The compact **Add new component**, **Duplicate component** and **Edit component** buttons open a form with physical units and image preview. **Save** stores the component revision and **Cancel** discards the draft. **Delete component** removes the selected entry after confirmation, retaining its historical resources for existing moorings. An Excel source opens directly in the editor through an internal SQLite working copy. Filename selection belongs to **Save library as…**. **Save library as…** saves all loaded components and images in native SQLite, retaining identities and history, or exports their current values to Excel `.xlsx`. Keep the sibling `images` folder with the saved file when sharing. Exported image references are relative. Saving a native library makes that saved file active. Existing component entries retain their identities when an Excel export is reopened. Saved project values are preserved. Public catalogue downloading and contribution exchange remain under development.

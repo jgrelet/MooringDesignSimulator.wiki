@@ -32,7 +32,7 @@ La librairie tabulaire s’ouvre avec **Library > Show library**. Son filtre rec
 
 ## 1. Ouvrir ou créer un mouillage
 
-1. Charger la librairie fournie, `library/Library-v2.xls`, avec **Library > Load new library** si nécessaire.
+1. Charger la librairie fournie, `library/Library-v2.xlsx`, avec **Library > Load new library** si nécessaire.
 2. Ouvrir un projet avec **File > Open mooring**, ou choisir **New mooring**.
 3. Dans **Configuration > Define project**, renseigner le nom et les informations du projet. Vérifier la référence de profondeur et les conditions environnementales.
 4. Enregistrer avec **Save As** sous un nouveau nom pour conserver l’original. Le format natif est `*.mooring.sqlite3` ; l’extension est ajoutée automatiquement.

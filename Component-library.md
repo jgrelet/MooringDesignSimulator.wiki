@@ -1,4 +1,4 @@
-# Component library Excel guide (`Library-v2.xls`)
+# Component library Excel guide (`Library-v2.xlsx`)
 
 ## Add an instrument and reload the library
 
@@ -19,9 +19,9 @@ In the next update, the **Show library** panel title shows the full path to the 
 [Use the Application](UseApplication) · [History](Whats-new#history)
 
 
-Open either **.xls** or **.xlsx** with **Library > Load new library**. Both use the same V2 metadata, component rules and physical-value normalization. The chosen source is never rewritten. Each source path and format has a separate local cache, so same-name workbooks remain independent. Share the workbook and its image folder; the recipient rebuilds their own cache. Existing databases beside the workbook are left untouched. Formula results must already be saved by Excel or LibreOffice; unresolved calculations and Excel error cells are rejected. The bundled `Library-v2.xls` provides the initial library. Explicit conversion of an older library creates a separate `.xls` V2 copy.
+Open either **.xls** or **.xlsx** with **Library > Load new library**. Both use the same V2 metadata, component rules and physical-value normalization. The chosen source is never rewritten. Each source path and format has a separate local cache, so same-name workbooks remain independent. Share the workbook and its image folder; the recipient rebuilds their own cache. Existing databases beside the workbook are left untouched. Formula results must already be saved by Excel or LibreOffice; unresolved calculations and Excel error cells are rejected. The bundled `Library-v2.xlsx` provides the initial library. Explicit conversion of an older library creates a separate `.xls` V2 copy.
 
-This document explains how to fill the columns in `library/Library-v2.xls`, worksheet
+This document explains how to fill the columns in `library/Library-v2.xlsx`, worksheet
 by worksheet. These values feed the SQLite cache, tooltips, the static simulation,
 and PDF reports.
 

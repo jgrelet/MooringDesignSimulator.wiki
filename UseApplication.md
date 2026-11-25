@@ -32,7 +32,7 @@ Open the tabular library with **Library > Show library**. Its filter searches na
 
 ## 1. Open or create a mooring
 
-1. Load the supplied `library/Library-v2.xls` through **Library > Load new library** if necessary.
+1. Load the supplied `library/Library-v2.xlsx` through **Library > Load new library** if necessary.
 2. Choose **File > Open mooring**, or **New mooring**.
 3. Enter project details through **Configuration > Define project**. Check the depth reference and environmental conditions.
 4. Use **Save As** with a new name to preserve the original. The native format is `*.mooring.sqlite3`; its extension is added automatically.

@@ -1,4 +1,4 @@
-# Guide du fichier Excel de librairie (`Library-v2.xls`)
+# Guide du fichier Excel de librairie (`Library-v2.xlsx`)
 
 ## Ajouter un instrument et recharger la librairie
 
@@ -19,10 +19,10 @@ Dans la prochaine mise à jour, le titre du panneau **Show library** indique le 
 [Utilisation](UseApplication-fr) · [Historique](Whats-new-fr#historique)
 
 
-Ouvrir au choix un fichier **.xls** ou **.xlsx** avec **Library > Load new library**. Les deux utilisent les mêmes métadonnées V2, règles de composants et normalisations des valeurs physiques. Le fichier choisi n’est jamais réécrit. Chaque chemin source et chaque format disposent d’un cache local distinct : les classeurs de même nom restent indépendants. Partager le classeur et son dossier d’images ; le destinataire reconstruit son propre cache. Les bases déjà présentes à côté du classeur restent intactes. Les résultats des formules doivent être enregistrés par Excel ou LibreOffice ; les calculs non enregistrés et cellules en erreur sont refusés. Le fichier fourni `Library-v2.xls` sert au premier démarrage. La conversion explicite d’une ancienne librairie produit une copie V2 distincte en `.xls`.
+Ouvrir au choix un fichier **.xls** ou **.xlsx** avec **Library > Load new library**. Les deux utilisent les mêmes métadonnées V2, règles de composants et normalisations des valeurs physiques. Le fichier choisi n’est jamais réécrit. Chaque chemin source et chaque format disposent d’un cache local distinct : les classeurs de même nom restent indépendants. Partager le classeur et son dossier d’images ; le destinataire reconstruit son propre cache. Les bases déjà présentes à côté du classeur restent intactes. Les résultats des formules doivent être enregistrés par Excel ou LibreOffice ; les calculs non enregistrés et cellules en erreur sont refusés. Le fichier fourni `Library-v2.xlsx` sert au premier démarrage. La conversion explicite d’une ancienne librairie produit une copie V2 distincte en `.xls`.
 
 Ce document décrit comment remplir correctement les colonnes du classeur Excel
-`library/Library-v2.xls`, feuille par feuille. Ces valeurs alimentent le cache
+`library/Library-v2.xlsx`, feuille par feuille. Ces valeurs alimentent le cache
 SQLite, les infobulles, la simulation statique et les rapports PDF.
 
 Pour le flux de travail (charger, modifier, recharger) voir aussi
@@ -102,7 +102,7 @@ positives**. Le libellé de colonne indique la nature physique :
 | `Ropes`, `Terminals`, `Instruments`, `Releases` | `Mass (kg, Wet)` / `Mass (Wet, kg per meter)` | masse immergée (**valeur positive**) |
 | `Anchors` | `Mass (kg, dry)` | masse mesurée dans l'air ; **vide** si le lest est calculé par la simulation |
 
-L'import vers `Library-v2.xls.sqlite3` calcule alors les champs internes `mass_solver_kg`
+L'import vers le cache SQLite local calcule alors les champs internes `mass_solver_kg`
 (signe solveur), `mass_submerged_kg` et, pour les lests, `mass_dry_kg`. L'utilisateur
 ne manipule pas ces conventions internes.
 
