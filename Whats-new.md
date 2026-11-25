@@ -4,14 +4,6 @@
 
 ## Upcoming corrections
 
-- Continue V1 imports despite missing or ambiguous catalogue names, then list skipped segments by original position and reason. Missing supports also skip their clamps, and missing bottom components do not transfer ballast to earlier segments. Review the incomplete design before simulation.
-
-- Restore import of old V1 moorings using the historical **1 Rain train** anchor name with the current **Rain train** entry. V1 export uses the required historical name. Other numeric names and genuinely missing components retain their existing checks.
-
-- The supplied component library now defaults to **Library-v2.xlsx**; explicit XLS loading remains available. The four supplied SQLite demos reference that workbook portably, without a developer-specific cache path. Their design, preparation and saved results are preserved.
-
-- Generated Excel library caches move to local application storage. Excel remains the reference; share the workbook and its images without SQLite caches. Existing adjacent databases are preserved. See the [component library guide](Component-library).
-
 - Open **Library > Edit library** to add, duplicate or edit any loaded component in a dedicated window. **Show library** remains the browser for consultation and mooring insertion. The compact **Add new component**, **Duplicate component** and **Edit component** buttons open a form with physical units and image preview. **Save** stores the component revision and **Cancel** discards the draft. **Delete component** removes the selected entry after confirmation, retaining its historical resources for existing moorings. An Excel source opens directly in the editor through an internal SQLite working copy. Filename selection belongs to **Save library as…**. **Save library as…** saves all loaded components and images in native SQLite, retaining identities and history, or exports their current values to Excel `.xlsx`. Keep the sibling `images` folder with the saved file when sharing. Exported image references are relative. Saving a native library makes that saved file active. Existing component entries retain their identities when an Excel export is reopened. Saved project values are preserved. Public catalogue downloading and contribution exchange remain under development.
 
 <p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-editor.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-editor.png" alt="Dedicated library editor with grouped component controls and native SQLite or Excel saving." width="1000"></a></p>
@@ -22,6 +14,20 @@
 
 <p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-saved-design.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-saved-design.png" alt="Design view after saving a portable library, with component artwork retained." width="1200"></a></p>
 <p align="center"><em>Design view after saving a portable library, with component artwork retained.</em></p>
+
+## Covered version: 2.1.0-RC19
+
+## 2.1.0-RC19 — Windows test candidate
+
+Local Windows candidate for testing. GitHub publication is deferred; the public README still links to the latest published downloads.
+
+- Continue V1 imports despite missing or ambiguous catalogue names, then list skipped segments by original position and reason. Missing supports also skip their clamps, and missing bottom components do not transfer ballast to earlier segments. Review the incomplete design before simulation.
+
+- Restore import of old V1 moorings using the historical **1 Rain train** anchor name with the current **Rain train** entry. V1 export uses the required historical name. Other numeric names and genuinely missing components retain their existing checks.
+
+- The supplied component library now defaults to **Library-v2.xlsx**; explicit XLS loading remains available. The four supplied SQLite demos reference that workbook portably, without a developer-specific cache path. Their design, preparation and saved results are preserved.
+
+- Generated Excel library caches move to local application storage. Excel remains the reference; share the workbook and its images without SQLite caches. Existing adjacent databases are preserved. See the [component library guide](Component-library).
 
 - PDF export remembers the last folder across sessions and shares it between reports and A3 Deployment Sheets. On A3 sheets, short component images scale with the text rows to reduce gaps between segments.
 
@@ -38,8 +44,6 @@
 - Warn when inserting an anchor without a positive dry mass and keep the PDF summary focused on physical results.
 
 - Design report results include elastic cable elongation, as in simulation; the Design diagram remains nominal. See [reports](Interface#reports-and-deployment-sheet).
-
-## Covered version: 2.1.0-RC18
 
 This summary presents distributed features and links to practical instructions. The [full history](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) remains in the changelog.
 

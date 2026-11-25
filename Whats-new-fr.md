@@ -4,14 +4,6 @@
 
 ## Corrections à venir
 
-- Poursuivre l’import V1 malgré les noms absents ou ambigus dans la librairie, puis lister les segments ignorés avec leur position d’origine et la raison. Les supports manquants entraînent aussi l’omission de leurs instruments clampés ; un composant inférieur absent ne reporte pas son lest sur les segments précédents. Vérifier le mouillage incomplet avant simulation.
-
-- Rétablir l’import des anciens mouillages V1 utilisant le nom historique de lest **1 Rain train**, reconnu dans l’entrée actuelle **Rain train**. L’export V1 utilise le nom historique requis. Les autres noms numériques et les composants réellement absents conservent leurs contrôles.
-
-- La librairie fournie devient **Library-v2.xlsx** par défaut ; le chargement explicite de XLS reste disponible. Les quatre démos SQLite fournies référencent ce classeur de façon portable, sans chemin de cache propre au poste du développeur. Leur conception, préparation et résultats enregistrés sont conservés.
-
-- Les caches générés des librairies Excel passent dans les données locales de l’application. Excel reste la référence ; partager le classeur et ses images sans les caches SQLite. Les bases déjà présentes à côté des classeurs sont conservées. Voir le [guide de la librairie](Component-library-fr).
-
 - Ouvrir **Library > Edit library** pour ajouter, dupliquer ou modifier tous les composants chargés dans une fenêtre dédiée. **Show library** reste le navigateur de consultation et d’insertion dans le mouillage. Les boutons compacts **Add new component**, **Duplicate component** et **Edit component** ouvrent un formulaire avec unités physiques et aperçu de l’image. **Save** enregistre la révision du composant et **Cancel** abandonne le brouillon. **Delete component** retire la fiche sélectionnée après confirmation et conserve ses ressources historiques pour les mouillages existants. Un classeur Excel s’ouvre directement dans l’éditeur grâce à une copie de travail SQLite interne. Le choix du fichier se fait avec **Save library as…**. **Save library as…** sauvegarde tous les composants chargés et leurs images en SQLite natif, avec identifiants et historique, ou exporte les valeurs courantes en Excel `.xlsx`. Conserver le dossier `images` voisin avec le fichier lors du partage. Les chemins d’images exportés sont relatifs. Une sauvegarde native sélectionne le fichier enregistré comme librairie active. Les identifiants des fiches existantes sont conservés au rechargement d’un export Excel. Les valeurs enregistrées dans les projets sont préservées. Le téléchargement du catalogue public et l’échange des contributions restent en développement.
 
 <p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-editor.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-editor.png" alt="Éditeur de librairie avec commandes de composants regroupées et sauvegarde en SQLite natif ou Excel." width="1000"></a></p>
@@ -22,6 +14,20 @@
 
 <p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-saved-design.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-saved-design.png" alt="Vue Design après sauvegarde d’une librairie portable, avec les images des composants conservées." width="1200"></a></p>
 <p align="center"><em>Vue Design après sauvegarde d’une librairie portable, avec les images des composants conservées.</em></p>
+
+## Version couverte : 2.1.0-RC19
+
+## 2.1.0-RC19 — Candidate de test Windows
+
+Candidate Windows locale destinée aux tests. La publication GitHub est différée ; le README public conserve les liens vers les derniers téléchargements publiés.
+
+- Poursuivre l’import V1 malgré les noms absents ou ambigus dans la librairie, puis lister les segments ignorés avec leur position d’origine et la raison. Les supports manquants entraînent aussi l’omission de leurs instruments clampés ; un composant inférieur absent ne reporte pas son lest sur les segments précédents. Vérifier le mouillage incomplet avant simulation.
+
+- Rétablir l’import des anciens mouillages V1 utilisant le nom historique de lest **1 Rain train**, reconnu dans l’entrée actuelle **Rain train**. L’export V1 utilise le nom historique requis. Les autres noms numériques et les composants réellement absents conservent leurs contrôles.
+
+- La librairie fournie devient **Library-v2.xlsx** par défaut ; le chargement explicite de XLS reste disponible. Les quatre démos SQLite fournies référencent ce classeur de façon portable, sans chemin de cache propre au poste du développeur. Leur conception, préparation et résultats enregistrés sont conservés.
+
+- Les caches générés des librairies Excel passent dans les données locales de l’application. Excel reste la référence ; partager le classeur et ses images sans les caches SQLite. Les bases déjà présentes à côté des classeurs sont conservées. Voir le [guide de la librairie](Component-library-fr).
 
 - L’export PDF mémorise le dernier dossier entre les sessions et le partage entre les rapports et les fiches A3. Sur les fiches A3, les images courtes s’adaptent à la hauteur du texte pour réduire les blancs entre segments.
 
@@ -38,8 +44,6 @@
 - Avertissement à l’ajout d’un lest sans masse sèche positive et résumé PDF limité aux résultats physiques.
 
 - Les résultats du rapport Design incluent l’allongement élastique des câbles, comme en simulation ; le dessin Design reste nominal. Voir les [rapports](Interface-fr#rapports-et-fiche-de-déploiement).
-
-## Version couverte : 2.1.0-RC18
 
 Cette synthèse présente les fonctions distribuées et renvoie vers leurs guides pratiques. L’[historique complet](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md) reste dans le changelog.
 
