@@ -4,13 +4,6 @@
 
 ## Corrections à venir
 
-- Les deux exports PDF proposent **Simulation** pour reprendre les résultats à jour de l’onglet sélectionné, ou la référence sans courant depuis les autres onglets. Les deux documents précisent le scénario et l’allongement.
-- La barre d’état affiche le chemin du fichier ouvert, y compris celui de la source V1 avant enregistrement. La première sauvegarde propose le nom du fichier V1 sans son extension. **Help > View Logs...** ouvre une fenêtre MDS séparée à la dernière ligne du journal. **Ctrl+Maj+L** ouvre la console MDS en direct, y compris dans l’application compilée. Ce raccourci figure dans **Help > Keyboard shortcuts**.
-- Les mouillages SQLite sont enregistrés avec une seule extension `.mooring.sqlite3`. Les anciens mouillages `.sqlite3` sont enregistrés avec l’extension standard.
-
-<p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/pdf-simulation-source.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/pdf-simulation-source.png" alt="Options du rapport de simulation avec le scénario sans courant sélectionné." width="490"></a></p>
-<p align="center"><em>Options du rapport de simulation avec le scénario sans courant sélectionné.</em></p>
-
 - Ouvrir **Library > Edit library** pour ajouter, dupliquer ou modifier tous les composants chargés dans une fenêtre dédiée. **Show library** reste le navigateur de consultation et d’insertion dans le mouillage. Les boutons compacts **Add new component**, **Duplicate component** et **Edit component** ouvrent un formulaire avec unités physiques et aperçu de l’image. **Save** enregistre la révision du composant et **Cancel** abandonne le brouillon. **Delete component** retire la fiche sélectionnée après confirmation et conserve ses ressources historiques pour les mouillages existants. Un classeur Excel s’ouvre directement dans l’éditeur grâce à une copie de travail SQLite interne. Le choix du fichier se fait avec **Save library as…**. **Save library as…** sauvegarde tous les composants chargés et leurs images en SQLite natif, avec identifiants et historique, ou exporte les valeurs courantes en Excel `.xlsx`. Conserver le dossier `images` voisin avec le fichier lors du partage. Les chemins d’images exportés sont relatifs. Une sauvegarde native sélectionne le fichier enregistré comme librairie active. Les identifiants des fiches existantes sont conservés au rechargement d’un export Excel. Les valeurs enregistrées dans les projets sont préservées. Le téléchargement du catalogue public et l’échange des contributions restent en développement.
 
 <p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-editor.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-editor.png" alt="Éditeur de librairie avec commandes de composants regroupées et sauvegarde en SQLite natif ou Excel." width="1000"></a></p>
@@ -22,7 +15,18 @@
 <p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-saved-design.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-saved-design.png" alt="Vue Design après sauvegarde d’une librairie portable, avec les images des composants conservées." width="1200"></a></p>
 <p align="center"><em>Vue Design après sauvegarde d’une librairie portable, avec les images des composants conservées.</em></p>
 
-## Version couverte : 2.1.0-RC19
+## Version couverte : 2.1.0-RC20
+
+## 2.1.0-RC20 — Version candidate Windows
+
+Version candidate Windows pour les essais, diffusée via le OneDrive du mainteneur.
+
+- Les deux exports PDF proposent **Simulation** pour reprendre les résultats à jour de l’onglet sélectionné, ou la référence sans courant depuis les autres onglets. Les deux documents précisent le scénario et l’allongement.
+- La barre d’état affiche le chemin du fichier ouvert, y compris celui de la source V1 avant enregistrement. La première sauvegarde propose le nom du fichier V1 sans son extension. **Help > View Logs...** ouvre une fenêtre MDS séparée à la dernière ligne du journal. **Ctrl+Maj+L** ouvre la console MDS en direct, y compris dans l’application compilée. Ce raccourci figure dans **Help > Keyboard shortcuts**.
+- Les mouillages SQLite sont enregistrés avec une seule extension `.mooring.sqlite3`. Les anciens mouillages `.sqlite3` sont enregistrés avec l’extension standard.
+
+<p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/pdf-simulation-source.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/pdf-simulation-source.png" alt="Options du rapport de simulation avec le scénario sans courant sélectionné." width="490"></a></p>
+<p align="center"><em>Options du rapport de simulation avec le scénario sans courant sélectionné.</em></p>
 
 ## 2.1.0-RC19 — Candidate de test Windows
 

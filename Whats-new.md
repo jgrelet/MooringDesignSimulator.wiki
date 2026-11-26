@@ -4,13 +4,6 @@
 
 ## Upcoming corrections
 
-- Both PDF exports add **Simulation** for the up-to-date result in the selected tab, or the no-current reference from other tabs. Both documents identify the scenario and elongation.
-- The status bar shows the opened file path, including the original V1 source before saving. The first V1 save suggests the source filename without its extension. **Help > View Logs...** opens a separate MDS window at the last line of the current log. **Ctrl+Shift+L** opens the live MDS console, including in the windowed build. This shortcut is listed under **Help > Keyboard shortcuts**.
-- Save SQLite moorings with a single `.mooring.sqlite3` extension. Older `.sqlite3` moorings are saved under the standard extension.
-
-<p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/pdf-simulation-source.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/pdf-simulation-source.png" alt="Simulation report options with the no-current scenario selected." width="490"></a></p>
-<p align="center"><em>Simulation report options with the no-current scenario selected.</em></p>
-
 - Open **Library > Edit library** to add, duplicate or edit any loaded component in a dedicated window. **Show library** remains the browser for consultation and mooring insertion. The compact **Add new component**, **Duplicate component** and **Edit component** buttons open a form with physical units and image preview. **Save** stores the component revision and **Cancel** discards the draft. **Delete component** removes the selected entry after confirmation, retaining its historical resources for existing moorings. An Excel source opens directly in the editor through an internal SQLite working copy. Filename selection belongs to **Save library as…**. **Save library as…** saves all loaded components and images in native SQLite, retaining identities and history, or exports their current values to Excel `.xlsx`. Keep the sibling `images` folder with the saved file when sharing. Exported image references are relative. Saving a native library makes that saved file active. Existing component entries retain their identities when an Excel export is reopened. Saved project values are preserved. Public catalogue downloading and contribution exchange remain under development.
 
 <p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-editor.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-editor.png" alt="Dedicated library editor with grouped component controls and native SQLite or Excel saving." width="1000"></a></p>
@@ -22,7 +15,18 @@
 <p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-saved-design.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-saved-design.png" alt="Design view after saving a portable library, with component artwork retained." width="1200"></a></p>
 <p align="center"><em>Design view after saving a portable library, with component artwork retained.</em></p>
 
-## Covered version: 2.1.0-RC19
+## Covered version: 2.1.0-RC20
+
+## 2.1.0-RC20 — Windows test candidate
+
+Local Windows candidate for testing, distributed through the maintainer’s OneDrive.
+
+- Both PDF exports add **Simulation** for the up-to-date result in the selected tab, or the no-current reference from other tabs. Both documents identify the scenario and elongation.
+- The status bar shows the opened file path, including the original V1 source before saving. The first V1 save suggests the source filename without its extension. **Help > View Logs...** opens a separate MDS window at the last line of the current log. **Ctrl+Shift+L** opens the live MDS console, including in the windowed build. This shortcut is listed under **Help > Keyboard shortcuts**.
+- Save SQLite moorings with a single `.mooring.sqlite3` extension. Older `.sqlite3` moorings are saved under the standard extension.
+
+<p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/pdf-simulation-source.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/pdf-simulation-source.png" alt="Simulation report options with the no-current scenario selected." width="490"></a></p>
+<p align="center"><em>Simulation report options with the no-current scenario selected.</em></p>
 
 ## 2.1.0-RC19 — Windows test candidate
 
