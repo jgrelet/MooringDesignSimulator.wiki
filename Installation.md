@@ -6,10 +6,10 @@ Both **Python / PySide6** and **Rust / mds-gui** are cross-platform: **Windows, 
 
 ## Binary installation
 
-Download the latest available version from GitHub or the OneDrive mirror:
+Download the latest available version from GitHub or the Google Drive:
 
 - [GitHub releases](https://github.com/jgrelet/MooringDesignSimulator/releases)
-- [OneDrive mirror](https://1drv.ms/f/c/be92ea594b94cdce/IgAfXMAZMKe4RaSl96BxX8dJAfWHU9u-r8ky-FK3yJPCdiw?e=hUyrJx)
+- [Google Drive](https://drive.google.com/drive/folders/1sHDrq_eoT6s5SJP03hzDAy8EkFaeUe5Z?usp=sharing)
 
 Download the archive for the target operating system, extract it into a working folder, then run the supplied executable.
 
@@ -28,6 +28,49 @@ For an existing Windows installation, the release also provides **mooringDesignS
 **Examples** : open `examples/demo/FC1.mooring.sqlite3` or import the V1 text projects `examples/demo/Luckyscale.py` / `examples/demo/Microrio.py` (see [How to use the application](UseApplication)).
 
 The Python application also includes an optional native numerical engine. Select **Rust (experimental)** in Global configuration to use it; Python remains the default. This needs no separate Rust installation and uses the same library and SQLite projects.
+
+## Updating MDS on Windows and Linux
+
+The client with built-in official channels checks for updates at startup.
+**Help > Check for Updates...** also starts a manual check. No URL, API key
+file or signing key is requested.
+
+The check and its result identify the channel and its source. The version
+displayed during a check is the one already installed.
+
+1. In **Configuration > Set global configuration**, select **Update channel**
+   when needed. **Stable** receives public GitHub releases and **Testers**
+   receives candidates from the MDS Google Drive folder.
+2. Accept the offered update. MDS downloads the complete package and verifies
+   its signature and hash. Intermediate versions can be skipped. Network
+   failures do not change your selected channel.
+3. If the library differs, choose **Replace**, **Create a copy** or **Keep
+   current library**. Copies include the associated images.
+4. Follow progress and the project-saving prompts. MDS installs the files,
+   restarts and offers to show release notes. **Help > Changelogs...** also
+   opens them.
+
+Automatic installation supports Windows amd64 and Linux amd64/arm64 in a
+folder writable by the user. For protected installations, download the full
+archive and follow your administrator’s procedure. On macOS, download and
+replace the appropriate distribution manually.
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-channel-preferences.png" alt="Global configuration with the update channel selector." width="385"></p>
+<p align="center"><em>Global configuration with the update channel selector.</em></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-check-testers.png" alt="Update check showing the Testers source and the installed version." width="580"></p>
+<p align="center"><em>Update check showing the Testers source and the installed version.</em></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-result-stable.png" alt="Result identifying the Stable source after the progress window has closed." width="400"></p>
+<p align="center"><em>Result identifying the Stable source after the progress window has closed.</em></p>
+
+### Older installations
+
+Older trial-channel clients still request the Google Drive URL, API key file
+and signing public key `.pub` to receive the transition client. The private
+signing key remains exclusively with the maintainer. After the new channel
+is validated, old official settings are retired automatically. A fresh
+installation of the new client uses its built-in addresses and public key.
 
 ## Rust application
 
@@ -66,6 +109,14 @@ download all listed files or compare only the line for your archive. The GitHub
 manifest covers the platform archives, standalone executable and delivery documents.
 
 Obtain the checksums from the official release. A SHA-256 digest verifies file integrity against that reference; it is not a digital publisher signature.
+
+
+## Update diagnostics
+
+Use **Help > View Console...** or **Ctrl+Shift+L** for live diagnostics. **Help > Changelogs...** opens the Markdown release notes viewer. The update procedure above applies to the official channel client; older trial clients need their existing configuration for the transition.
+
+<p align="center"><img src="images/help-console-changelog.png" alt="Help menu with update checks, console and release notes." width="300"></p>
+<p align="center"><em>Help menu with update checks, console and release notes.</em></p>
 
 <!-- wiki-navigation -->
 

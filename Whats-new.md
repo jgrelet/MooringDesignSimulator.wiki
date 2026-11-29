@@ -15,11 +15,47 @@
 <p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-saved-design.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-saved-design.png" alt="Design view after saving a portable library, with component artwork retained." width="1200"></a></p>
 <p align="center"><em>Design view after saving a portable library, with component artwork retained.</em></p>
 
-## Covered version: 2.1.0-RC20
+## Covered version: 2.1.0-RC22
+
+### Additional private test: 2.1.0-RC23
+
+The Testers channel offers this Windows candidate to validate the update from the refreshed RC22 transition client. Download that RC22 installation once, keep a copy, then use **Help > Check for Updates** with **Testers** selected. The update uses the complete ZIP, including the bundled component library and images; if the library differs, choose to replace it, create a copy or keep the current library.
+
+## 2.1.0-RC22 — Windows release candidate
+
+The refreshed Windows transition client includes built-in Testers (Google Drive) and Stable (GitHub) channels. New installations need no URL or key files. Checks identify their source and installed version; update preparation stays responsive, and completed workspaces are cleaned automatically. Use the complete package for a fresh installation. See [the update procedure](Installation#updating-mds-on-windows-and-linux). The Linux installer remains under native qualification and macOS auto-update is deferred.
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-progress.png" alt="Update download with transferred size and percentage." width="580"></p>
+<p align="center"><em>Update download with transferred size and percentage.</em></p>
+
+Windows signed ZIP update for testing on the MDS Google Drive channel.
+
+- Windows also exposes **Check for Updates...** when running from source with **task run**. This reports the available version. Installation uses the compiled MDS application.
+
+- MDS protects Google Drive API keys with Windows DPAPI. Plaintext and file-based settings migrate automatically. Help > View Console exposes Ctrl+Shift+L, and Help > Changelogs opens a dedicated Markdown viewer offered after an automatic update. Supported installations can skip intermediate releases and install the latest signed full ZIP after confirmation.
+
+<p align="center"><img src="images/help-console-changelog.png" alt="Help menu with the console shortcut and release notes." width="300"></p>
+<p align="center"><em>Help menu with the console shortcut and release notes.</em></p>
+
+<p align="center"><img src="images/changelog-viewer.png" alt="Dedicated Markdown release notes viewer." width="850"></p>
+<p align="center"><em>Dedicated Markdown release notes viewer.</em></p>
+
+## 2.1.0-RC21 — Windows release candidate
+
+The maintainer confirmed the signed ZIP update from RC20 to RC21 on a second PC. New Windows distributions are available from the MDS Google Drive folder.
+
+- Signed ZIP updates install the application, documents and bundled library with its images. When the library differs, choose **Replace**, **Create a copy** or **Keep current library**. A copy is installed in a separate versioned folder beside the executable and can be opened with **Library > Load new library**. Existing demo projects and libraries stored elsewhere are preserved. Failed installation or startup restores replaced files.
+
+<p align="center"><img src="images/portable-update-library-choice.png" alt="Library update choices before installing the signed package." width="430"></p>
+<p align="center"><em>Library update choices before installing the signed package.</em></p>
+
+- On first use, **Help > Check for Updates...** opens Google Drive update setup. Enter the shared folder link and select the local API key file and trusted public signing key.
 
 ## 2.1.0-RC20 — Windows test candidate
 
 Local Windows candidate for testing, distributed through the maintainer’s OneDrive.
+
+- The refreshed Windows build supports signed updates from a shared Google Drive folder. Use **Help > Check for Updates...** with the folder link, local API key file and trusted public signing key. **Check for Updates...** applies the update after the usual save prompts.
 
 - Both PDF exports add **Simulation** for the up-to-date result in the selected tab, or the no-current reference from other tabs. Both documents identify the scenario and elongation.
 - The status bar shows the opened file path, including the original V1 source before saving. The first V1 save suggests the source filename without its extension. **Help > View Logs...** opens a separate MDS window at the last line of the current log. **Ctrl+Shift+L** opens the live MDS console, including in the windowed build. This shortcut is listed under **Help > Keyboard shortcuts**.
@@ -48,7 +84,6 @@ Local Windows candidate for testing. GitHub publication is deferred; the public 
   <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/deployment-sheet-font-options.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/deployment-sheet-font-options.png" alt="Deployment Sheet dialog with font, size and style settings" width="490"></a>
 </p>
 <p align="center"><em>Deployment Sheet dialog with font, size and style settings</em></p>
-
 
 - Show the full path to the active library and use the last workbook selected successfully as the startup default. See the [component library guide](Component-library).
 - Choose the cable end for Design clamp distances. **FT** means From Top and **FB** means From Bottom. Report and Deployment Sheet diagrams inherit the reference selected in Design when opened and spell it out. Changing the sheet column layout retains this choice. See [clamped instruments](UseApplication#clamped-instruments).
@@ -97,7 +132,6 @@ The functional summary above and its guide links remain within the wiki and its 
 ## Next versions
 
 Features not yet distributed will be announced here with their status. Guides describe available behaviour; see also [Unreleased in the changelog](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md#unreleased).
-
 
 <!-- wiki-navigation -->
 

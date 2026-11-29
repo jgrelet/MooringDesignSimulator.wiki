@@ -15,11 +15,47 @@
 <p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-saved-design.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-saved-design.png" alt="Vue Design après sauvegarde d’une librairie portable, avec les images des composants conservées." width="1200"></a></p>
 <p align="center"><em>Vue Design après sauvegarde d’une librairie portable, avec les images des composants conservées.</em></p>
 
-## Version couverte : 2.1.0-RC20
+## Version couverte : 2.1.0-RC22
+
+### Essai privé complémentaire : 2.1.0-RC23
+
+Le canal Testers propose cette candidate Windows pour valider la mise à jour depuis le client de transition RC22 reconstruit. Télécharger une fois cette installation RC22, en conserver une copie, puis utiliser **Help > Check for Updates** avec **Testers** sélectionné. La mise à jour utilise le ZIP complet, avec la librairie fournie et ses images ; si la librairie diffère, choisir de la remplacer, de créer une copie ou de conserver la librairie actuelle.
+
+## 2.1.0-RC22 — Version candidate Windows
+
+Le client Windows de transition actualisé intègre Testers (Google Drive) et Stable (GitHub). Une nouvelle installation ne demande plus de lien ou fichier de clé. Les recherches identifient leur source et la version installée ; la préparation reste réactive et les dossiers terminés sont nettoyés automatiquement. Utiliser le paquet complet pour une première installation. Voir [la procédure de mise à jour](Installation-fr#mettre-mds-à-jour-sous-windows-et-linux). L’installateur Linux reste à qualifier nativement et la mise à jour automatique macOS est différée.
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-progress.png" alt="Téléchargement de la mise à jour avec volume transféré et pourcentage." width="580"></p>
+<p align="center"><em>Téléchargement de la mise à jour avec volume transféré et pourcentage.</em></p>
+
+Mise à jour Windows par ZIP signé, destinée aux essais depuis le canal Google Drive MDS.
+
+- Sous Windows, MDS expose aussi **Check for Updates...** en mode source avec **task run**, pour connaître la version disponible. L’installation utilise l’application MDS compilée.
+
+- MDS protège les clés API Google Drive par Windows DPAPI. Les valeurs en clair et les références à un fichier sont migrées automatiquement. Help > View Console expose Ctrl+Maj+L, et Help > Changelogs ouvre une fenêtre Markdown dédiée proposée après une mise à jour automatique. Une installation compatible peut sauter les versions intermédiaires et installer le dernier ZIP complet signé après confirmation.
+
+<p align="center"><img src="images/help-console-changelog.png" alt="Menu Help avec le raccourci de la console et les nouveautés." width="300"></p>
+<p align="center"><em>Menu Help avec le raccourci de la console et les nouveautés.</em></p>
+
+<p align="center"><img src="images/changelog-viewer.png" alt="Fenêtre dédiée de lecture des nouveautés en Markdown." width="850"></p>
+<p align="center"><em>Fenêtre dédiée de lecture des nouveautés en Markdown.</em></p>
+
+## 2.1.0-RC21 — Version candidate Windows
+
+Le mainteneur a confirmé la mise à jour par ZIP signé de RC20 vers RC21 sur un second PC. Les nouvelles distributions Windows sont disponibles dans le dossier Google Drive MDS.
+
+- Les mises à jour par ZIP signé installent l’application, les documents et la librairie fournie avec ses images. Si la librairie diffère, choisir **Replace** (remplacer), **Create a copy** (créer une copie) ou **Keep current library** (conserver la librairie actuelle). La copie est installée dans un dossier versionné voisin de l’exécutable et peut être ouverte par **Library > Load new library**. Les démonstrations existantes et les librairies situées ailleurs sont conservées. Après un échec d’installation ou de démarrage, les fichiers remplacés sont restaurés.
+
+<p align="center"><img src="images/portable-update-library-choice.png" alt="Choix de mise à jour de la librairie avant installation du paquet signé." width="430"></p>
+<p align="center"><em>Choix de mise à jour de la librairie avant installation du paquet signé.</em></p>
+
+- À la première utilisation, **Help > Check for Updates...** ouvre la configuration Google Drive. Saisir le lien du dossier partagé et sélectionner le fichier local de clé API et la clé publique de signature.
 
 ## 2.1.0-RC20 — Version candidate Windows
 
 Version candidate Windows pour les essais, diffusée via le OneDrive du mainteneur.
+
+- Le binaire Windows révisé prend en charge les mises à jour signées depuis un dossier partagé Google Drive. Dans **Help > Check for Updates...**, sélectionner le lien du dossier, le fichier local de clé API et la clé publique de signature. **Check for Updates...** applique la mise à jour après les invites habituelles de sauvegarde.
 
 - Les deux exports PDF proposent **Simulation** pour reprendre les résultats à jour de l’onglet sélectionné, ou la référence sans courant depuis les autres onglets. Les deux documents précisent le scénario et l’allongement.
 - La barre d’état affiche le chemin du fichier ouvert, y compris celui de la source V1 avant enregistrement. La première sauvegarde propose le nom du fichier V1 sans son extension. **Help > View Logs...** ouvre une fenêtre MDS séparée à la dernière ligne du journal. **Ctrl+Maj+L** ouvre la console MDS en direct, y compris dans l’application compilée. Ce raccourci figure dans **Help > Keyboard shortcuts**.
@@ -48,7 +84,6 @@ Candidate Windows locale destinée aux tests. La publication GitHub est différ�
   <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/deployment-sheet-font-options.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/deployment-sheet-font-options.png" alt="Boîte de dialogue de la fiche de déploiement avec les réglages de police, de taille et de style" width="490"></a>
 </p>
 <p align="center"><em>Boîte de dialogue de la fiche de déploiement avec les réglages de police, de taille et de style</em></p>
-
 
 - Afficher le chemin complet du fichier actif et utiliser le dernier classeur chargé avec succès comme choix par défaut au démarrage. Voir le [guide de la librairie](Component-library-fr).
 - Choisir le repère des distances des instruments clampés dans Design. **FT** signifie From Top (depuis le haut) et **FB** signifie From Bottom (depuis le bas). Les schémas du rapport et de la fiche de déploiement reprennent le repère choisi dans Design à leur ouverture et l’écrivent en toutes lettres. Le changement du nombre de colonnes de la fiche conserve ce choix. Voir [les instruments clampés](UseApplication-fr#instruments-clampés).
@@ -97,7 +132,6 @@ La synthèse fonctionnelle ci-dessus et ses liens vers les guides restent access
 ## Prochaines versions
 
 Les fonctions non encore distribuées seront annoncées ici avec leur statut. Les guides décrivent le comportement disponible ; consulter aussi [Unreleased dans le changelog](https://github.com/jgrelet/MooringDesignSimulator/blob/main/CHANGELOG.md#unreleased).
-
 
 <!-- wiki-navigation -->
 

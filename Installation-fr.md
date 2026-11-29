@@ -6,10 +6,10 @@ Les deux applications, **Python / PySide6** et **Rust / mds-gui**, sont multipla
 
 ## Installation binaire
 
-Télécharger la dernière version disponible depuis GitHub ou le miroir OneDrive :
+Télécharger la dernière version disponible depuis GitHub ou le dossier Google Drive :
 
 - [Versions sur GitHub](https://github.com/jgrelet/MooringDesignSimulator/releases)
-- [Miroir OneDrive](https://1drv.ms/f/c/be92ea594b94cdce/IgAfXMAZMKe4RaSl96BxX8dJAfWHU9u-r8ky-FK3yJPCdiw?e=hUyrJx)
+- [Google Drive](https://drive.google.com/drive/folders/1sHDrq_eoT6s5SJP03hzDAy8EkFaeUe5Z?usp=sharing)
 
 Téléchargez l'archive correspondant à votre système, extrayez-la dans un dossier de travail, puis lancez l'exécutable fourni.
 
@@ -28,6 +28,50 @@ Pour une installation Windows existante, la release fournit aussi **mooringDesig
 **Exemples** : ouvrir `examples/demo/FC1.mooring.sqlite3` ou importer les projets texte V1 `examples/demo/Luckyscale.py` / `examples/demo/Microrio.py` (voir [Utilisation](UseApplication-fr)).
 
 L’application Python inclut aussi un moteur numérique natif optionnel. Sélectionner **Rust (experimental)** dans la configuration globale pour l’utiliser ; Python reste le choix par défaut. Aucune installation séparée de Rust n’est nécessaire, avec la même librairie et les mêmes projets SQLite.
+
+## Mettre MDS à jour sous Windows et Linux
+
+Le client intégrant les canaux officiels recherche les mises à jour au
+démarrage. **Help > Check for Updates...** permet aussi une recherche manuelle.
+Aucun lien, fichier de clé API ou clé de signature n’est demandé.
+
+La recherche et son résultat indiquent le canal et sa source. La version
+affichée pendant la recherche est celle déjà installée.
+
+1. Dans **Configuration > Set global configuration**, choisir **Update
+   channel** si nécessaire. **Stable** reçoit les versions publiques GitHub et
+   **Testers** les candidates du dossier MDS Google Drive.
+2. Accepter la nouvelle version proposée. MDS télécharge le paquet complet et
+   vérifie sa signature et son empreinte. Les versions intermédiaires peuvent
+   être sautées. Une panne ne change pas le canal choisi.
+3. Si la librairie diffère, choisir **Replace**, **Create a copy** ou **Keep
+   current library**. La copie comprend les images.
+4. Suivre la progression et les invites de sauvegarde du mouillage. MDS
+   installe les fichiers et redémarre, puis propose la lecture des nouveautés.
+   **Help > Changelogs...** permet aussi de les consulter.
+
+L’installation automatique concerne Windows amd64 et Linux amd64/arm64 dans
+un dossier modifiable par l’utilisateur. Pour un emplacement protégé,
+télécharger l’archive complète et suivre la procédure de l’administrateur.
+Sous macOS, télécharger et remplacer manuellement la distribution adaptée.
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-channel-preferences.png" alt="Configuration globale avec le choix du canal de mise à jour." width="385"></p>
+<p align="center"><em>Configuration globale avec le choix du canal de mise à jour.</em></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-check-testers.png" alt="Recherche affichant la source Testers et la version installée." width="580"></p>
+<p align="center"><em>Recherche affichant la source Testers et la version installée.</em></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-result-stable.png" alt="Résultat identifiant la source Stable après fermeture de la progression." width="400"></p>
+<p align="center"><em>Résultat identifiant la source Stable après fermeture de la progression.</em></p>
+
+### Installations anciennes
+
+Les anciens clients du canal d’essai demandent encore le lien Google Drive,
+le fichier de clé API et la clé publique `.pub` pour recevoir le client de
+transition. La clé privée reste exclusivement chez le mainteneur.
+Après validation du nouveau canal, les anciens réglages officiels sont
+retirés automatiquement. Une première installation du nouveau client
+utilise directement les adresses et la clé publique intégrées.
 
 ## Application Rust
 
@@ -67,6 +111,14 @@ de votre archive. Le manifeste GitHub couvre les archives de chaque plateforme,
 le binaire Windows séparé et les documents de livraison.
 
 Téléchargez les empreintes depuis la publication officielle. Une empreinte SHA-256 permet de vérifier l’intégrité du fichier par comparaison avec cette référence ; elle ne constitue pas une signature numérique de l’éditeur.
+
+
+## Diagnostics des mises à jour
+
+Utiliser **Help > View Console...** ou **Ctrl+Maj+L** pour les diagnostics en direct. **Help > Changelogs...** ouvre le lecteur Markdown des nouveautés. La procédure ci-dessus concerne le client des canaux officiels ; les anciens clients d’essai gardent leur configuration pour la transition.
+
+<p align="center"><img src="images/help-console-changelog.png" alt="Menu Help avec vérification des mises à jour, console et nouveautés." width="300"></p>
+<p align="center"><em>Menu Help avec vérification des mises à jour, console et nouveautés.</em></p>
 
 <!-- wiki-navigation -->
 
