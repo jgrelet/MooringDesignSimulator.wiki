@@ -4,6 +4,17 @@
 
 ## Corrections à venir
 
+- Le canal Testers devient **Preview** dans la configuration et les messages de mise à jour. Les préférences existantes et les paquets signés restent valides. Le nouveau libellé attend une version compilée.
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-channel-preview.png" alt="Configuration globale avec Preview sélectionné." width="385"></p>
+<p align="center"><em>Configuration globale avec Preview sélectionné.</em></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-check-preview.png" alt="Recherche identifiant Preview et sa source Google Drive." width="580"></p>
+<p align="center"><em>Recherche identifiant Preview et sa source Google Drive.</em></p>
+
+
+- La recherche automatique au démarrage conserve le curseur normal. Après une mise à jour, la proposition de lire les nouveautés attend la fin de la recherche en arrière-plan. Cette correction est préparée dans les sources et attend un nouveau paquet compilé.
+
 - Ouvrir **Library > Edit library** pour ajouter, dupliquer ou modifier tous les composants chargés dans une fenêtre dédiée. **Show library** reste le navigateur de consultation et d’insertion dans le mouillage. Les boutons compacts **Add new component**, **Duplicate component** et **Edit component** ouvrent un formulaire avec unités physiques et aperçu de l’image. **Save** enregistre la révision du composant et **Cancel** abandonne le brouillon. **Delete component** retire la fiche sélectionnée après confirmation et conserve ses ressources historiques pour les mouillages existants. Un classeur Excel s’ouvre directement dans l’éditeur grâce à une copie de travail SQLite interne. Le choix du fichier se fait avec **Save library as…**. **Save library as…** sauvegarde tous les composants chargés et leurs images en SQLite natif, avec identifiants et historique, ou exporte les valeurs courantes en Excel `.xlsx`. Conserver le dossier `images` voisin avec le fichier lors du partage. Les chemins d’images exportés sont relatifs. Une sauvegarde native sélectionne le fichier enregistré comme librairie active. Les identifiants des fiches existantes sont conservés au rechargement d’un export Excel. Les valeurs enregistrées dans les projets sont préservées. Le téléchargement du catalogue public et l’échange des contributions restent en développement.
 
 <p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-editor.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-editor.png" alt="Éditeur de librairie avec commandes de composants regroupées et sauvegarde en SQLite natif ou Excel." width="1000"></a></p>

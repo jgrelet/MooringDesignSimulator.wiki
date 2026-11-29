@@ -4,6 +4,17 @@
 
 ## Upcoming corrections
 
+- The Testers channel is renamed **Preview** in configuration and update messages. Existing preferences and signed update packages remain valid. The new label awaits a compiled release.
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-channel-preview.png" alt="Global configuration with Preview selected." width="385"></p>
+<p align="center"><em>Global configuration with Preview selected.</em></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-check-preview.png" alt="Update check identifying Preview and its Google Drive source." width="580"></p>
+<p align="center"><em>Update check identifying Preview and its Google Drive source.</em></p>
+
+
+- Automatic startup update checks keep the normal cursor. After an update, the release-notes prompt waits for the background check to finish. This correction is prepared in sources and awaits a new compiled package.
+
 - Open **Library > Edit library** to add, duplicate or edit any loaded component in a dedicated window. **Show library** remains the browser for consultation and mooring insertion. The compact **Add new component**, **Duplicate component** and **Edit component** buttons open a form with physical units and image preview. **Save** stores the component revision and **Cancel** discards the draft. **Delete component** removes the selected entry after confirmation, retaining its historical resources for existing moorings. An Excel source opens directly in the editor through an internal SQLite working copy. Filename selection belongs to **Save library as…**. **Save library as…** saves all loaded components and images in native SQLite, retaining identities and history, or exports their current values to Excel `.xlsx`. Keep the sibling `images` folder with the saved file when sharing. Exported image references are relative. Saving a native library makes that saved file active. Existing component entries retain their identities when an Excel export is reopened. Saved project values are preserved. Public catalogue downloading and contribution exchange remain under development.
 
 <p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-editor.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-editor.png" alt="Dedicated library editor with grouped component controls and native SQLite or Excel saving." width="1000"></a></p>
