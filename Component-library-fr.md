@@ -5,7 +5,7 @@
 Dans la prochaine mise à jour, le titre du panneau **Show library** indique le chemin complet du fichier actif. Survoler **Open Excel library** pour voir le nom et le dossier du classeur qui sera ouvert. L’infobulle **Reload current library** indique le nom du classeur à recharger. Le dernier classeur chargé avec succès via **Load new library** devient le choix par défaut au démarrage. Les mouillages rouverts utilisent leur propre librairie.
 
 1. Faire une copie de sauvegarde du classeur utilisé, puis l’ouvrir dans Excel ou LibreOffice. Dans **Instruments**, dupliquer une ligne comparable et donner au nouvel instrument un **Name** unique. Renseigner ses dimensions, sa masse immergée, ses coefficients de traînée et ses possibilités de clampage à partir de données vérifiées ; ne pas déduire une masse sèche d’un volume approximatif.
-2. Copier son image PNG dans le sous-dossier approprié, par exemple `library/Pictures/Instruments/`. Dans **Image file**, saisir le chemin relatif à la librairie, par exemple `\Pictures\Instruments\SBE56.png`. Le nom et l’extension doivent correspondre au fichier ; conserver l’image avec le classeur lorsque la librairie est déplacée.
+2. [Préparer son image](#préparer-les-images-des-composants), puis copier le PNG dans le sous-dossier approprié, par exemple `library/Pictures/Instruments/`. Dans **Image file**, saisir le chemin relatif à la librairie, par exemple `\Pictures\Instruments\SBE56.png`. Le nom et l’extension doivent correspondre au fichier ; conserver l’image avec le classeur lorsque la librairie est déplacée.
 3. Enregistrer le classeur, y compris les résultats calculés des formules. Ne pas supprimer la feuille `_MooringMetadata` ni modifier ses identifiants de format.
 4. Dans l’application, choisir **Library > Reload current library** pour recharger le classeur courant, ou **Library > Load new library** pour sélectionner un autre `.xls` ou `.xlsx`.
 5. L’application valide les données et crée ou actualise son cache SQLite dans les données locales de l’application, hors du dossier des classeurs. Ces fichiers sont générés pour l’application ; modifier le classeur source, jamais le cache. Les deux formats ont des caches distincts.
@@ -306,6 +306,109 @@ W_{\text{apparent}} = m_{\text{sec}} \left(1 - \frac{\rho_e}{\rho_m}\right)
 
 ---
 
+## Préparer les images des composants
+
+### Format et transparence : 24, 32 ou 64 bits ?
+
+L'image sert à représenter le composant dans la librairie, le plan et les rapports.
+Elle ne définit ni sa longueur réelle, ni sa masse, ni sa traînée : ces valeurs
+restent dans les colonnes physiques du composant. **Pictures** désigne le dossier
+des fichiers ; **Image file** est le champ qui relie le composant à son image.
+
+Pour une nouvelle image, choisir de préférence un **PNG RVBA/RGBA, 8 bits par
+canal, soit 32 bits par pixel, avec fond transparent**. Voici les différences :
+
+| Réglage de l'image | Signification | Usage dans MDS |
+| --- | --- | --- |
+| RGB/RVB 24 bits | 8 bits de rouge, vert et bleu, sans canal alpha explicite | Utilisable, notamment sur fond blanc, mais sans transparence progressive portée par un canal alpha |
+| RGBA/RVBA 32 bits | RGB 24 bits + 8 bits alpha pour la transparence | Choix conseillé pour de nouvelles images PNG |
+| RGBA/RVBA 64 bits | 16 bits pour chacun des quatre canaux | Inutile pour ces pictogrammes ; exporter en 8 bits par canal |
+
+La profondeur de l'image n'a aucun rapport avec un Windows ou un exécutable
+64 bits. Les anciens BMP restent utilisables ; il n'est pas nécessaire de
+convertir une image qui s'affiche correctement. Éviter JPEG pour les nouvelles
+silhouettes : il ne conserve pas de canal alpha et sa compression peut laisser
+un halo. Le [format PNG](https://www.w3.org/TR/png/) permet de conserver les
+contours et la transparence sans perte.
+
+### Préparer la silhouette et son axe
+
+1. Partir d'un dessin ou d'une photo de profil que vous avez le droit de partager.
+   Garder uniquement le composant, sans légende, règle graduée, ombre portée ni
+   câble ajouté pour montrer le mouillage. Une vue de profil sans perspective
+   prononcée facilite les raccordements.
+2. Orienter l'élément tel qu'il doit apparaître dans le plan. Pour un composant
+   traversé par la ligne principale, placer l'attache supérieure en haut et
+   l'attache inférieure en bas, sur une même verticale.
+3. Dans l'éditeur d'images, afficher la grille ou poser un repère vertical au
+   **milieu de la largeur de l'image**. Déplacer la silhouette pour que ses points
+   d'attache soient sur ce repère. C'est l'axe de raccordement qui compte, pas le
+   centre de la masse visible. Ne pas étirer la photo pour la recentrer : déplacer
+   le contenu ou ajuster le canevas, en gardant les proportions.
+4. Détourer le composant et garder un fond transparent propre. Retirer les pixels
+   isolés et les grandes marges inutiles ; ne pas couper les œillets ni les
+   extrémités. Supprimer le repère avant l'export : MDS dessine lui-même la ligne.
+5. Comparer la taille en pixels à celle d'une image fournie pour la même famille.
+   Il n'existe pas de taille unique imposée. La résolution d'impression en DPI
+   ne définit pas l'échelle du composant dans MDS. Ajuster **Visual scale** après
+   contrôle, sans modifier les dimensions physiques pour corriger l'affichage.
+
+MDS centre l'image sur l'axe et retire les pixels blancs ou presque blancs.
+Des détails utiles très clairs peuvent donc disparaître : vérifier les contours
+et conserver un contraste suffisant. Selon le type de composant, les bords
+transparents peuvent aussi être recadrés, notamment pour les câbles et les
+instruments clampés. Les grandes marges ne sont donc pas une méthode fiable
+pour déplacer ces éléments. Les terminaux conservent leur largeur de canevas,
+mais leurs marges verticales sont retirées pour permettre les raccordements.
+
+Pour un instrument clampé, préparer l'image de l'instrument seul. L'application
+le place à côté du câble support et trace sa liaison ; ne pas dessiner une portion
+du câble dans chaque image pour essayer d'imposer cette position.
+
+### Avec Paint ou un autre éditeur
+
+Dans **Paint**, ouvrir une copie de l'image, redresser et recadrer le composant,
+puis le positionner sur l'axe. Si votre version propose les calques et la
+transparence, masquer ou retirer le fond et exporter en PNG. Le damier de
+l'éditeur indique les zones transparentes : il ne doit pas être dessiné dans
+l'image. Rouvrir le PNG exporté pour vérifier que le fond est bien transparent.
+Si Paint ne permet pas de conserver ce fond, utiliser un éditeur avec canal
+alpha, comme **GIMP**. Un fond blanc uniforme reste possible pour un ancien
+flux BMP, mais il faut contrôler le résultat après suppression du blanc par MDS.
+
+Dans **GIMP**, travailler en mode RVB, ajouter un canal alpha au calque si
+nécessaire, retirer le fond, utiliser un guide vertical central pour l'alignement,
+puis exporter en PNG avec 8 bits par canal et alpha. Garder le fichier de travail
+avec ses calques séparément du PNG à diffuser. Voir les explications sur
+[l'export PNG](https://docs.gimp.org/en_GB/gimp-images-out.html) et
+[les calques et la transparence de Paint](https://blogs.windows.com/windows-insider/2023/09/18/paint-app-update-adding-support-for-layers-and-transparency-begins-rolling-out-to-windows-insiders/).
+
+### Relier l'image à la librairie et vérifier le résultat
+
+Copier par exemple `MonCapteur.png` dans `Pictures/Instruments/`, à côté du
+classeur, puis renseigner **Image file** avec
+`Pictures/Instruments/MonCapteur.png` (la notation historique
+`\Pictures\Instruments\MonCapteur.png` est aussi reconnue). Respecter exactement
+le nom, l'extension et les majuscules, en particulier pour une utilisation Linux.
+Ne pas incorporer l'image dans une cellule Excel : MDS lit le fichier indiqué.
+Partager le classeur et son dossier Pictures ensemble.
+
+Si le mainteneur vous a fourni **mooringLibraryViewer.exe**, l'ouvrir puis choisir
+le classeur avec **Open** ou **Browse**. **Cards** permet d'inspecter l'image et
+ses propriétés ; **Mooring line** montre l'alignement sur un axe et les jonctions
+des terminaux ; **Clamp demo** illustre le placement latéral des instruments.
+Utiliser **Filter** pour retrouver le composant et **Zoom** pour contrôler
+contours, fond, raccords et proportions. Si une image remplacée reste affichée,
+fermer et rouvrir le visualiseur avant de recharger le classeur.
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/component-image-axis-viewer.png" alt="Visualiseur de librairie, vue Mooring line avec les images réelles des terminaux." width="1040"></p>
+<p align="center"><em>La vue Mooring line du visualiseur affiche les images des terminaux sur un axe commun, avec leur facteur visual_scale.</em></p>
+
+Enfin, utiliser **Library > Reload current library** dans MDS et vérifier le
+composant dans un mouillage d'essai ainsi que dans le rapport ou la fiche de
+déploiement si l'image y est utilisée. Le visualiseur ne valide pas les
+propriétés physiques ni la simulation.
+
 ## 8. Vérifications avant publication
 
 1. **Nom unique** par feuille, cohérent avec les projets existants.
@@ -315,7 +418,7 @@ W_{\text{apparent}} = m_{\text{sec}} \left(1 - \frac{\rho_e}{\rho_m}\right)
    la formule de masse immergée.
 4. **Câbles** : $`A \approx D`$ par mètre ; masse linéaire cohérente avec le
    diamètre et le matériau.
-5. **Images** : fichier image PNG ou BMP présent sous `library/Pictures/…`.
+5. **Images** : fichier PNG ou BMP présent, chemin exact, transparence et axe vérifiés ; voir [Préparer les images des composants](#préparer-les-images-des-composants).
 6. **Rechargement** : `Reload current library`, puis contrôler infobulles et une
    simulation de référence.
 

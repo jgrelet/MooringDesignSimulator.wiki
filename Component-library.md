@@ -5,7 +5,7 @@
 In the next update, the **Show library** panel title shows the full path to the active file. Hover over **Open Excel library** to see which workbook and folder it will open. The **Reload current library** tooltip names the workbook it reloads. The last workbook successfully selected with **Load new library** becomes the startup default. Reopened moorings use their own library.
 
 1. Back up the workbook you use, then open it in Excel or LibreOffice. In **Instruments**, duplicate a comparable row and assign a unique **Name**. Enter dimensions, submerged mass, drag coefficients and clamp capabilities from verified data; do not infer dry mass from an approximate volume.
-2. Copy the instrument's PNG into the appropriate subdirectory, for example `library/Pictures/Instruments/`. Set **Image file** to a library-relative path such as `\Pictures\Instruments\SBE56.png`. Match the filename and extension exactly; retain the images beside the workbook when moving the library.
+2. [Prepare the image](#preparing-component-images), then copy the PNG into the appropriate subdirectory, for example `library/Pictures/Instruments/`. Set **Image file** to a library-relative path such as `\Pictures\Instruments\SBE56.png`. Match the filename and extension exactly; retain the images beside the workbook when moving the library.
 3. Save the workbook, including evaluated formula results. Preserve `_MooringMetadata` and its format identifiers.
 4. In the application, choose **Library > Reload current library** for the current workbook, or **Library > Load new library** to select another `.xls` or `.xlsx`.
 5. The application validates the data and creates or updates its SQLite cache in local application storage, outside the workbook folder. These are generated application files; edit the source workbook, never the cache. XLS and XLSX have separate caches.
@@ -242,13 +242,111 @@ W_{\text{apparent}} = m_{\text{dry}} \left(1 - \frac{\rho_e}{\rho_m}\right)
 
 ---
 
+## Preparing component images
+
+### Format and transparency: 24, 32 or 64 bits?
+
+The image represents a component in the library, diagram and reports. It does
+not define its actual length, mass or drag: those values belong in the
+component's physical columns. **Pictures** is the image directory;
+**Image file** is the field linking a component to its image file.
+
+For a new image, prefer **PNG RGBA, 8 bits per channel, or 32 bits per pixel,
+with a transparent background**. The differences are:
+
+| Image setting | Meaning | Use in MDS |
+| --- | --- | --- |
+| 24-bit RGB | 8 bits each for red, green and blue, without an explicit alpha channel | Usable, especially on white, but without an alpha channel carrying gradual transparency |
+| 32-bit RGBA | 24-bit RGB plus 8-bit alpha for transparency | Recommended for new PNG images |
+| 64-bit RGBA | 16 bits for each of the four channels | Unnecessary for these symbols; export at 8 bits per channel |
+
+Image colour depth is unrelated to a 64-bit Windows installation or executable.
+Existing BMP files remain usable; there is no need to convert an image that
+already displays correctly. Avoid JPEG for new silhouettes: it has no alpha
+channel and its compression can leave halos. The
+[PNG format](https://www.w3.org/TR/png/) preserves edges and transparency losslessly.
+
+### Prepare the silhouette and its axis
+
+1. Start from a side drawing or photograph you are allowed to share. Retain only
+   the component, without captions, rulers, drop shadows or an added mooring
+   cable. A side view with little perspective makes connections easier to align.
+2. Orient the item as it should appear in the diagram. For a main-line component,
+   place the upper attachment at the top and the lower attachment at the bottom,
+   on the same vertical line.
+3. In the image editor, display the grid or place a vertical guide at the
+   **horizontal centre of the image**. Move the silhouette so its attachment
+   points lie on that guide. The connection axis matters, rather than the centre
+   of the visible mass. Do not stretch the photograph to centre it: move its
+   contents or adjust the canvas while preserving proportions.
+4. Remove the background and retain clean transparency. Remove stray pixels and
+   excessive margins without cutting eyelets or ends. Delete the guide before
+   exporting: MDS draws the line itself.
+5. Compare pixel dimensions with a supplied image from the same family. There is
+   no single mandatory size. Print resolution in DPI does not set the component's
+   display scale in MDS. Adjust **Visual scale** after checking the result;
+   do not alter physical dimensions to correct the picture.
+
+MDS centres the image on the axis and removes white or near-white pixels. Useful
+pale details can disappear too: check edges and retain adequate contrast.
+Transparent borders may also be cropped depending on the component, especially
+for cables and clamped instruments. Large margins are therefore not a reliable
+way to shift those elements. Terminals retain their canvas width, but vertical
+margins are trimmed to allow consecutive connections.
+
+For a clamped instrument, prepare the instrument alone. The application places
+it beside its supporting cable and draws the connecting arm; do not include a
+piece of cable in every instrument image to force its position.
+
+### Using Paint or another editor
+
+In **Paint**, open a copy, straighten and crop the component, then position it
+on the axis. If your version provides layers and transparency, hide or remove
+the background and export as PNG. The editor's checkerboard represents
+transparent areas: do not draw that pattern into the image. Reopen the exported
+PNG to check that transparency is preserved. If Paint cannot retain it, use an
+editor with an alpha channel, such as **GIMP**. A uniform white background is
+still possible for an older BMP workflow, but check the result after MDS removes
+white pixels.
+
+In **GIMP**, use RGB mode, add an alpha channel to the layer if necessary,
+remove the background, use a central vertical guide for alignment, then export
+as PNG with 8 bits per channel and alpha. Keep the layered working document
+separate from the PNG you distribute. See
+[PNG export](https://docs.gimp.org/en_GB/gimp-images-out.html) and
+[Paint layers and transparency](https://blogs.windows.com/windows-insider/2023/09/18/paint-app-update-adding-support-for-layers-and-transparency-begins-rolling-out-to-windows-insiders/).
+
+### Link the image to the library and check the result
+
+For example, copy `MySensor.png` into `Pictures/Instruments/` beside the workbook,
+then set **Image file** to `Pictures/Instruments/MySensor.png` (the historical
+`\Pictures\Instruments\MySensor.png` notation is also recognized). Match the name,
+extension and letter case exactly, particularly for Linux. Do not embed the
+image in an Excel cell: MDS reads the referenced file. Share the workbook and
+its Pictures directory together.
+
+If the maintainer supplied **mooringLibraryViewer.exe**, open it and select the
+workbook with **Open** or **Browse**. **Cards** shows images and properties;
+**Mooring line** shows alignment on an axis and terminal connections;
+**Clamp demo** illustrates instruments beside a supporting cable. Use **Filter**
+to locate the component and **Zoom** to check edges, background, connections and
+proportions. If a replaced image is still displayed, close and reopen the viewer
+before loading the workbook again.
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/component-image-axis-viewer.png" alt="Library viewer, Mooring line view showing real terminal images." width="1040"></p>
+<p align="center"><em>The viewer's Mooring line view displays terminal images on a shared axis with their visual_scale factor.</em></p>
+
+Finally, use **Library > Reload current library** in MDS and inspect the
+component in a test mooring and in the report or deployment sheet if its image
+is used there. The viewer does not validate physical properties or simulations.
+
 ## 7. Pre-publication checks
 
 1. Unique names per worksheet.
 2. Projected area convention (§1.5).
 3. Anchor dry mass, density, and volume consistency.
 4. Rope linear mass and $`A \approx D`$ per metre.
-5. PNG or BMP images under `library/Pictures/…`.
+5. Image file present, exact path, transparency and axis checked; see [Preparing component images](#preparing-component-images).
 6. Reload library and run a reference simulation.
 
 ---
