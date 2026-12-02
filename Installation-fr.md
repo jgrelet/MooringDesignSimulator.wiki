@@ -40,7 +40,7 @@ affichée pendant la recherche est celle déjà installée.
 
 1. Dans **Configuration > Set global configuration**, choisir **Update
    channel** si nécessaire. **Stable** reçoit les versions publiques GitHub et
-   **Testers** les candidates du dossier MDS Google Drive.
+   **Preview** les candidates du dossier MDS Google Drive.
 2. Accepter la nouvelle version proposée. MDS télécharge le paquet complet et
    vérifie sa signature et son empreinte. Les versions intermédiaires peuvent
    être sautées. Une panne ne change pas le canal choisi.
@@ -55,11 +55,11 @@ un dossier modifiable par l’utilisateur. Pour un emplacement protégé,
 télécharger l’archive complète et suivre la procédure de l’administrateur.
 Sous macOS, télécharger et remplacer manuellement la distribution adaptée.
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-channel-preferences.png" alt="Configuration globale avec le choix du canal de mise à jour." width="385"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-channel-preview.png" alt="Configuration globale avec le choix du canal de mise à jour." width="385"></p>
 <p align="center"><em>Configuration globale avec le choix du canal de mise à jour.</em></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-check-testers.png" alt="Recherche affichant la source Testers et la version installée." width="580"></p>
-<p align="center"><em>Recherche affichant la source Testers et la version installée.</em></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-check-preview.png" alt="Recherche affichant la source Preview et la version installée." width="580"></p>
+<p align="center"><em>Recherche affichant la source Preview et la version installée.</em></p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-result-stable.png" alt="Résultat identifiant la source Stable après fermeture de la progression." width="400"></p>
 <p align="center"><em>Résultat identifiant la source Stable après fermeture de la progression.</em></p>

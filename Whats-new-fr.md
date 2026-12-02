@@ -2,9 +2,13 @@
 
 [English](Whats-new) · [Accueil](Home-fr) · [Utilisation](UseApplication-fr) · [Fonctions avancées](Interface-fr)
 
-## Corrections à venir
+## Version couverte : 2.1.0-RC23
 
-- Le canal Testers devient **Preview** dans la configuration et les messages de mise à jour. Les préférences existantes et les paquets signés restent valides. Le nouveau libellé attend une version compilée.
+## 2.1.0-RC23 — Version candidate Windows et Linux
+
+Les paquets Windows amd64, Linux amd64 et Linux arm64 sont disponibles pour une installation manuelle. Les mises à jour portables automatiques sont implémentées sous Linux avec les mêmes choix de librairie et le même mécanisme de récupération que sous Windows ; leur qualification Linux native reste à réaliser. Voir [l’installation et les mises à jour](Installation-fr).
+
+- Le canal Testers devient **Preview** dans la configuration et les messages de mise à jour. Les préférences existantes et les paquets signés restent valides. Le nouveau libellé est inclus dans cette version.
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-channel-preview.png" alt="Configuration globale avec Preview sélectionné." width="385"></p>
 <p align="center"><em>Configuration globale avec Preview sélectionné.</em></p>
@@ -13,7 +17,9 @@
 <p align="center"><em>Recherche identifiant Preview et sa source Google Drive.</em></p>
 
 
-- La recherche automatique au démarrage conserve le curseur normal. Après une mise à jour, la proposition de lire les nouveautés attend la fin de la recherche en arrière-plan. Cette correction est préparée dans les sources et attend un nouveau paquet compilé.
+- La recherche automatique au démarrage conserve le curseur normal. Après une mise à jour, la proposition de lire les nouveautés attend la fin de la recherche en arrière-plan. Cette correction est incluse dans cette version.
+
+## Fonctions de librairie à venir
 
 - Ouvrir **Library > Edit library** pour ajouter, dupliquer ou modifier tous les composants chargés dans une fenêtre dédiée. **Show library** reste le navigateur de consultation et d’insertion dans le mouillage. Les boutons compacts **Add new component**, **Duplicate component** et **Edit component** ouvrent un formulaire avec unités physiques et aperçu de l’image. **Save** enregistre la révision du composant et **Cancel** abandonne le brouillon. **Delete component** retire la fiche sélectionnée après confirmation et conserve ses ressources historiques pour les mouillages existants. Un classeur Excel s’ouvre directement dans l’éditeur grâce à une copie de travail SQLite interne. Le choix du fichier se fait avec **Save library as…**. **Save library as…** sauvegarde tous les composants chargés et leurs images en SQLite natif, avec identifiants et historique, ou exporte les valeurs courantes en Excel `.xlsx`. Conserver le dossier `images` voisin avec le fichier lors du partage. Les chemins d’images exportés sont relatifs. Une sauvegarde native sélectionne le fichier enregistré comme librairie active. Les identifiants des fiches existantes sont conservés au rechargement d’un export Excel. Les valeurs enregistrées dans les projets sont préservées. Le téléchargement du catalogue public et l’échange des contributions restent en développement.
 
@@ -25,12 +31,6 @@
 
 <p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-saved-design.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-saved-design.png" alt="Vue Design après sauvegarde d’une librairie portable, avec les images des composants conservées." width="1200"></a></p>
 <p align="center"><em>Vue Design après sauvegarde d’une librairie portable, avec les images des composants conservées.</em></p>
-
-## Version couverte : 2.1.0-RC22
-
-### Essai privé complémentaire : 2.1.0-RC23
-
-Le canal Testers propose cette candidate Windows pour valider la mise à jour depuis le client de transition RC22 reconstruit. Télécharger une fois cette installation RC22, en conserver une copie, puis utiliser **Help > Check for Updates** avec **Testers** sélectionné. La mise à jour utilise le ZIP complet, avec la librairie fournie et ses images ; si la librairie diffère, choisir de la remplacer, de créer une copie ou de conserver la librairie actuelle.
 
 ## 2.1.0-RC22 — Version candidate Windows
 

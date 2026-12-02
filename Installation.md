@@ -39,7 +39,7 @@ The check and its result identify the channel and its source. The version
 displayed during a check is the one already installed.
 
 1. In **Configuration > Set global configuration**, select **Update channel**
-   when needed. **Stable** receives public GitHub releases and **Testers**
+   when needed. **Stable** receives public GitHub releases and **Preview**
    receives candidates from the MDS Google Drive folder.
 2. Accept the offered update. MDS downloads the complete package and verifies
    its signature and hash. Intermediate versions can be skipped. Network
@@ -55,11 +55,11 @@ folder writable by the user. For protected installations, download the full
 archive and follow your administrator’s procedure. On macOS, download and
 replace the appropriate distribution manually.
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-channel-preferences.png" alt="Global configuration with the update channel selector." width="385"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-channel-preview.png" alt="Global configuration with the update channel selector." width="385"></p>
 <p align="center"><em>Global configuration with the update channel selector.</em></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-check-testers.png" alt="Update check showing the Testers source and the installed version." width="580"></p>
-<p align="center"><em>Update check showing the Testers source and the installed version.</em></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-check-preview.png" alt="Update check showing the Preview source and the installed version." width="580"></p>
+<p align="center"><em>Update check showing the Preview source and the installed version.</em></p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-result-stable.png" alt="Result identifying the Stable source after the progress window has closed." width="400"></p>
 <p align="center"><em>Result identifying the Stable source after the progress window has closed.</em></p>

@@ -2,9 +2,13 @@
 
 [Français](Whats-new-fr) · [Home](Home) · [How to use](UseApplication) · [Advanced features](Interface)
 
-## Upcoming corrections
+## Covered version: 2.1.0-RC23
 
-- The Testers channel is renamed **Preview** in configuration and update messages. Existing preferences and signed update packages remain valid. The new label awaits a compiled release.
+## 2.1.0-RC23 — Windows and Linux release candidate
+
+Windows amd64, Linux amd64 and Linux arm64 packages are available for manual installation. Portable automatic updates are implemented on Linux with the same library choices and recovery workflow as Windows; native Linux update qualification remains pending. See [installation and updates](Installation).
+
+- The Testers channel is renamed **Preview** in configuration and update messages. Existing preferences and signed update packages remain valid. The new label is included in this release.
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/update-channel-preview.png" alt="Global configuration with Preview selected." width="385"></p>
 <p align="center"><em>Global configuration with Preview selected.</em></p>
@@ -13,7 +17,9 @@
 <p align="center"><em>Update check identifying Preview and its Google Drive source.</em></p>
 
 
-- Automatic startup update checks keep the normal cursor. After an update, the release-notes prompt waits for the background check to finish. This correction is prepared in sources and awaits a new compiled package.
+- Automatic startup update checks keep the normal cursor. After an update, the release-notes prompt waits for the background check to finish. This correction is included in this release.
+
+## Upcoming library features
 
 - Open **Library > Edit library** to add, duplicate or edit any loaded component in a dedicated window. **Show library** remains the browser for consultation and mooring insertion. The compact **Add new component**, **Duplicate component** and **Edit component** buttons open a form with physical units and image preview. **Save** stores the component revision and **Cancel** discards the draft. **Delete component** removes the selected entry after confirmation, retaining its historical resources for existing moorings. An Excel source opens directly in the editor through an internal SQLite working copy. Filename selection belongs to **Save library as…**. **Save library as…** saves all loaded components and images in native SQLite, retaining identities and history, or exports their current values to Excel `.xlsx`. Keep the sibling `images` folder with the saved file when sharing. Exported image references are relative. Saving a native library makes that saved file active. Existing component entries retain their identities when an Excel export is reopened. Saved project values are preserved. Public catalogue downloading and contribution exchange remain under development.
 
@@ -25,12 +31,6 @@
 
 <p align="center"><a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-saved-design.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/library-saved-design.png" alt="Design view after saving a portable library, with component artwork retained." width="1200"></a></p>
 <p align="center"><em>Design view after saving a portable library, with component artwork retained.</em></p>
-
-## Covered version: 2.1.0-RC22
-
-### Additional private test: 2.1.0-RC23
-
-The Testers channel offers this Windows candidate to validate the update from the refreshed RC22 transition client. Download that RC22 installation once, keep a copy, then use **Help > Check for Updates** with **Testers** selected. The update uses the complete ZIP, including the bundled component library and images; if the library differs, choose to replace it, create a copy or keep the current library.
 
 ## 2.1.0-RC22 — Windows release candidate
 
