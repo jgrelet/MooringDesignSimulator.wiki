@@ -244,7 +244,7 @@ Voir aussi [Modélisation : étalonnage du compteur](Modelisation-fr#étalonnage
 
 Le schéma reprend le repère des distances clampées choisi dans Design à l’ouverture du document : FT signifie From Top (depuis le haut), FB signifie From Bottom (depuis le bas). Les exports écrivent ce repère en toutes lettres. Le changement du nombre de colonnes de la fiche conserve ce choix.
 
-Summary s’ouvre en mode Standard : masses sèches recommandée et sélectionnée du lest, tension maximale au lancement, état de convergence et fin du lancement. Cochez Advanced pour afficher les autres résultats et les détails de convergence. Anchor load resultant, Vertical anchor load et Horizontal anchor load sont des efforts en newtons ; les composantes sont les amplitudes juste au-dessus du lest, sans marge de tenue au fond. Le PDF présente toujours Standard, puis les compléments Advanced sans reprendre les valeurs Standard.
+Summary s’ouvre en mode Standard : masses sèches recommandée et sélectionnée du lest, tension maximale au lancement, état de convergence et fin du lancement. Cochez Advanced pour afficher les autres résultats et les détails de convergence, avec chaque diagnostic de convergence sur une ligne distincte. Anchor load resultant, Vertical anchor load et Horizontal anchor load sont des efforts en newtons ; les composantes sont les amplitudes juste au-dessus du lest, sans marge de tenue au fond. Le PDF présente toujours Standard, puis les compléments Advanced sans reprendre les valeurs Standard.
 
 Le choix Advanced est commun à No current et à tous les onglets Current ; les nouveaux scénarios reprennent ce choix.
 

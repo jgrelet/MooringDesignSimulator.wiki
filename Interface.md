@@ -245,7 +245,7 @@ See also [Modelisation: counter calibration](Modelisation#counter-calibration-by
 
 The diagram uses the clamp-distance reference selected in Design when the document is opened: FT means From Top and FB means From Bottom. Exports spell out the reference. Changing the Deployment Sheet column layout keeps this choice.
 
-Summary opens in Standard mode: recommended and selected dry anchor masses, maximum launch tension, convergence status and launch end. Select Advanced to reveal the remaining results and convergence details. Anchor load resultant, Vertical anchor load and Horizontal anchor load are forces in newtons; the components are magnitudes above the anchor, without a seabed holding margin. The PDF always shows Standard first, then complementary Advanced results without repeating Standard values.
+Summary opens in Standard mode: recommended and selected dry anchor masses, maximum launch tension, convergence status and launch end. Select Advanced to reveal the remaining results and convergence details, with each convergence diagnostic on a separate line. Anchor load resultant, Vertical anchor load and Horizontal anchor load are forces in newtons; the components are magnitudes above the anchor, without a seabed holding margin. The PDF always shows Standard first, then complementary Advanced results without repeating Standard values.
 
 Advanced is shared by No current and every Current tab; new scenarios inherit this choice.
 
