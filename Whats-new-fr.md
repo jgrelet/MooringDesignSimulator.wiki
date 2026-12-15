@@ -1,5 +1,8 @@
 # Nouveautés
 
+
+À venir, non distribué : Summary s’ouvre en mode Standard : masses sèches recommandée et sélectionnée du lest, tension maximale au lancement, état de convergence et fin du lancement. Cochez Advanced pour afficher les autres résultats et les détails de convergence. Anchor load resultant, Vertical anchor load et Horizontal anchor load sont des efforts en newtons ; les composantes sont les amplitudes juste au-dessus du lest, sans marge de tenue au fond. Le PDF présente toujours Standard, puis les compléments Advanced sans reprendre les valeurs Standard.
+
 [English](Whats-new) · [Accueil](Home-fr) · [Utilisation](UseApplication-fr) · [Fonctions avancées](Interface-fr)
 
 ## Version couverte : 2.1.0-RC23

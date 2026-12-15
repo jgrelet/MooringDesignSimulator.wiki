@@ -245,7 +245,15 @@ See also [Modelisation: counter calibration](Modelisation#counter-calibration-by
 
 The diagram uses the clamp-distance reference selected in Design when the document is opened: FT means From Top and FB means From Bottom. Exports spell out the reference. Changing the Deployment Sheet column layout keeps this choice.
 
-In the next update, the PDF **Summary** keeps physical results without the five numerical convergence diagnostic rows. **Launch end** gives the stopping reason and the reached / target distance (m).
+Summary opens in Standard mode: recommended and selected dry anchor masses, maximum launch tension, convergence status and launch end. Select Advanced to reveal the remaining results and convergence details. Anchor load resultant, Vertical anchor load and Horizontal anchor load are forces in newtons; the components are magnitudes above the anchor, without a seabed holding margin. The PDF always shows Standard first, then complementary Advanced results without repeating Standard values.
+
+Advanced is shared by No current and every Current tab; new scenarios inherit this choice.
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/summary-standard.png" width="1000" alt="Summary standard"/></p>
+<p align="center"><em>Standard summary and access to Advanced results.</em></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/summary-advanced.png" width="1000" alt="Summary advanced"/></p>
+<p align="center"><em>Anchor loads and diagnostics in Advanced.</em></p>
 
 **Report > Generate report** and **Deployment Sheet**, also available under **File > Print**, open a preview with **Save PDF…** and **Print…**. Select at least one report chapter; accepted choices are remembered across projects and restarts. Cancel leaves preferences unchanged. The left-hand Contents sidebar navigates the document and is not printed; the PDF retains bookmarks.
 
@@ -271,7 +279,7 @@ Both documents use images from the loaded library, even when preparation retains
 
 **Mooring Figure** follows the selected source: nominal positions for Design, or the saved scenario’s simulated immersions for Preparation. Depths refer to upper ends of main-line components and clamp attachment points. Component proportions and prepared cable lengths are preserved. **Charts** includes **Mooring Profile** for each distinct open scenario, plus **Current Profile** for each nonzero current. Captions identify No current and Current profile N; duplicate profiles are omitted. Backup Profile, Launch Tension and Launch Speed correspond to the primary reported simulation.
 
-The preparation validation caption appears only on page 1 of the report and the **Deployment Sheet**. Later sheet pages reuse the space of the fieldwork header and preparation caption without changing the component scale or splitting support groups. In **Summary**, a page break separates rope preparation from **Deployment** and keeps **Deployment** and **Recovery** together when recovery information is available.
+The preparation validation caption appears only on page 1 of the report and the **Deployment Sheet**. Later sheet pages reuse the space of the fieldwork header and preparation caption without changing the component scale or splitting support groups. In **Summary**, a page break separates rope preparation from **Standard**, followed by complementary **Advanced** results.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-prepared-immersions-unreleased.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-prepared-immersions-unreleased.png" alt="Simulated report figure" width="900"></a>

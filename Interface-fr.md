@@ -244,7 +244,15 @@ Voir aussi [Modélisation : étalonnage du compteur](Modelisation-fr#étalonnage
 
 Le schéma reprend le repère des distances clampées choisi dans Design à l’ouverture du document : FT signifie From Top (depuis le haut), FB signifie From Bottom (depuis le bas). Les exports écrivent ce repère en toutes lettres. Le changement du nombre de colonnes de la fiche conserve ce choix.
 
-Dans la prochaine mise à jour, le **Summary** du PDF conserve les résultats physiques, sans les cinq lignes de diagnostics de convergence. **Launch end** donne la raison de l’arrêt et la distance atteinte / la distance cible (m).
+Summary s’ouvre en mode Standard : masses sèches recommandée et sélectionnée du lest, tension maximale au lancement, état de convergence et fin du lancement. Cochez Advanced pour afficher les autres résultats et les détails de convergence. Anchor load resultant, Vertical anchor load et Horizontal anchor load sont des efforts en newtons ; les composantes sont les amplitudes juste au-dessus du lest, sans marge de tenue au fond. Le PDF présente toujours Standard, puis les compléments Advanced sans reprendre les valeurs Standard.
+
+Le choix Advanced est commun à No current et à tous les onglets Current ; les nouveaux scénarios reprennent ce choix.
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/summary-standard.png" width="1000" alt="Summary standard"/></p>
+<p align="center"><em>Résumé Standard et accès aux compléments Advanced.</em></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/summary-advanced.png" width="1000" alt="Summary advanced"/></p>
+<p align="center"><em>Efforts au lest et diagnostics dans Advanced.</em></p>
 
 **Report > Generate report** et **Deployment Sheet**, également disponibles dans **File > Print**, ouvrent un aperçu avec **Save PDF…** et **Print…**. Choisir au moins un chapitre pour le rapport ; les choix acceptés sont mémorisés entre projets et redémarrages. Cancel ne modifie pas les préférences. La table des matières à gauche sert à naviguer et ne s’imprime pas ; le PDF conserve les signets.
 
@@ -270,7 +278,7 @@ Les deux documents utilisent les images de la librairie chargée, même si la pr
 
 **Mooring Figure** suit la source choisie : géométrie nominale de Design ou immersions simulées du scénario enregistré de Preparation. Les profondeurs désignent les extrémités hautes de la ligne principale et les points d’attache des instruments clampés. Les proportions des composants et les longueurs préparées restent conservées. **Charts** comprend **Mooring Profile** pour chaque scénario ouvert distinct et **Current Profile** pour chaque courant non nul. Les légendes No current et Current profile N identifient les scénarios ; les profils identiques ne sont pas répétés. Backup Profile, Launch Tension et Launch Speed correspondent à la simulation principale du rapport.
 
-La mention de validation de préparation reste uniquement sur la page 1 du rapport et de la **Deployment Sheet**. Les pages suivantes de la fiche récupèrent l’espace de l’en-tête de terrain et de cette mention, sans changer l’échelle des composants ni couper les groupes support/instruments. Dans **Summary**, un saut de page sépare la préparation des câbles de **Deployment** ; **Deployment** et **Recovery** restent sur la même page lorsque les informations de récupération sont disponibles.
+La mention de validation de préparation reste uniquement sur la page 1 du rapport et de la **Deployment Sheet**. Les pages suivantes de la fiche récupèrent l’espace de l’en-tête de terrain et de cette mention, sans changer l’échelle des composants ni couper les groupes support/instruments. Dans **Summary**, un saut de page sépare la préparation des câbles de **Standard**, suivi des compléments **Advanced**.
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-prepared-immersions-unreleased.png"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/report-prepared-immersions-unreleased.png" alt="Figure du rapport avec immersions simulées" width="900"></a>
