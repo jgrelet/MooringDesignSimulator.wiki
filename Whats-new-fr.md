@@ -1,14 +1,16 @@
 # Nouveautés
 
-
-À venir : l’extension Rust reconstruite de l’application Python fournit aussi les trois efforts au lest dans Advanced et le PDF.
-
-
-À venir, non distribué : Summary s’ouvre en mode Standard : masses sèches recommandée et sélectionnée du lest, tension maximale au lancement, état de convergence et fin du lancement. Cochez Advanced pour afficher les autres résultats et les détails de convergence. Anchor load resultant, Vertical anchor load et Horizontal anchor load sont des efforts en newtons ; les composantes sont les amplitudes juste au-dessus du lest, sans marge de tenue au fond. Le PDF présente toujours Standard, puis les compléments Advanced sans reprendre les valeurs Standard.
-
 [English](Whats-new) · [Accueil](Home-fr) · [Utilisation](UseApplication-fr) · [Fonctions avancées](Interface-fr)
 
-## Version couverte : 2.1.0-RC23
+## Version couverte : 2.1.0-RC24
+
+## 2.1.0-RC24 — Résumé Standard et Advanced
+
+- Le résumé Standard affiche les valeurs essentielles à la vérification des résultats. Le choix Advanced est commun à No current et aux scénarios Current, y compris les nouvelles simulations et les fenêtres détachées.
+- Advanced présente les compléments du solveur, avec chaque diagnostic de convergence sur sa propre ligne. Les valeurs sont alignées à gauche.
+- Les efforts au lest sont exprimés en newtons : résultante et amplitudes verticale/horizontale, disponibles avec les moteurs Python et Rust. Ces efforts ne constituent pas une marge de tenue au fond.
+- Le rapport PDF présente Standard puis les compléments Advanced, sans reprendre les mêmes résultats. Voir [les résultats et rapports](Interface-fr).
+- Le guide de la librairie explique la création des images, la transparence PNG et l’alignement sur l’axe de connexion.
 
 ## 2.1.0-RC23 — Version candidate Windows et Linux
 
