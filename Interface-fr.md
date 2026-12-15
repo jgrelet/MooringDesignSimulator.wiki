@@ -246,6 +246,8 @@ Le schéma reprend le repère des distances clampées choisi dans Design à l’
 
 Summary s’ouvre en mode Standard : masses sèches recommandée et sélectionnée du lest, tension maximale au lancement, état de convergence et fin du lancement. Cochez Advanced pour afficher les autres résultats et les détails de convergence, avec chaque diagnostic de convergence sur une ligne distincte. Anchor load resultant, Vertical anchor load et Horizontal anchor load sont des efforts en newtons ; les composantes sont les amplitudes juste au-dessus du lest, sans marge de tenue au fond. Le PDF présente toujours Standard, puis les compléments Advanced sans reprendre les valeurs Standard.
 
+La résultante de l’effort au lest et ses deux composantes sont disponibles avec les deux moteurs de simulation. Recalculez le scénario après la mise à jour de l’application.
+
 Le choix Advanced est commun à No current et à tous les onglets Current ; les nouveaux scénarios reprennent ce choix.
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/summary-standard.png" width="1000" alt="Summary standard"/></p>

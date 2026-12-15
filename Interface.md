@@ -247,6 +247,8 @@ The diagram uses the clamp-distance reference selected in Design when the docume
 
 Summary opens in Standard mode: recommended and selected dry anchor masses, maximum launch tension, convergence status and launch end. Select Advanced to reveal the remaining results and convergence details, with each convergence diagnostic on a separate line. Anchor load resultant, Vertical anchor load and Horizontal anchor load are forces in newtons; the components are magnitudes above the anchor, without a seabed holding margin. The PDF always shows Standard first, then complementary Advanced results without repeating Standard values.
 
+The anchor load resultant and both components are available with either simulation engine. Recompute the scenario after updating the application.
+
 Advanced is shared by No current and every Current tab; new scenarios inherit this choice.
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/jgrelet/MooringDesignSimulator/images/summary-standard.png" width="1000" alt="Summary standard"/></p>

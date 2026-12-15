@@ -1,6 +1,9 @@
 # What’s new
 
 
+Upcoming: the Python application’s rebuilt Rust extension also supplies all three anchor load values in Advanced and the PDF.
+
+
 Upcoming, not yet distributed: Summary opens in Standard mode: recommended and selected dry anchor masses, maximum launch tension, convergence status and launch end. Select Advanced to reveal the remaining results and convergence details. Anchor load resultant, Vertical anchor load and Horizontal anchor load are forces in newtons; the components are magnitudes above the anchor, without a seabed holding margin. The PDF always shows Standard first, then complementary Advanced results without repeating Standard values.
 
 [Français](Whats-new-fr) · [Home](Home) · [How to use](UseApplication) · [Advanced features](Interface)
