@@ -6,6 +6,8 @@
 
 ## 2.1.0-RC24 — Résumé Standard et Advanced
 
+La candidate est diffusée pour les tests utilisateurs sous Windows amd64 via le canal Preview (Google Drive). La publication des paquets GitHub et Linux est reportée à janvier. Voir [l’installation et les mises à jour](Installation-fr).
+
 - Le résumé Standard affiche les valeurs essentielles à la vérification des résultats. Le choix Advanced est commun à No current et aux scénarios Current, y compris les nouvelles simulations et les fenêtres détachées.
 - Advanced présente les compléments du solveur, avec chaque diagnostic de convergence sur sa propre ligne. Les valeurs sont alignées à gauche.
 - Les efforts au lest sont exprimés en newtons : résultante et amplitudes verticale/horizontale, disponibles avec les moteurs Python et Rust. Ces efforts ne constituent pas une marge de tenue au fond.

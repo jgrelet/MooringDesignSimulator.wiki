@@ -6,6 +6,8 @@
 
 ## 2.1.0-RC24 — Standard and Advanced summaries
 
+This candidate is distributed for user testing on Windows amd64 through the Preview channel (Google Drive). GitHub and Linux package publication is deferred to January. See [installation and updates](Installation).
+
 - Standard shows the essential values for reviewing results. Advanced is shared by No current and Current scenarios, including newly calculated scenarios and detached views.
 - Advanced reveals the complementary solver results, with each convergence diagnostic on a separate line. Values are left aligned.
 - Anchor loads are expressed in newtons: resultant and vertical/horizontal component magnitudes, available with both Python and Rust engines. These loads do not include a seabed holding margin.
